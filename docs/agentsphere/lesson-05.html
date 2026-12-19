@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 05 篇｜并行查数时，示例助手 怎么把结果接回正确的调用？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-02.html">专题 01｜执行内核</a></nav>
+<header class="reading-head"><p class="eyebrow">第 05 篇 / 共 34 篇</p><h1>第 05 篇｜并行查数时，示例助手 怎么把结果接回正确的调用？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-02.html">专题
+01｜执行内核</a> · <a href="lesson-04.html">第
+04 篇｜示例助手 什么时候该继续查，什么时候该停？</a></p>
+<p><strong>专题 01 执行内核 · 第 2 讲</strong>　2026 年 11 月 20 日</p>
+<h2 id="谁的查询-谁来认领结果">谁的查询 谁来认领结果</h2>
+<p>同事要 示例助手 解释昨天的 iOS 投放花费为什么变多，不准改投放。示例助手
+的程序查两份报表：一份给总量，一份给国家拆分。<strong>程序给每次查询标一个调用编号，结果回来就按编号归到原来的查询，不看谁先回来。</strong></p>
+<p>总量查询简称 A：对照日花了 100 万元，昨天花了 128 万元，净增 28
+万元。</p>
+<p>国家拆分查询简称 B：美国多花 22 万元，英国多花 4 万元，其他地区多花 2
+万元，加起来也正好是 28 万元。数据都是虚构的。</p>
+<p>最简单的办法是先发总量查询，收到结果再发国家拆分。两份报表能各自按同样条件查询，不依赖彼此，程序也可以一起发。这叫并行。如果国家拆分必须用总量查询返回的数据，就应保留先后顺序。</p>
+<p>一起发之后，先发的不一定先回。因为两份结果碰巧都能算出 28
+万元，如果程序把先回来的国家拆分填进总量格，答案里的算术仍然可能看起来正确，证据却接错了。</p>
+<h2 id="从发出两份查询到收到结果">从发出两份查询到收到结果</h2>
+<p>程序按模型的提议先登记总量，再登记国家拆分。它为两项查数各分配一个
+<code>call_id</code>，也就是调用编号，再记录查哪个账号、哪段时间，最后检查权限、发出请求。</p>
+<p>国别报表在第 80
+毫秒先回来。程序读它携带的编号，将结果归到国家拆分，页面可以立刻显示「国家拆分已返回」。总量栏仍然在等。</p>
+<p>如果页面断线重连，可能再次收到同一条国家拆分消息。观察端用消息的事件编号认出它已经展示过，只恢复显示，不重发查询，也不把总量标成完成。</p>
+<p>到第 240
+毫秒，总量报表回来。程序按它的编号归到总量，再对日期、币种、账户范围和指标定义。两份数据同口径，而且
+22＋4＋2 与独立查出的 28 万元对得上，示例助手 才能用两份证据作答。</p>
+<p>如果国家拆分报错，程序也把错误记在国家拆分这一格。它仍可用有效的总量查询报告净增
+28 万元，但不能把错误当成零，也不能说哪个国家贡献最大。</p>
+<p>程序发给模型的消息，按模型接口要求组装，每份结果仍带自己的调用编号。如果这个接口按原提议顺序接收，就是
+A 再 B；这和页面先显示 B 并不冲突。这个例子里，并行理想耗时接近 240
+毫秒，而不是串行共 320
+毫秒，代价是程序要处理配对、重复送达和失败。跨机器的时间戳不能替代编号。</p>
+<h2 id="进阶阅读-四种编号各管什么">进阶阅读 四种编号各管什么</h2>
+<ul>
+<li><p>**模型调用编号：**回答“这份证据是哪次模型提议的返回？”程序还要知道它属于哪次任务、哪一轮，防止用旧的
+A 顶掉新的 A。</p></li>
+<li><p>**传输请求编号：**回答“服务端这条回复是给哪次网络请求的？”例如 A
+映到 MCP 请求 17、B 映到 18。MCP 是应用接工具的一套协议；它用
+JSON-RPC（按请求编号找回响应的通信约定）配对响应，但 18 不是发回模型时的
+B 编号。一次业务调用重试时也可能有多次传输尝试。<a href="https://modelcontextprotocol.io/specification/2025-11-25/basic" rel="noopener noreferrer">MCP
+基础协议 2025-11-25</a></p></li>
+<li><p>**事件重放键：**回答“观察端是不是又收到了同一条已记录的消息？”重放是把已有事件再送一遍，不能重新执行工具。两个事件键不同却都声称是
+B 的最终输出，要查执行尝试和记录冲突，不能按“谁最后到”覆盖。</p></li>
+<li><p>**业务操作编号：**回答“重试是否仍是同一次外部操作？”它用于避免重复创建等副作用。本篇只读，不改投放；外部写入的边界见<a href="lesson-03.html">第
+03 篇</a>。</p></li>
+</ul>
+<p>查询服务如果另给一个查询编号，也值得保存，方便回查数据是怎么取得的；它仍不替代模型调用编号。<a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/backend/docs/RUN_EVENT_STREAM.md" rel="noopener noreferrer">DeerFlow
+v2.2.0 Run Event Stream</a>
+则提供了观察端类比：事件序号在一条会话线程内递增，不是每次任务都从 1
+编起。按任务过滤后看到空档，不足以证明丢了某个结果，不能凭空档重跑查询。</p>
+<h2 id="源码解释-并行结果怎样配对">源码解释 并行结果怎样配对</h2>
+<p><a href="https://github.com/openai/openai-agents-python/blob/v0.1.0/src/agents/_run_impl.py#L556-L573" rel="noopener noreferrer">OpenAI
+Agents SDK Python v0.1.0 的工具执行代码</a>
+有两处短摘。中间不是连续代码：</p>
+<pre class="python"><code>results = await asyncio.gather(*tasks)
+# …省略构造 FunctionToolResult 的部分
+for tool_run, result in zip(tool_runs, results)</code></pre>
+<p><code>gather</code>
+在正常成功时返回的列表，按<strong>提交任务的顺序</strong>排列。即使 B
+先完成，列表仍是 A、B。<code>zip</code>
+把两个列表的第一项配第一项、第二项配第二项，因此能贴对标签。<a href="https://docs.python.org/3/library/asyncio-task.html#asyncio.gather" rel="noopener noreferrer">Python
+的 gather 官方契约</a>
+支持这个顺序。如果自行改成“谁完成就把谁追加到尾部”，原先的配法就不再安全。</p>
+<p>同一版本把已配对的结果变成模型接口能接收的结构，见 <a href="https://github.com/openai/openai-agents-python/blob/v0.1.0/src/agents/items.py#L273-L282" rel="noopener noreferrer">items.py</a>：</p>
+<pre class="python"><code>return {
+    &quot;call_id&quot;: tool_call.call_id,
+    &quot;output&quot;: output,
+    &quot;type&quot;: &quot;function_call_output&quot;,
+}</code></pre>
+<p>第一段处理程序内部配对，第二段保留发给模型的调用身份。这个普通工具分支没保证“某个并行请求报错后，其他成功结果一定保存且永远不会重做”。</p>
+<p><a href="https://github.com/pydantic/pydantic-ai/blob/v2.70.0/pydantic_ai_slim/pydantic_ai/_tool_execution.py#L937-L987" rel="noopener noreferrer">Pydantic
+AI v2.70.0 的工具执行</a>
+也是先记任务对应的原提议位置，再处理结束顺序。在普通模式里，完成的函数结果有机会先发事件；使用
+<code>parallel_ordered_events</code>
+时，同一并行段的函数结果事件等待该段结束，再按位置处理。最后组装输出这一步，源码是：</p>
+<pre class="python"><code>for index in sorted(tool_parts_by_index):
+    self.output_parts.extend(tool_parts_by_index[index])</code></pre>
+<p>把 <code>index</code>
+理解为第几个提议即可。两种思路都不是命令所有消息按同一个时间顺序，只是分别管理完成、展示和组装。上述链接用于核对来源，已经掌握这个区别就可以做下面的题。</p>
+<h2 id="可选练习-对账数字相同就够了吗">可选练习
+对账数字相同就够了吗</h2>
+<p>**练习：**国家拆分按正确编号归位，三组增量也正好加到 28
+万，但报告显示它查的是上周。示例助手 能用它给出昨天的地区结论吗？</p>
+<p>**答案：**不能。编号只证明这份结果属于哪次调用，不证明查询条件正确。示例助手
+可以交付已核实的总量，说明昨天的国家拆分还没有核实。如果同一个事件编号带来两份不同数据，程序要记录冲突，不按谁到得晚就覆盖谁。</p>
+<p>下一篇：既然 A、B 每次都要查，是否应该每次都让模型决定查什么？</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-2"><a href="#谁的查询-谁来认领结果">谁的查询 谁来认领结果</a></li><li class="level-2"><a href="#从发出两份查询到收到结果">从发出两份查询到收到结果</a></li><li class="level-2"><a href="#进阶阅读-四种编号各管什么">进阶阅读 四种编号各管什么</a></li><li class="level-2"><a href="#源码解释-并行结果怎样配对">源码解释 并行结果怎样配对</a></li><li class="level-2"><a href="#可选练习-对账数字相同就够了吗">可选练习
+对账数字相同就够了吗</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-04.html" rel="prev"><small>上一讲</small><span>第 04 篇｜示例助手 什么时候该继续查，什么时候该停？</span></a><a href="lesson-06.html" rel="next"><small>下一讲</small><span>第 06 篇｜昨天 iOS 消耗涨了，示例助手 应该按流程查，还是自己决定下一步？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

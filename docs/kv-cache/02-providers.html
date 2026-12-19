@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="三家模型 API、KV Cache 工程和实验讲稿"><title>OpenAI / Anthropic / Google · KV Cache 工程拆解</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html">KV CACHE <span>工程拆解</span></a><a href="index.html#lab">前缀演练</a></header><div class="layout"><aside><nav aria-label="课程目录"><a href="01-basics.html"><small>01</small> 先把 KV cache 讲清楚</a><a href="02-providers.html" aria-current="page"><small>02</small> OpenAI / Anthropic / Google</a><a href="03-algorithms.html"><small>03</small> 四层实现怎么选</a><a href="04-agent-design.html"><small>04</small> 权限、产物与成本</a><a href="05-lab.html"><small>05</small> 实验与 25 分钟讲稿</a></nav></aside><main id="main"><article><p class="kicker">讲解手册 / 第 02 章</p><h1 id="三家-api缓存头怎么排边界怎么找状态在哪">三家 API：缓存头怎么排、边界怎么找、状态在哪</h1>
+<p>核验日期：2026-12-17。以下只谈商业 API，<strong>不把 ChatGPT、Claude 或 Gemini 消费端，也不把同一模型的其他云托管方式当同一个合约</strong>。模型名、门槛、计费和数据政策以上线时官方文档为准。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>产品</th>
+<th>你能选什么</th>
+<th>公布的匹配规则</th>
+<th>你用什么确认</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OpenAI Responses</td>
+<td>稳定 developer 输入、tools；新一代支持断点、预热和 TTL</td>
+<td>从符合条件的断点往回找可用的最长精确前缀；有机器路由</td>
+<td>input_tokens_details.cached_tokens；支持时看 cache_write_tokens</td>
+</tr>
+<tr class="even">
+<td>Claude Messages</td>
+<td>tools → system → messages，top-level 或 block 的 cache_control</td>
+<td>累计前缀 hash；每断点最多查 20 个位置</td>
+<td>cache_read_input_tokens、cache_creation_input_tokens、input_tokens</td>
+</tr>
+<tr class="odd">
+<td>Gemini</td>
+<td>隐式：固定共享开头；支持显式的模型：先创建 cachedContents</td>
+<td>隐式前缀命中；显式按资源引用，不靠客户端找最长</td>
+<td>GenerateContent 的 usageMetadata.cachedContentTokenCount；Interactions 的 usage.total_cached_tokens</td>
+</tr>
+</tbody>
+</table>
+<h2 id="openai先分清-gpt-5.6-之后和之前">OpenAI｜先分清 GPT-5.6 之后和之前</h2>
+<p><a href="https://developers.openai.com/api/docs/guides/prompt-caching">Prompt caching 指南</a> · <a href="https://developers.openai.com/api/docs/guides/your-data">API 数据控制</a></p>
+<p><strong>怎么排。</strong> 指南对模型渲染上下文的示意是：服务方隐藏内容 → tools → developer → 对话上下文。保持工具列表、顺序和 schema；把稳定说明放进首组 developer 消息的 input，把当次问题和时间戳后置。<strong>从 GPT-6.2 开始</strong>，顶层 instructions 放在 input 后且按未缓存输入计费；需要反复利用的说明放 developer 输入，而不是因为字段叫 instructions 就默认缓存。图片预处理和压缩、结构化输出、推理配置、历史压缩都可能改变可复用边界；完整 JSON 的键顺序不是模型序列。</p>
+<p><strong>公开算法。</strong> 文档公开了两个不同的查找阶段。先按模型、负载、机器容量和初始 token 的 hash 等选择机器；然后从较长的合格边界向短处找该机上仍有效的精确前缀。这两个 hash/查找点不能混为一谈。GPT-5.6+ 的隐式模式默认锚最新合格消息末尾（用户消息、连续工具返回组最后一条、初始连续 developer 组最后一条）；可显式把标记放在稳定 input_text 的末尾。每请求最多四个写入槽；隐式占一槽。显式-only 可避免把波动尾部写入。GPT-5.5/Pro 的隐式断点是每 2,048 token，其他更早模型的间距因型号而异；早期 usage 向下取整到 128 是<strong>报告口径，不是 GPU 页大小</strong>。GPT-5.6+ 要求 1,024 个可见输入 token。未公开：生产索引所用数据结构、hash 具体函数、KV 页尺寸、驱逐与内部副本协议。</p>
+<p><strong>存放与隔离。</strong> 官方描述状态在单机，可能有 GPU 本地存储上的加密 K/V 张量，而非可下载的聊天文本；不跨组织和区域处理边界复用。GPT-5.6 前稳定 prompt_cache_key 可提高路由亲和性，不是机器绑定；新版它不必用于优化路由，可用来分开客户缓存统计和复用。它不是业务身份凭证，不要传明文用户资料。较早代的 prompt_cache_retention 与新版 Responses 的 prompt_cache_options.ttl 分开看。新版 30m / 12h 是最低计费覆盖约定，不承诺每次真复用张量或降低延迟；ZDR 要按组织和模型核验，不用旧指南概括新型号。</p>
+<p><strong>怎么用。</strong> 长文档一次性反复问：可用显式断点，盯首轮写入和下一轮读取；聊天逐轮增加：先试隐式，不用强行把所有历史缓存下来。先核验 API 路径和 SDK 参数，别把 Responses 的新字段直接复制到 Chat Completions。</p>
+<h2 id="anthropic关键是以前在哪个位置写过">Anthropic｜关键是「以前在哪个位置写过」</h2>
+<p><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Claude Prompt Caching</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching">带工具的缓存</a></p>
+<p><strong>怎么排。</strong> tools → system → messages。举例：稳定工具 schema、稳定说明和手册都不变，把 cache_control 放在最后一段手册，不要放在带时间戳的新问题。这里的 block 是 API 内容块，不是 token 数，也不是显存页。顶层 cache_control 会找最后一个合格块，适合追加型会话；显式标记可放在各自变化频率的边界，总额度最多四个。模型/平台门槛不同；并发冷启动先等首个响应开始，再发后续请求以便命中。</p>
+<p><strong>公开算法。</strong> 在标注断点写入整个前缀的累计 hash；读时从断点往前查，每个断点最多 20 个位置，包含它自己。比如已在第 15 块写入；新断点在 35，查 35…16，碰不到 15。若另有可用断点查得到 15，就能复用。仅第 6 块写入且含时间戳；改第 6 块不能自动命中前 5 块，因为当时没在那里写过。Claude API 上连续 tool_use 或连续 tool_result 各按一组计位置；不要把平台特例硬搬到托管版。文档披露了累计 hash 的语义，但<strong>没有</strong>公开其生产序列化、hash 算法、物理块表和集群路由。</p>
+<p><strong>存放与隔离。</strong> 官方说明缓存表示与加密学 hash 只放内存、不落盘；此处说的是 prompt caching 数据，不替代其它产品数据留存条款。短期缓存默认 5 分钟，也支持 1 小时，混用按官方要求长 TTL 断点在短 TTL 之前。Claude API、Claude Platform on AWS、Foundry 有组织与工作区隔离；Amazon Bedrock 与 Google 托管 Claude 文档写的是组织级，不能外推成同一个组织内每个客户都安全隔离。工具或系统指令前段改动会连带后续；工具选择、thinking、图片等具体规则按型号核对。</p>
+<p><strong>怎么用。</strong> 固定资料与增长历史分开设锚点；取 usage 的 read、creation、普通 input 三项看原因，而不是只看 input_tokens。默认 5 分钟写入常见倍率 1.25、1 小时 2、读取常见 0.1，实际型号例外看价表。缓存命中不代表该工具调用被授权。</p>
+<h2 id="google先区分-developer-api-与-google-cloud">Google｜先区分 Developer API 与 Google Cloud</h2>
+<p><a href="https://ai.google.dev/gemini-api/docs/caching">Gemini Developer API 缓存指南</a> · <a href="https://ai.google.dev/api/caching">API CachedContent</a> · <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching">Google Cloud 缓存概览</a></p>
+<p><strong>隐式怎么排、怎么找。</strong> 把一致的 system instruction 和稳定共享材料置前，变动问题靠后，保持工具配置不乱改。官方明确共享前缀、门槛与命中计量，未披露内部渲染的通用全序列、逐 token/块的查找窗口、hash、radix 结构或调度规则。开发者 API 的 Gemini 4 是隐式，不支持显式资源；文档列 4,096 token 门槛、当前 95% 读取折扣、命中特性 best-effort。<strong>文档另列 2027-01-12 的预告</strong>，将引入写入 1.25× 和默认最短 5 分钟折扣覆盖等变化；不要把未来条款用作今天的账单。Google Cloud 隐式分成两层：热层在内存，支持 durable 的型号在从热层驱逐时可写入耐久层，后续仍有机会命中。官方概览给出从创建起最长 24 小时、通常更早逐出；可仅关闭 durable 或关闭整个隐式缓存。这不是显式 cachedContents，也未说明磁盘格式或物理介质。</p>
+<p><strong>显式怎么用。</strong> 仅支持的型号与端点：把长期复用的 contents、需要的 systemInstruction、tools/toolConfig 在创建时一同定义；拿到名称，再在生成调用传 cachedContent 和新问题。开发者 API 用 cachedContents/{id}，Google Cloud 使用 projects/{project}/locations/{location}/cachedContents/{id}。能更新 TTL/expireTime，不是就地替换正文；文档、模型或配置版本变了就创建新对象。默认常见 60 分钟，按所选 API 查看存储费、到期语义和输入收费。看这次引用的 cached tokens；命名引用适用于已存在且受支持的资源，不等于证明每次都从显存加载同一份张量。缓存 token 仍占上下文。</p>
+<p><strong>存放与隔离。</strong> Cloud 明确按 project number 隔离，资源带区域；显式缓存是托管资源，并不等于使用方的 Cloud Storage bucket。GCS URI 若作为输入源，保留源对象版本；官方警告修改原对象可能使缓存不可用。显式缓存可在适用的区域/模式配置 CMEK，给指定服务代理授予密钥使用权；不应假定 CMEK 同样覆盖隐式或内存 KV。创建、查询、列举、更新、删除分别查 aiplatform.cachedContents.* IAM；发起生成还要查推理端点的权限。<strong>同项目下使用服务账号，不代表它自动知道终端用户能读哪份文件。</strong> 不把资源名当秘钥，不把拿到资源名当业务授权。具体物理层、hash、集群未公开。</p>
+<p><a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching/create">Cloud 创建/CMEK 指南</a> · <a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform">Cloud IAM 权限清单</a> · <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek">Cloud CMEK 适用范围</a></p>
+<h2 id="一张图照着组请求字段骨架不是可直接发送的-json">一张图照着组请求（字段骨架，不是可直接发送的 JSON）</h2>
+<pre class="text"><code>OpenAI Responses / 支持显式断点的模型
+  tools: 稳定的 schema 列表
+  prompt_cache_options: {mode: &quot;explicit&quot;, ttl: &quot;30m&quot;}
+  input: developer [稳定前缀… + prompt_cache_breakpoint: {mode: &quot;explicit&quot;}]
+         user [本次问题]
+
+Claude Messages
+  tools: 稳定的 schema 列表
+  system: [说明, 最后一段稳定资料 + cache_control: {type: &quot;ephemeral&quot;}]
+  messages: [本次问题]   # 需要滚动续聊时，再决定是否增加顶部自动断点
+
+Gemini GenerateContent / 明确支持显式缓存的模型
+  create CachedContent: {model, contents: 稳定资料, systemInstruction, tools, ttl}
+  generate: {cachedContent: 返回的名称, contents: 本次问题}
+  若为仅隐式型号，则去掉资源步骤，把共享材料排在新问题之前。</code></pre>
+<p>上线先看 <strong>请求里谁决定缓存位置，usage 报的是什么</strong>。相同的 API 字段名不能跨家照搬；这些例子都要先满足目标模型、区域、长度和身份权限。</p>
+</article><nav class="adjacent" aria-label="相邻章节"><a href="01-basics.html">上一章：先把 KV cache 讲清楚</a><a href="03-algorithms.html">下一章：四层实现怎么选</a></nav><footer>私人讲解笔记 · 2026-12-17 核验 · 教学示例不代表厂商实现</footer></main></div></body></html>

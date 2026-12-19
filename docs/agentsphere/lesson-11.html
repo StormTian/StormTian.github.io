@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 11 篇｜报表有几千行，示例助手 应该给模型看什么？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-03.html">专题 02｜上下文与记忆</a></nav>
+<header class="reading-head"><p class="eyebrow">第 11 篇 / 共 34 篇</p><h1>第 11 篇｜报表有几千行，示例助手 应该给模型看什么？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-03.html">专题
+02｜上下文与记忆</a> · <a href="lesson-10.html">上一篇：第
+10 篇</a></p>
+<p><strong>专题 02｜上下文与记忆 · 第 11 篇 · 2026 年 11 月 26
+日</strong></p>
+<p>昨天的 iOS 投放明细有 3,000 行，示例助手
+不用把它全发给模型：让查数服务用全量明细算出合计，保留完整报表，再把回答需要的数字和报表编号交给模型。要追查某一条，再读原报表。</p>
+<p>上篇说过，示例助手
+可以记住「金额用万元显示」，但不能用上次的调价解释这次上涨。这篇仍用同一份虚构数据，看今天的数字怎么从报表走到答案。</p>
+<h1 id="查数服务先把账算完">查数服务先把账算完</h1>
+<p>示例助手 收到的问题是：「昨天 iOS 投放消耗涨了多少，主要涨在哪？」运行 示例助手
+的程序把平台、两个对照时段和要看的指标交给查数服务。查数服务就是负责从业务数据里取数、按指定规则计算的程序。这次它找到了两份报表，每份有
+3,000 行，美国、英国、其他各 1,000
+行。以下数字都是教学用的，不是真实投放数据。</p>
+<p>查数服务先把同一组的金额加起来。这一步叫<strong>聚合</strong>，这里就是把美国的
+1,000 笔加成一笔，英国和其他也各加一遍。服务拿到了这张小表：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>对照日（万元）</th>
+<th>昨天（万元）</th>
+<th>增量（万元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>美国</td>
+<td>33.4</td>
+<td>55.4</td>
+<td>+22</td>
+</tr>
+<tr>
+<td>英国</td>
+<td>33.3</td>
+<td>37.3</td>
+<td>+4</td>
+</tr>
+<tr>
+<td>其他</td>
+<td>33.3</td>
+<td>35.3</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>100</td>
+<td>128</td>
+<td>+28</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果程序只截取原报表的前十行，模型会看到十笔美国投放，每笔 554
+元，加起来只有 5,540
+元。样本本身没有错，但它只回答了「开头十行加起来多少」，既没覆盖全表，也没覆盖英国和其他。三行分组合计虽然更短，却是读完全部明细之后得到的。<strong>少给模型看几行，不等于少拿几行来算账。</strong></p>
+<h1 id="程序把原报表留下再把小表交给模型">程序把原报表留下，再把小表交给模型</h1>
+<p>查数服务保存两份完整明细，并给各自分配一个能找回同一版报表的编号。这里把这种固定版本叫<strong>快照</strong>：之后即使有补录，旧编号仍指向当时算账用的那一份。分组合计和报表编号应该一起返回，且对应同一批数据；如果先算一遍、稍后从已变化的数据另存一份，编号就不能证明这张小表怎么算出来的。</p>
+<p>示例助手
+的程序接到结果后，把下面这些材料交给负责写答案的模型。「模型输入」就是模型这一次实际能读到的那些文字和数字。</p>
+<ol>
+<li><p><strong>问题与范围</strong>：解释 iOS
+投放的两个时段，金额用人民币万元显示，具体时段及筛选条件由查数服务随结果返回。</p></li>
+<li><p><strong>已核对的数字</strong>：美国、英国、其他各组的前后金额和总计。</p></li>
+<li><p><strong>从哪里来的</strong>：两个固定报表编号，例如
+<code>ios-base-v1</code> 和
+<code>ios-current-v1</code>。编号供程序回查，不需要模型从编号猜时间或范围。</p></li>
+</ol>
+<p>模型据此可以写：「昨天从 100 万元升到 128 万元，净增 28
+万元。美国增加 22 万元，占净增额约 79%。」这里的 79% 是 22 除以
+28，说的是钱涨在哪里。表里没有调价记录，模型不能把美国投放涨了写成美国调价造成的。需要解释调价、活动或流量变化时，要另找那类证据。</p>
+<h1 id="用户继续问再打开同一版报表">用户继续问，再打开同一版报表</h1>
+<p>比如用户接着问：「美国昨天的明细是什么样的？先给我看十条。」示例助手
+的程序这时用 <code>ios-current-v1</code>
+回查。查数服务先确认当前用户仍有权查看该报表，再按「美国」筛选，用固定顺序返回十条并标明显示范围。模型可以介绍这十条，但依然不能拿它们代替美国的
+1,000 条。如果用户改问「美国哪条消耗最高」，就让服务在这 1,000
+条里排序、取第一条，不让模型从预览里挑。</p>
+<p>如果接手的程序还能看到报表编号，但明细文件找不到了，或者用户已没有权限，就如实说当前不能打开该版本的明细。不要用同样条件悄悄再查一遍，把新数字当旧证据。确实需要重查时，把它作为新结果，写明查询时间和范围。汇总数字也要按当前权限交付：明细读取失败不一定让旧汇总变错，但用户无权访问时，不能拿缓存里的汇总绕开检查。</p>
+<h1 id="源码选读改的是消息正文调用编号保留">源码选读：改的是消息正文，调用编号保留</h1>
+<p><a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/backend/packages/harness/deerflow/agents/middlewares/tool_output_budget_middleware.py#L646-L689" rel="noopener noreferrer">DeerFlow
+v2.2.0 的工具输出处理</a>
+是一个可对照的实现。它在工具返回结果后检查文字长度；对符合条件的长结果，可以把原文字放到文件，只在工具消息里放简短预览和可读取的位置。它不会替
+BI 服务计算上面的分组合计。</p>
+<p>下面是 <code>_patch_tool_message</code> 处理完正文后的最后一行：</p>
+<pre class="python"><code>return msg.model_copy(update=update)</code></pre>
+<p>运行到这一行之前，程序已经把处理后的正文填进
+<code>update</code>。这一行复制旧工具消息，只替换 <code>update</code>
+指定的字段。原来的工具调用编号没有被替换。所以即使正文从长文字换成预览和位置，程序仍知道这是原先那次调用的结果。这也接上第
+05
+篇：有美国、英国两次查询同时结束时，不能因为其中一个结果被裁短，就把它接到另一笔调用上。</p>
+<p>保留调用编号不等于保留文件。如果明细只留在原程序所在机器上，换一台机器接手，即使恢复出了文件位置，仍可能拿不到内容。要支持跨机器回查，就要保存到两边都能按权限访问的位置；保存没有成功时，不要向模型承诺可回查。</p>
+<h1 id="进阶选最小方案再测三个结果">进阶：选最小方案，再测三个结果</h1>
+<p>这条请求只想知道总额和各组贡献，查数服务直接返回小表通常就够了；只有确实要交付或追查明细时，才值得额外生成并保留完整文件。文件会带来保存成本和访问控制，还要约定多久删除。另一方面，行数少但每行文字很长时，仍可能放不进模型；文字长度用来判定「能否放进去」，不能决定「哪些数字足以回答问题」。</p>
+<p>可以让假查数服务返回两份报表：美国每条 334→554 元，英国 333→373
+元，其他 333→353 元，每组每期各 1,000
+条。这样不用接真实系统，就能同时验证三件事：</p>
+<ol>
+<li><p><strong>数字正确</strong>：原表排序改变，模型仍收到昨天 128
+万元、净增 28 万元、美国净增 22 万元；预览可以变，合计不能变。</p></li>
+<li><p><strong>交给模型的材料足够短</strong>：检查模型实际收到的内容，确认它看到了金额、对照范围和编号，没有收到
+3,000 行，也没有把开头十行当作全部。</p></li>
+<li><p><strong>后续能按原版本追查</strong>：模拟本期数据补录，再用旧编号回查。应读到旧版，且不重新发起原查询；删掉旧文件或撤掉权限后，再读应明确失败，不能偷偷拿新版替代。</p></li>
+</ol>
+<p>这一步让 示例助手
+能在保留证据的同时，只带着本轮需要的数字工作。下一篇接着讨论一个容易误算的情况：两张报表都完整，但「消耗」的统计口径变了，两个数字还能不能直接相减？</p>
+<h1 id="选做练习">选做练习</h1>
+<p>如果完整报表按国家重新排序，前十行从美国变成英国，但明细内容没有增删，这会改变「美国贡献约
+79% 的净增额」吗？</p>
+<p><strong>答案：</strong> 不会。79% 来自两期全量数据分别加总后得到的 22
+除以 28；排序只改变预览先看到哪些行。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#查数服务先把账算完">查数服务先把账算完</a></li><li class="level-1"><a href="#程序把原报表留下再把小表交给模型">程序把原报表留下，再把小表交给模型</a></li><li class="level-1"><a href="#用户继续问再打开同一版报表">用户继续问，再打开同一版报表</a></li><li class="level-1"><a href="#源码选读改的是消息正文调用编号保留">源码选读：改的是消息正文，调用编号保留</a></li><li class="level-1"><a href="#进阶选最小方案再测三个结果">进阶：选最小方案，再测三个结果</a></li><li class="level-1"><a href="#选做练习">选做练习</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-10.html" rel="prev"><small>上一讲</small><span>第 10 篇｜示例助手 换个对话以后，哪些旧信息还能用？</span></a><a href="lesson-12.html" rel="next"><small>下一讲</small><span>第 12 篇｜两张报表都没错，为什么不能直接相减？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

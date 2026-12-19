@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 02 篇｜上下文压缩后如何恢复任务 · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-01.html">专题 00｜把一个 Agent 跑起来</a></nav>
+<header class="reading-head"><p class="eyebrow">第 02 篇 / 共 34 篇</p><h1>第 02 篇｜上下文压缩后如何恢复任务</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-01.html">起跑专题</a></p>
+<p><strong>专题 00｜把一个 Agent 跑起来 · 第 2 讲</strong>　2026 年 11
+月 17 日</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>💡</p>
+<p>示例助手
+重启后，如果上一次的报表已经保存、还能读取，而且用户仍有权限，就用原报表继续。聊天里写着「查完了」，不能代替报表本身。</p>
+</div>
+<h1 id="一次正常的查数">一次正常的查数</h1>
+<p>用户说：「请解释昨天 iOS
+的消耗上涨，先不要改预算。」程序先把「昨天」固定为北京时间 11 月 16
+日，和前一天 11 月 15 日比较。这样即使第二天继续，也不会查错日期。</p>
+<p>示例助手 按三个步骤处理：</p>
+<ul>
+<li><p><strong>A：</strong> 查 11 月 15 日和 16
+日各渠道的花费。</p></li>
+<li><p><strong>B：</strong> 查 11 月 16 日有没有预算变更。</p></li>
+<li><p><strong>C：</strong>
+把两份结果放在一起，说明花费涨在哪，以及预算变更能否解释上涨。</p></li>
+</ul>
+<p>A 和 B 没有先后依赖，可以同时查。C
+要等两份结果。下面的账号和数字都是教学假设。</p>
+<p>如果负责执行的进程一直运行，把两份结果暂存在内存就够了。这个负责干活的进程也叫
+<strong>Worker</strong>。</p>
+<h1 id="ada-在重启后还需要什么">示例助手 在重启后还需要什么</h1>
+<p>第一次，A 返回了花费报表。B 等不到响应，旧 Worker 又在保存 A
+的报表前退出。接班的 Worker
+只看到聊天摘要：「渠道花费已查，预算记录待核。」这时用户说「继续」。</p>
+<p>新 Worker 不能直接跳过
+A，因为报表只在旧进程的内存里，现在已经不在了。若查询仍获授权、成本可接受，按原来的日期和统计口径重查
+A 和 B 即可。若 A 查一次很慢，下次就值得把 A 的结果提前存下来。</p>
+<p>把很长的聊天缩成一段说明，叫<strong>上下文压缩</strong>。摘要能告诉模型用户原来问的是什么，不会把那份已丢失的报表变回来。</p>
+<p>下面改动程序：每个关键步骤做完时，把结果和进度存到进程重启后仍能读取的地方。新进程再从记录里的未完成步骤继续。这叫<strong>执行恢复</strong>。</p>
+<p>例如，A 的报表保存为 E1。接着把「A 完成，报表编号
+E1」写进任务进度。下次重启时，程序能用编号把原报表读回来。</p>
+<h1 id="ada-实际保存和读取的内容">示例助手 实际保存和读取的内容</h1>
+<h2 id="模型读到的聊天摘要">模型读到的聊天摘要</h2>
+<p>它写目标、约束和待验证事项。例如：「分析 11 月 16 日 iOS
+消耗上涨。只读，不能改预算。渠道 X
+可能是主要增量来源。预算记录待核；已保存的渠道证据编号是 E1。」</p>
+<p>这段摘要告诉模型要继续分析什么、什么动作不能做、哪个原因尚未查实。但程序不能用摘要里的「已保存」直接判断
+A 已完成。</p>
+<h2 id="程序读到的任务记录">程序读到的任务记录</h2>
+<p>负责安排步骤和处理失败的程序，叫<strong>运行时</strong>。它会保存一份自己能读取的状态，叫<strong>检查点</strong>。例如，程序可以用下面这份记录找到要继续的步骤：</p>
+<p>下面是教学例子，不是 LangGraph 或实际 示例助手
+的存储格式。一个键值是一个可明确检查的事实：</p>
+<pre class="text"><code>运行编号：spend-review-001
+比较日期：11 月 15 日与 11 月 16 日
+时区：Asia/Shanghai
+允许操作：只读
+流程版本：analysis-v1
+
+A：完成；证据 E1 已保存
+B：超时；暂无成功结果
+C：等待 A 和 B</code></pre>
+<p>运行编号用来找回正确的工作，固定日期防止「昨天」在午夜以后变成另一天。流程版本用于检查新代码还能不能理解旧记录。将只读范围存进任务，能保留用户原来的边界；但恢复时还要检查<strong>现在</strong>是否有权读取数据，不能把过去的权限当成永久通行证。</p>
+<h2 id="程序按-e1-读取的报表">程序按 E1 读取的报表</h2>
+<p>E1
+是已经保存的报表编号。任务记录保存编号，实际数据、统计口径和来源放在报表里。假设
+E1 查到的是：</p>
+<pre class="text"><code>渠道 X：80,000 → 120,000，多 40,000
+渠道 Y：20,000 → 21,000，多 1,000
+合计：100,000 → 141,000，多 41,000</code></pre>
+<p>所以 X 占增量的 40,000 ÷ 41,000，约
+<strong>97.6%</strong>。这是金额贡献，不是因果。即使后来 B 查到 X
+当天预算从 100,000 调到
+150,000，也只证明同一天有这项变更；缺少分时数据或对照时，不能说它造成了全部增长。</p>
+<h1 id="重启后怎样接着执行">重启后怎样接着执行</h1>
+<p>还是这次查数。现在 A 返回后，程序会先保存报表，再登记步骤完成：</p>
+<ol>
+<li>宿主固定日期和账号，A、B 开始查。</li>
+</ol>
+<p>A 的接口返回，运行时先确认 E1 已保存、确实可以读回，再记录 A
+完成并引用 E1。</p>
+<ol start="3">
+<li><p>B 第一次超时，没有可用的成功结果。</p></li>
+<li><p>原 Worker 退出。新 Worker
+先读工单和保存的结果，不重新解释「昨天」。</p></li>
+<li><p>如果 E1 能读、口径匹配、用户现在仍有权限，就复用 E1。B
+是只读且适合重试，按次数和时间上限重新查。</p></li>
+<li><p>核对两份结果的日期、范围和数据版本，再让 C 分析。若 B
+始终缺失，可以报告 A 已证实的贡献，并说明原因尚未核实。</p></li>
+</ol>
+<p>如果 A 的完成记录还在，但 E1 已丢失，新 Worker 不能把查不到的数据当成
+0。它只能在原口径下补查，或者向用户说明这部分数据暂时拿不到。</p>
+<p>能用同一事务的场景，可把结果与完成记录一起提交；不能时，先让结果能读，再提交引用，并明确异常和清理策略。两份记录的保留期也要配套，不能进度还在、结果已经删了。</p>
+<h2 id="进阶a-已保存但这一批步骤还没全结束">进阶：A
+已保存，但这一批步骤还没全结束</h2>
+<p>有的框架要等 A、B 都完成，才生成整个批次的检查点。B
+失败时，整批虽然还没结束，A 的报表却可能已经单独保存。</p>
+<p>如果所用框架支持单独保存每个步骤的输出，而且保存位置在重启后仍可访问，新
+Worker 就可以复用 A，只重查 B。</p>
+<p>LangGraph 把能并行执行的一轮节点叫
+<strong>super-step</strong>，先理解成「同一批可运行的步骤」即可。它把尚未合入完整检查点的节点输出称为
+<strong>pending
+writes</strong>。这个英文名不表示「还在内存、尚未落盘」：已经通过存储组件保存的节点输出，仍可因为整批未完成而叫这个名字。复用的前提是确实写进了能跨重启保留的存储，而不是只用内存。<a href="https://docs.langchain.com/oss/python/langgraph/persistence" rel="noopener noreferrer">官方持久化说明</a>
+· <a href="https://docs.langchain.com/oss/python/langgraph/checkpointers#checkpoints" rel="noopener noreferrer">官方检查点说明</a></p>
+<h2 id="想读代码langgraph-怎样按编号找回-a-的结果">想读代码：LangGraph
+怎样按编号找回 A 的结果</h2>
+<p><a href="https://github.com/langchain-ai/langgraph/blob/1.0.0/libs/langgraph/langgraph/pregel/_loop.py#L483-L485" rel="noopener noreferrer">LangGraph
+1.0.0 的运行循环</a> 中，在准备好本轮任务以后有这两行：</p>
+<pre class="python"><code>if self.skip_done_tasks and self.checkpoint_pending_writes:
+    self._match_writes(self.tasks)</code></pre>
+<p>第一行问：「现在应跳过已完成的任务，而且有先前的分步结果吗？」满足条件才调用下面的匹配逻辑。<a href="https://github.com/langchain-ai/langgraph/blob/1.0.0/libs/langgraph/langgraph/pregel/_loop.py#L542-L547" rel="noopener noreferrer">同版本匹配函数</a>
+里有：</p>
+<pre class="python"><code>if task := tasks.get(tid):
+    task.writes.append((k, v))</code></pre>
+<p>不熟悉 Python 的 <code>:=</code> 也没关系：先用任务编号
+<code>tid</code>
+去找任务；找到后，把键和值挂回该任务的结果。完整函数会先跳过错误、中断与继续控制记录。它不是根据一句「A
+查完了」来打勾，而是在按编号接回实际输出。</p>
+<p>这只解释固定版本里的一个匹配点，不意味着任何部署都保证硬重启后数据完好，也不是跨服务写入恰好一次的证明。检查点在内存里，进程关了状态依然会丢。当前官方文档可以补概念，但不应倒推旧版拥有后来增加的能力。</p>
+<p>还有一个产品坑：<strong>同一个线程编号不等于续跑。</strong>
+编号类似打开同一本笔记；你可以接着写旧任务，也可以开新问题，甚至从旧页重放。用户点「继续」，不要实现成再发送一遍最初问题。应该按所用框架的续跑方式载入原状态，而不是默认送进一份新输入。<a href="https://docs.langchain.com/oss/python/langgraph/checkpointers#choose-how-to-continue-a-thread" rel="noopener noreferrer">官方区分继续与重放</a></p>
+<h1 id="什么时候值得保存中间结果">什么时候值得保存中间结果</h1>
+<p>先做一条昂贵的只读链路，而不是先造记忆平台：给 A、B
+各一个任务编号，保存固定输入与结果引用；重启后，读回授权状态和证据，能用的复用，不能用的明确补查或报告缺口；最后才把必要证据送给模型。不把连接凭据、租约或整段错误堆栈交给模型。</p>
+<p>如果 A 查一次要 40 秒，B 只要 2 秒且常超时，让每次 B 失败都重跑
+A，恢复会很慢。若两项都是几十毫秒的读取，增加远端存储反而可能更贵。先测节点耗时、失败位置、重跑次数和保存成本，再决定哪些边界值得存。真正上线还要限制两个接班
+Worker 同时处理同一运行，避免各自都以为自己是唯一执行者。</p>
+<h1 id="可选练习">可选练习</h1>
+<p>A 的报表已经保存，B 第一次查询超时。重启后权限和统计口径都没变，B
+再查一次成功。A 和 B 各查了几次？</p>
+<p><strong>答案：</strong> A 查 1 次，新进程读回原报表 E1；B 查 2
+次，一次超时、一次成功。这个例子假定没有别的自动重试。</p>
+<p><strong>带走一句：模型记得什么、程序已经做了什么、外部业务实际发生了什么，要用不同的证据回答。</strong>
+<a href="lesson-03.html">下一篇：草稿已创建但响应丢了，怎么安全重试</a>处理的是上面最后一道题。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#一次正常的查数">一次正常的查数</a></li><li class="level-1"><a href="#ada-在重启后还需要什么">示例助手 在重启后还需要什么</a></li><li class="level-1"><a href="#ada-实际保存和读取的内容">示例助手 实际保存和读取的内容</a></li><li class="level-2"><a href="#模型读到的聊天摘要">模型读到的聊天摘要</a></li><li class="level-2"><a href="#程序读到的任务记录">程序读到的任务记录</a></li><li class="level-2"><a href="#程序按-e1-读取的报表">程序按 E1 读取的报表</a></li><li class="level-1"><a href="#重启后怎样接着执行">重启后怎样接着执行</a></li><li class="level-2"><a href="#进阶a-已保存但这一批步骤还没全结束">进阶：A
+已保存，但这一批步骤还没全结束</a></li><li class="level-2"><a href="#想读代码langgraph-怎样按编号找回-a-的结果">想读代码：LangGraph
+怎样按编号找回 A 的结果</a></li><li class="level-1"><a href="#什么时候值得保存中间结果">什么时候值得保存中间结果</a></li><li class="level-1"><a href="#可选练习">可选练习</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-01.html" rel="prev"><small>上一讲</small><span>第 01 篇｜工具和 Skill 按需加载</span></a><a href="lesson-03.html" rel="next"><small>下一讲</small><span>第 03 篇｜草稿已创建但响应丢了，怎么安全重试</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

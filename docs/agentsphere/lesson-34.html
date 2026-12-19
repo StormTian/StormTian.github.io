@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 34 篇｜发布显示成功，小林为什么还是拿到旧答案？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-06.html">专题 05｜发布与治理</a></nav>
+<header class="reading-head"><p class="eyebrow">第 34 篇 / 共 34 篇</p><h1>第 34 篇｜发布显示成功，小林为什么还是拿到旧答案？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">AgentSphere
+总目录</a> · <a href="topic-06.html">专题
+05｜发布与治理</a></p>
+<p><strong>专题 05｜发布与治理 · 第 6 讲 · 2026 年 12 月 19
+日</strong></p>
+<p><strong>发布任务显示成功，只说明这次发布任务做完了。</strong>
+如果小林还收到旧答案，先对照他的这一次请求，查清程序实际用了哪份配置、哪份办事说明、哪一天的数据。证据没齐前，不扩大试用。</p>
+<h1 id="发布单绿了但试用没通过">发布单绿了，但试用没通过</h1>
+<p>上一讲，负责人批准了发布计划
+P7：让小林试用新版，小周继续用旧版。发布任务完成后，单子亮了绿灯。</p>
+<p>小林发出一条新问题：「昨天多花了多少？」示例助手 回「比前天多 33
+万元」。这是留在旧版的小周应该看到的答案，不是小林应该看到的。</p>
+<p>虚构报表里，昨天花了 134 万元，前天 101 万元，上周同一天 98
+万元。旧版的办事说明 S1 要与前天比，所以是 33 万元；新版说明 S2
+要与上周同一天比，所以是 36
+万元。<strong>要核对的不只是数字，还包括实际比较了哪天。</strong>
+恰好相同的数字也可能来自两种不同查法。</p>
+<h1 id="沿小林这一次请求往下查">沿小林这一次请求往下查</h1>
+<p>先给这次问题一个编号，例如
+R17。这个编号像回执上的流水号，作用是把几段记录连成同一趟处理过程。不要拿小林前一条聊天、另一台机器现在的配置，或者稍后另查到的数据来补
+R17 的空白。</p>
+<p><strong>第一站：接收请求的程序。</strong>
+它读到哪一份试用名单，又把小林送到哪条处理路线？如果 R17
+读的是旧名单，判定小林不参加试用，先查名单更新有没有到达这个入口。如果名单已经更新，却仍选了旧路线，先查入口如何选路。此时还没有证据说是办事说明本身有问题。</p>
+<p><strong>第二站：实际办事的程序。</strong> 如果入口已经把 R17
+送到新版路线，继续看接手的程序实际载入了 S1 还是 S2。如果记录显示载入
+S1，就去查这台程序如何选择说明，例如新版准备好了但它仍拿着旧副本。光在入口看到「预计使用
+S2」，不能证明接手程序真的读了 S2。</p>
+<p><strong>第三站：实际查询与回答。</strong> 如果接手程序确实读了
+S2，核对它查数时送出的日期条件。如果仍查前天，先看说明有没有被正确转成查询条件。如果实际查的是上周同一天，却答成
+33
+万元，再分别核对报表返回的数字与最终回答。此时重发同一份新版，不一定能修掉错误。</p>
+<p>这三站不是要新建三套监控。如果已有请求记录，只把 R17
+对应的几行放在一起就能开始。缺一站就写「还没核实到这里」，不要因为日志少而把责任猜给某台机器。</p>
+<h1 id="顺手核对小周但不要拿他的成功替小林签字">顺手核对小周，但不要拿他的成功替小林签字</h1>
+<p>让小周也在这次发布后发一条新问题，并留自己的编号。他应继续用
+S1、与前天比、多 33
+万元。他是<strong>对照</strong>，也就是本次计划里本该保持不变的人。</p>
+<p>如果小林仍是旧版、小周保持旧版，先暂停扩大范围，沿 R17
+找原因。如果小周也跑到了
+S2，那已经观察到计划外的人被切换：停止扩大，按批准的切回方案处理，再发新请求确认，而不是只看开关变回去。一次异常能证明这次有错，不足以说明所有用户都受影响。</p>
+<p>没有两条能串起来的运行记录时，可以保留「发布任务成功」并另记「试用生效未核实」。两个状态可以同时为真。</p>
+<h1 id="选读在同一张单上保留三行证据">选读：在同一张单上保留三行证据</h1>
+<p>不必让 QA 回到聊天翻历史。可以在同一张交付单留三行：<strong>P7
+谁批准、批准给谁</strong>；<strong>哪一笔发布执行、执行结果如何</strong>；<strong>小林和小周各自的新请求到底跑了哪版</strong>。第三行写请求编号和核实结果，不必复制整份投放数据。</p>
+<p>用 GitLab
+做发布的团队，可以让部署通知提醒程序回查对应项目和部署编号。<a href="https://docs.gitlab.com/user/project/integrations/webhook_events/#deployment-events" rel="noopener noreferrer">GitLab
+的部署事件说明</a>区分执行状态与审批动作：支持该事件的版本和级别里，一条
+<code>approved</code>
+可以只是一个人的批准，不等于全部审批满足或已经部署。<a href="https://docs.gitlab.com/api/deployments/#retrieve-a-deployment" rel="noopener noreferrer">查询某一次部署的接口</a>能核对执行状态；即使它返回
+<code>success</code>，小林的实际版本仍要从 R17
+的处理记录中核实。晚到的一条审批通知，也不应把已经核实的执行和试用结果盖回去。</p>
+<p>用假记录先核验四种情况：只有部署成功、没有请求记录，标「未核实」；小林旧名单和旧路线，指出入口记录；路线正确但加载
+S1，指出接手程序；小林正确而小周误上
+S2，指出范围越界并停止扩大。再放一组正常对照，小林 S2/+36 万、小周
+S1/+33 万。这里是验收设计，不是 GitLab 或 示例助手 实测。</p>
+<h1 id="下一篇">下一篇</h1>
+<p>现在能分清「批准了」「执行了」「使用者真的拿到新版了」。下一篇把这个专题收束成一张发布检查单，标清什么时候可以扩大、什么时候该停，以及出问题时该留下什么给下一组同学。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#发布单绿了但试用没通过">发布单绿了，但试用没通过</a></li><li class="level-1"><a href="#沿小林这一次请求往下查">沿小林这一次请求往下查</a></li><li class="level-1"><a href="#顺手核对小周但不要拿他的成功替小林签字">顺手核对小周，但不要拿他的成功替小林签字</a></li><li class="level-1"><a href="#选读在同一张单上保留三行证据">选读：在同一张单上保留三行证据</a></li><li class="level-1"><a href="#下一篇">下一篇</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-33.html" rel="prev"><small>上一讲</small><span>第 33 篇｜产品和 QA 都通过了，示例助手 为什么还不能直接上线？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

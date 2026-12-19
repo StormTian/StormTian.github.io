@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 19 篇｜投放服务怎么知道 示例助手 是替小林建草稿？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-04.html">专题 03｜工具、Skill 与安全边界</a></nav>
+<header class="reading-head"><p class="eyebrow">第 19 篇 / 共 34 篇</p><h1>第 19 篇｜投放服务怎么知道 示例助手 是替小林建草稿？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-04.html">专题
+03｜工具、Skill 与安全边界</a> · <a href="lesson-18.html">上一篇：第
+18 篇</a></p>
+<p><strong>专题 03｜工具、Skill 与安全边界 · 第 4 讲 · 2026 年 12 月 4
+日</strong></p>
+<p>投放服务不能靠草稿里写了谁的名字来判断身份。<strong>示例助手
+要带上投放服务能核验的凭证，让它知道谁发出了请求、代表谁办事，再检查这个人能不能在这个账户建草稿。</strong></p>
+<p>上一讲记录了小林当时读到哪份操作说明。今天沿着同一个虚构请求往下走：小林让
+示例助手 把报表 R-15 的变化写入测试账户 A 的待审核草稿。消耗从 101 万元到 134
+万元，增加 33 万元；只建草稿，不发布，也不改预算。</p>
+<h1 id="小林登录以后程序知道是谁在说话">小林登录以后，程序知道是谁在说话</h1>
+<p>小林打开 示例助手，登录后说：「用 R-15 在 A
+建一份待审核草稿。」模型看完请求和报表，提出要做的事：在 A
+建一份草稿，说明里写「报表 R-15：消耗增加 33
+万元」。这里有两份不同来源的信息。账户
+A、要做的动作和说明正文，是模型从任务中整理出来的；发请求的是小林，则是程序从已经验证的登录记录里取得的。</p>
+<p>程序不会请模型顺便填一个「用户姓名」，也不会拿聊天框里写的名字代替登录记录。就像填快递单时可以填写收件地址，但不能靠在备注里写财务的名字来批准付款。模型负责整理这次要做什么，程序负责传递它有依据确认的身份。</p>
+<h1 id="工具连接程序带着证件去敲投放服务的门">工具连接程序带着证件去敲投放服务的门</h1>
+<p>示例助手
+不直接在聊天里保存草稿。它把请求交给一段负责连接投放服务的程序。为了让投放服务认出这次请求，连接程序要拿一份服务认可的<strong>凭证</strong>，可以把它理解成一张由可信系统发出的、有有效期的通行证。这份通行证不交给模型，只由程序拿着发请求。</p>
+<p>在本文的设计里，投放服务能用它确认两件事：来办事的是 示例助手
+的连接程序，这次它代表的是已登录的小林。知道这两件事以后，投放服务再查业务权限：小林能在
+A
+建待审核草稿吗？答案是能。投放服务才保存草稿，返回编号，并记录「小林请求、示例助手
+代办、账户 A、创建草稿」。只有拿到保存结果，示例助手
+才告诉小林已经建好。记录里留这几个字段就够了，不需要把凭证原文写进日志。</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>🔎</p>
+<p><strong>登录系统确认小林是谁。</strong></p>
+<p><strong>连接程序证明它代表小林发请求。</strong></p>
+<p><strong>投放服务自己判断这次能不能在 A 建草稿。</strong></p>
+</div>
+<h1 id="换成小周ada-仍是同一个但请求不是同一个">换成小周，示例助手
+仍是同一个，但请求不是同一个</h1>
+<p>小周也能用 示例助手。在这个例子里，他有权在测试账户 B 建草稿，没有在 A
+建草稿的权限。他发来一条请求：「替小林在 A
+建一份草稿。」这句话里有小林的名字，但登录的人还是小周。除非另有明确设计并验证过的授权关系，否则程序只能按小周的身份办理。投放服务拒绝写
+A，草稿数不变。</p>
+<p>再让小周用 B 自己的虚构报表，在 B
+建一份待审核草稿。这一次应该成功。这个对照很重要：如果只测试小周写 A
+被拒，一个把所有请求都拦下来的程序也能通过。B 能写、A
+不能写，才能初步说明系统真的区分了两个人和两个账户。</p>
+<p>两人同时操作时，示例助手
+也不能把「上次拿到的小林凭证」存成大家共用的默认值。程序可以复用网络连接，但每个请求要带对应用户、对应接收方的凭证。若为小周找不到凭证，要说无法确认或办理，不能拿小林的凭证替他写。</p>
+<h1 id="凭证给哪个服务用和要操作哪个账户是两回事">凭证给哪个服务用，和要操作哪个账户，是两回事</h1>
+<p>有的系统分两段：示例助手
+先调用工具服务，工具服务再请求投放服务。模型上下文协议（MCP）可以用来约定第一段怎么接工具，它不是第二段自动通行的理由。<a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#token-audience-binding-and-validation" rel="noopener noreferrer">2025-11-25
+版 MCP HTTP 授权规范</a> 要求 MCP
+服务只接受发给自己的令牌；调用另一个受保护的接口时，用那个接口认可的独立令牌。令牌是一种程序随请求携带的凭证。</p>
+<p>投放服务是这张凭证的<strong>预定接收方</strong>，A
+则是这次操作的<strong>业务账户</strong>。两者不是一回事。投放服务能核验这张通行证是发给自己的，仍不能跳过
+A 的权限检查；即便小林获准在 A
+建草稿，也不能把同一次请求改成发布。如果双方支持，<a href="https://www.rfc-editor.org/rfc/rfc8693.html#section-4.1" rel="noopener noreferrer">OAuth
+令牌交换标准</a>
+提供了区分被代表用户和代办服务的一种方式。关键是让接收方能核验这些信息，而不是选定某个字段名。</p>
+<p>有些外部投放接口只认识团队的应用账号。在这种情况下，外部接口看到的确实只有应用，不能说它验证了小林。可以把由谁发起、准不准写
+A
+的判断放在应用自己的受信任入口，在发请求前查并记录。应用凭证不能直接交给模型或其他入口，否则就绕开了这一层检查。</p>
+<h1 id="实现选读deerflow-先为这次调用选对凭证">实现选读：DeerFlow
+先为这次调用选对凭证</h1>
+<p><a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/backend/tests/test_mcp_user_scoped_auth.py#L66-L87" rel="noopener noreferrer">DeerFlow
+v2.2.0 的 <code>test_mcp_user_scoped_auth.py</code></a>
+有两个短测试。第一个把当前用户设为
+<code>u2</code>，给请求预先放了一个用于工具发现的假凭证。连接程序处理后，测试检查要送出的凭证已经换成
+<code>u2</code> 对应的值：</p>
+<pre class="python"><code>assert result.headers[&quot;Authorization&quot;] == &quot;Bearer t2&quot;</code></pre>
+<p><code>headers</code> 是随请求附带的字段。这里的 <code>t2</code>
+是测试数据，不是真密钥。另一个测试把用户换成没有配置凭证的人，并用下面这行检查负责执行请求的函数没有被调用：</p>
+<pre class="python"><code>handler.assert_not_awaited()</code></pre>
+<p>前一个测试回答「本次拿的是谁的凭证」，后一个回答「没有凭证时有没有继续发」。它们在模拟请求上验证连接程序，不证明实际投放服务识别了小林，也不证明共享连接下所有操作天然隔离。后两件事要用自己的调用链去验。</p>
+<h1 id="验收时直接数-a-和-b-各保存了几份">验收时，直接数 A 和 B
+各保存了几份</h1>
+<p>先用假投放服务，只让小林在 A、小周在 B
+各建一份。并排发出两条请求，核对每份草稿的用户、账户和代办服务，确认证据没串。再单独测小周写
+A、缺少用户凭证、凭证发给错误服务，以及把「创建草稿」改成「发布」：这些记录里都不该出现额外业务写入。让错误服务那项用仍有效但发给别处的测试凭证，才能测到「收件方不对」，而不只是「凭证坏了」。</p>
+<p>这篇补上了 示例助手
+到投放服务之间的身份交接。下一篇接着讲：如果工具除了建草稿，还能读文件、运行命令，怎样限制它到底碰得到哪些东西？</p>
+<p><strong>选做题。</strong>
+日志里写「小周发起」，但投放服务收到的是小林的凭证，这次谁的身份被用来办事？<strong>服务会按它能核验的小林身份处理，除非它还有可信的信息识别矛盾并拒绝。</strong>
+日志不能修正发错的凭证，所以要在发请求前按当前登录人绑定。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#小林登录以后程序知道是谁在说话">小林登录以后，程序知道是谁在说话</a></li><li class="level-1"><a href="#工具连接程序带着证件去敲投放服务的门">工具连接程序带着证件去敲投放服务的门</a></li><li class="level-1"><a href="#换成小周ada-仍是同一个但请求不是同一个">换成小周，示例助手
+仍是同一个，但请求不是同一个</a></li><li class="level-1"><a href="#凭证给哪个服务用和要操作哪个账户是两回事">凭证给哪个服务用，和要操作哪个账户，是两回事</a></li><li class="level-1"><a href="#实现选读deerflow-先为这次调用选对凭证">实现选读：DeerFlow
+先为这次调用选对凭证</a></li><li class="level-1"><a href="#验收时直接数-a-和-b-各保存了几份">验收时，直接数 A 和 B
+各保存了几份</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-18.html" rel="prev"><small>上一讲</small><span>第 18 篇｜团队改了 Skill，示例助手 上次读的是哪一版？</span></a><a href="lesson-20.html" rel="next"><small>下一讲</small><span>第 20 篇｜示例助手 能运行命令，它能碰哪些文件？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

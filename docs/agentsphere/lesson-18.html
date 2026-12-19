@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 18 篇｜团队改了 Skill，示例助手 上次读的是哪一版？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-04.html">专题 03｜工具、Skill 与安全边界</a></nav>
+<header class="reading-head"><p class="eyebrow">第 18 篇 / 共 34 篇</p><h1>第 18 篇｜团队改了 Skill，示例助手 上次读的是哪一版？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-04.html">专题
+03｜工具、Skill 与安全边界</a> · <a href="lesson-17.html">上一篇：第
+17 篇</a></p>
+<p><strong>专题 03｜工具、Skill 与安全边界 · 第 3 讲 · 2026 年 12 月 3
+日</strong></p>
+<p>想知道 示例助手
+上次按哪份说明做事，要看那次任务留下的记录，不能打开今天的最新版来猜。<strong>任务开始时记下选了哪一版；真正读到说明时，再记下当时交给模型的文字。</strong></p>
+<p>上一讲，小林有权在测试账户 A
+创建待审核草稿。今天继续这个虚构例子：小林让 示例助手 把报表 R-15
+的变化写进草稿。结果没有变，还是从 101 万元升到 134 万元，多了 33
+万元；变的是团队后来要求把报表编号也写进去。</p>
+<h1 id="小林建草稿时团队还在用旧说明">小林建草稿时，团队还在用旧说明</h1>
+<p>小林说：「用 R-15 在 A 建一份待审核草稿，先别发布。」示例助手
+的程序为这次任务选了第 1 版 Skill。这里的 Skill
+是团队给模型看的操作说明；它可以不止一页，还能带上填写模板。程序把「第 1
+版」记在这次任务的记录里。这个记录说明了去哪里找文件，还不说明模型已经读过那些文件。</p>
+<p>随后，程序把说明和需要的模板交给模型。模型看见的模板说，把消耗变化写成一句话。示例助手
+按上一讲的步骤检查权限，查到 R-15，并在 A
+保存一份待审核草稿。草稿正文是：「消耗从 101 万元升到 134 万元，增加 33
+万元。」程序留下两类记录：操作说明里实际交给模型的文字，以及投放系统返回的草稿编号。它没有发布广告，也没改预算。</p>
+<h1 id="团队更新说明旧草稿不会跟着变">团队更新说明，旧草稿不会跟着变</h1>
+<p>第二天，团队发现审核人光看数字还得去找报表，便把模板改成「说明开头先写报表编号」。团队保存为第
+2 版。为了比较，小林单独发起一次新的测试任务，仍用
+R-15。程序给新任务选第 2 版，模型按更新后的模板写：「报表 R-15：消耗从
+101 万元升到 134 万元，增加 33 万元。」</p>
+<p>审核人再打开旧草稿，第一句当然还没有
+R-15。要核实为什么，可以看旧任务实际留下的说明，而不是去看今天的模板，然后误以为
+示例助手
+漏填了一项当时还没有的要求。草稿里漏了一个字段，本身也不能证明读的是哪一版：模型有可能读了新版，却仍然忘了写。<strong>看结果是为了发现差别，看读取记录才知道当时交给了模型什么。</strong></p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>🧾</p>
+<p><strong>任务选用的版本：</strong> 第 1 版能用哪些文件。</p>
+<p><strong>这次读取的记录：</strong> 模型收到了哪个文件、哪段内容。</p>
+<p><strong>业务结果：</strong>
+哪一份草稿真的保存了。回看记录不用再建一次。</p>
+</div>
+<h1 id="入口文件没改里面的模板也可能已经换了">入口文件没改，里面的模板也可能已经换了</h1>
+<p>假设两版 Skill 的首页都叫
+<code>SKILL.md</code>，内容始终是「按草稿模板填写」，真正改变的是
+<code>references/draft-template.md</code>。这时哪怕逐字比对首页，也分不出第
+1 版和第 2
+版。要区分它们，可以给包含首页和引用文件的<strong>整套资料</strong>一个不会被覆盖的版本号，再单独记录这次成功读到了哪个文件。</p>
+<p>如果说明太长，程序只给了模型前几行，就把读取记录标成「只读到一部分」。如果模板根本没读到，就别拿「系统里装了这一版」当作它被读过的证据。要能核对原话，可以存一份获准留存的短摘录，或保存一个能找回它的位置。只留下一个内容指纹，可以用来验证后来找到的文字是否相同，不能从指纹还原原文。记录也要遵守原本的访问限制，不能靠历史页把说明、报表或凭证开放给原本看不到的人。</p>
+<h1 id="任务中断后别悄悄换成今天的说明">任务中断后，别悄悄换成今天的说明</h1>
+<p>假设第 1
+次任务读完首页就停了，还没拿到模板，也没有开始写入。第二天恢复的是同一次任务，程序应从它已经选定的第
+1 版拿模板；现在默认是第 2 版，不等于旧任务也该自动升级。若第 1
+版找不到，就明确告诉小林这一步无法按原版继续，而不是悄悄换成新版。确实要用新版时，把它当作一次有记录的更新或新任务。</p>
+<p>如果旧任务已经把草稿保存了，回看时直接打开原编号，不再提交一遍。反过来，就算能找回同一版说明，也只能确保说明没换；要核对完整过程还需要当时的报表、准备写入的内容和实际工具结果。即使材料齐全，重新提问也不能保证模型逐字给出相同答案。</p>
+<h1 id="实现选读deerflow-怎么记下实际交出去的文字">实现选读：DeerFlow
+怎么记下实际交出去的文字</h1>
+<p><a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/backend/tests/test_skill_usage.py#L92-L131" rel="noopener noreferrer">DeerFlow
+v2.2.0 的 <code>test_skill_usage.py</code></a>
+有个测试故意让工具返回的文字受长度限制。工具是在模型提出请求后，由程序实际执行的操作；这里的操作只是读取说明文件。下面是测试末尾的两条实际检查：</p>
+<pre class="python"><code>assert usage[&quot;content_hash&quot;] == hashlib.sha256(result.content.encode()).hexdigest()
+assert usage[&quot;partial&quot;] is True</code></pre>
+<p>第一行检查：记录里存的<strong>内容指纹</strong>要对得上工具最后返回的文字。指纹是一串可以反复算出来、用来比对内容的字符，这里用的是
+SHA-256。测试取的是
+<code>result.content</code>，也就是限制长度之后交给模型的文字；不是拿磁盘上的完整文件来算。第二行检查：这个例子确实只返回了部分内容，所以
+<code>partial</code> 必须为真，不能在历史里把它显示成全文。</p>
+<p><a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/backend/tests/test_run_journal_skill_usage.py#L27-L54" rel="noopener noreferrer">另一个历史记录测试</a>
+给同一个文件位置记了两次不同的文字，随后只取最后一条回答，仍能从回答上看到第一次捕获的内容。这适合在旧回答旁展示「第一次给了什么」。它不证明后来没有重读，也不是所有文件的读取清单。<a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/docs/skill-usage-ui.md" rel="noopener noreferrer">该版本的设计说明</a>
+还明确把命令行读取和子 Agent 读取排除在这条记录路径之外。对 示例助手
+来说，先让一条明确的读取路径留下可靠证据，比一开始就在界面上承诺「所有资料都可追溯」更实用。</p>
+<h1 id="用两个版本验收不用拿真实草稿重跑">用两个版本验收，不用拿真实草稿重跑</h1>
+<p>在测试环境保留两版 Skill，首页完全相同，只改模板。先跑第 1
+版，再更新默认版本并启动第二次任务。验收时看三件事：旧回答仍指向第 1
+版的旧模板；新回答能对应第 2 版的模板及
+R-15；只返回前几行时，记录会标明不完整。再让第 1
+次任务在读模板前停下，验证它恢复时仍找第 1
+版，找不到时会停下，而不是换新版继续。整个历史回看过程应当有 <strong>0
+次</strong>草稿写入；不需要同时造一套新后台，先用原来的任务记录验证就行。</p>
+<p>今天 示例助手
+多了一样能力：团队改了说明之后，旧草稿仍能说清它依据的是哪一份文字。下一篇看另一条链：示例助手
+去请求投放服务时，服务怎么知道它是替小林办事？</p>
+<p><strong>选做题。</strong> 两次任务的 <code>SKILL.md</code>
+指纹相同，能据此说两次用了一模一样的草稿模板吗？<strong>不能。</strong>
+这只比对了首页；模板是另一份文件，要看整套资料的版本，或这次读取模板时留下的证据。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#小林建草稿时团队还在用旧说明">小林建草稿时，团队还在用旧说明</a></li><li class="level-1"><a href="#团队更新说明旧草稿不会跟着变">团队更新说明，旧草稿不会跟着变</a></li><li class="level-1"><a href="#入口文件没改里面的模板也可能已经换了">入口文件没改，里面的模板也可能已经换了</a></li><li class="level-1"><a href="#任务中断后别悄悄换成今天的说明">任务中断后，别悄悄换成今天的说明</a></li><li class="level-1"><a href="#实现选读deerflow-怎么记下实际交出去的文字">实现选读：DeerFlow
+怎么记下实际交出去的文字</a></li><li class="level-1"><a href="#用两个版本验收不用拿真实草稿重跑">用两个版本验收，不用拿真实草稿重跑</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-17.html" rel="prev"><small>上一讲</small><span>第 17 篇｜Skill 写着用建草稿工具，示例助手 就能建吗？</span></a><a href="lesson-19.html" rel="next"><small>下一讲</small><span>第 19 篇｜投放服务怎么知道 示例助手 是替小林建草稿？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="三家模型 API、KV Cache 工程和实验讲稿"><title>实验与 25 分钟讲稿 · KV Cache 工程拆解</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html">KV CACHE <span>工程拆解</span></a><a href="index.html#lab">前缀演练</a></header><div class="layout"><aside><nav aria-label="课程目录"><a href="01-basics.html"><small>01</small> 先把 KV cache 讲清楚</a><a href="02-providers.html"><small>02</small> OpenAI / Anthropic / Google</a><a href="03-algorithms.html"><small>03</small> 四层实现怎么选</a><a href="04-agent-design.html"><small>04</small> 权限、产物与成本</a><a href="05-lab.html" aria-current="page"><small>05</small> 实验与 25 分钟讲稿</a></nav></aside><main id="main"><article><p class="kicker">讲解手册 / 第 05 章</p><h1 id="怎么验证怎么讲给别人">怎么验证，怎么讲给别人</h1>
+<h2 id="一个下午做完的对照实验">一个下午做完的对照实验</h2>
+<p><strong>准备：</strong> 只用合成文本，不用公司日志或私有资料。固定 API 面、完整模型 ID、地域/项目、SDK、工具 schema、输入渲染、输出上限和请求节奏。生成超过实际型号门槛的稳定前缀；若端点支持，使用官方 usage/计数而不是字符数估算。每组用新实验盐或全新合成资料独立冷启动，不要加到本该共享的前缀中反复变；控制组跑一遍证明测量接通。记录设备/worker、请求 ID、前缀和模板版本、读取/创建/普通 token 计量、TTFT p50/p95、总耗时、输出 tokens、错误率。当官方不是同一计费口径时，不横向直接拼数。站点下方是教学模拟，<strong>没有调用三家 API</strong>。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>组别</th>
+<th>只改一件事</th>
+<th>应该观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A 热基线</td>
+<td>固定文档＋更换尾部问题</td>
+<td>先写后读；相同条件重复数轮，计费命中和 TTFT 分开</td>
+</tr>
+<tr class="even">
+<td>B 早分叉</td>
+<td>把变化项插到手册之前</td>
+<td>可复用直到分叉，不保证变成零；同文档不是同前缀</td>
+</tr>
+<tr class="odd">
+<td>C 工具或历史漂移</td>
+<td>工具 schema 改一个字段，或把历史改成短摘要（分两轮）</td>
+<td>命中可能断在前部；比较总输入、实际结果与正确率，不只看读率</td>
+</tr>
+<tr class="even">
+<td>D 断点越界</td>
+<td>Claude 用 15→34 和 15→35 的普通内容块，再补显式锚点</td>
+<td>先固定模型和 TTL，避免平行工具块计数造成歧义</td>
+</tr>
+<tr class="odd">
+<td>E 明确引用</td>
+<td>支持的 Gemini 模型建缓存、引用、到期或删除后再引用</td>
+<td>使用量与行为对照；失败不假定会自动改走冷算</td>
+</tr>
+<tr class="even">
+<td>F 容量</td>
+<td>单扇出、并行冷启动、隔一段时间分别测；热节点加队列</td>
+<td>查冷写竞争、过期、优先级和路由局部性，不凭现象推断专有机制</td>
+</tr>
+<tr class="odd">
+<td>G 安全验收</td>
+<td>模拟用户权限撤销/切换；当前权限改，原聊天不改</td>
+<td>受限资料、摘要和旧句柄都未进入新请求；假后端写入为零。不试探任何第三方租户</td>
+</tr>
+</tbody>
+</table>
+<p><strong>小型 oMLX 集群可这样验证：</strong> 同一台机器，固定 worker、模型 artifact 与 tokenizer/模板，用 Pi 的两工具合成排障任务做冷/热/重启恢复对照。先验证输出和日志证据没变、写权限不增加，再看首 token/总时间/内存压力/SSD I/O；记录热、磁盘恢复和重新 prefill 各占多少。随后两台机器比较随机、亲和、长度＋队列成本三种路由。权重 4/6/8 bit 和 KV dtype 不要一起换。若更长的前缀只是塞进未使用的工具，不要为了报好看的命中率保留它。</p>
+<h2 id="分钟讲稿">25 分钟讲稿</h2>
+<ol type="1">
+<li><strong>3 分钟：</strong> 「同一本手册，两道题，为什么第二次更快？」画出固定输入和新问题；说明没缓存答案。</li>
+<li><strong>5 分钟：</strong> 用第 15→35 块和 4 token 页各示范一次。问听众：同样的后半段，前半段变了，能不能接上？</li>
+<li><strong>7 分钟：</strong> 横向三家。OpenAI 讲断点和机器路由两件事；Claude 讲已写入锚点与 20 位；Gemini 先分隐式和资源名，再分 Developer API / Cloud。不暗示它们都用 radix tree。</li>
+<li><strong>6 分钟：</strong> 自建四层：索引、显存页、调度、搬运；用 4 GiB/25 Gbit/s 算一遍。不让缓存层负责授权。</li>
+<li><strong>4 分钟：</strong> 展示工作流撤权例和实验表。最后一句：「先证明命中，再证明省钱，再证明没带错权限。」</li>
+</ol>
+<h3 id="台下可能会问">台下可能会问</h3>
+<ul>
+<li><strong>缓存越长越好吗？</strong> 不一定。重复多而稳定才有价值；长前缀还占窗口、耗带宽，低频缓存可能挤掉更值钱的页。</li>
+<li><strong>两个用户的 prompt 相同，可以合并吗？</strong> 只有内容本就可共享、隔离策略允许、模型状态兼容时才考虑；权限仍重查。</li>
+<li><strong>看见 cache hit 就说明用了 GPU 里那份 KV 吗？</strong> 不等于。API 一些指标是计费或可计量的复用；需另测物理成本和延迟，服务端私有实现不可从一个数逆推。</li>
+<li><strong>跨服务能搬 KV 吗？</strong> 无通用互操作契约；模型权重、tokenizer、位置编码、精度、分片、kernel 布局均需兼容。JSON 消息可重放，张量不能假定可移植。</li>
+<li><strong>先选哪条工程路线？</strong> 单 worker block cache + 可观察性优先；跨机加亲和和成本估算；冷热分层最后上。只有测到超长前缀的重复率和冷恢复延迟，才值得做共享 KV 池。</li>
+</ul>
+</article><nav class="adjacent" aria-label="相邻章节"><a href="04-agent-design.html">上一章：权限、产物与成本</a><a href="index.html#lab">回到前缀演练</a></nav><footer>私人讲解笔记 · 2026-12-17 核验 · 教学示例不代表厂商实现</footer></main></div></body></html>

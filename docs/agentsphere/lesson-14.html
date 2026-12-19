@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 14 篇｜个人笔记和团队规则不一样，示例助手 听谁的？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-03.html">专题 02｜上下文与记忆</a></nav>
+<header class="reading-head"><p class="eyebrow">第 14 篇 / 共 34 篇</p><h1>第 14 篇｜个人笔记和团队规则不一样，示例助手 听谁的？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-03.html">专题
+02｜上下文与记忆</a> · <a href="lesson-13.html">上一篇：第
+13 篇</a></p>
+<p><strong>专题 02｜上下文与记忆 · 第 14 篇 · 2026 年 11 月 29
+日</strong></p>
+<p>一条昨天改过的个人笔记说，投放消耗不算赠送额度；团队已批准的现行规则说要算。用户要的是按团队现行规则出报表，示例助手
+应该用团队这份，<strong>不是用更新时间最新的那份</strong>。</p>
+<p>上一篇先选国家，再算两天的花费。这篇回到<a href="lesson-12.html">第
+12 篇的赠送额度例子</a>，看 示例助手
+在算钱之前，怎么找到本次该用的规则。下文的规则、记录和金额都是教学用的。</p>
+<h1 id="ada-先分清用户要哪一种答案">示例助手 先分清用户要哪一种答案</h1>
+<p>用户说：「按团队现在的规则，比较上一份 iOS
+报表里的两天消耗。」这里有两个日期：11 月 25 日和 26
+日，这是<strong>要拿来比较的数据日期</strong>；11 月 29
+日是<strong>决定用哪套规则的日期</strong>，因为用户说的是「按现在的规则」。规则可以在后来批准，同样可以用它回算两天。前提是旧明细还有，而且这套规则明确适用于这些数据。</p>
+<p>示例助手
+的程序找到一条私人笔记，写着「消耗只算实付」。它昨天刚编辑过。程序也找到一份团队的飞书说明，写着「实付和已用掉的赠送额度都算」。这份说明几天前就批准了。业务说的「<strong>口径</strong>」就是这个数字的计算办法，例如赠送额度算不算进消耗。</p>
+<p>私人笔记没必要删掉，它可能记录了过去的算法，也可能帮用户记住当时在讨论什么。可是「昨天改过」只能说明笔记新，不能证明团队改了算法。同样，一份文档放进了团队目录，也不代表它已经批准：目录里也可能有讨论稿。</p>
+<h1 id="查数服务确认规则再用同一套办法算钱">查数服务确认规则，再用同一套办法算钱</h1>
+<p>负责算账的查数服务先到团队维护的规则表里查。规则表就是一张正式清单，记录哪种业务数字用哪版算法，哪天起生效、适用于什么范围、是否已批准。对这次请求，服务确认
+iOS 投放消耗的现行规则是
+<code>v2</code>，会算上已经花掉的赠送额度。它用同一个版本算完两天：</p>
+<ul>
+<li><p>25 日：实付 100 万元，加上用了的赠送额度 1 万元，共 <strong>101
+万元</strong>。</p></li>
+<li><p>26 日：实付 128 万元，加上用了的赠送额度 6 万元，共 <strong>134
+万元</strong>。</p></li>
+<li><p>两天相减，按现行规则净增 <strong>33 万元</strong>。</p></li>
+</ul>
+<p>服务把结果、规则名称和版本一起返回。示例助手
+的程序把已经核实的数字和规则交给写答案的模型，模型可以直接说：「按团队现行
+v2 口径（含已用赠送额度），iOS 投放消耗从 101 万元升至 134 万元，增加 33
+万元。」不需要把两段互相矛盾的文字塞给模型，让它自己选。直接问「这条团队规则是什么意思」时，可以引用有权查看的正式说明；只要报表数据，也不必把说明全文交给模型。</p>
+<h1 id="打开旧报表不等于按今天的规则重算">打开旧报表，不等于按今天的规则重算</h1>
+<p>如果用户接着说：「不是重算，我就想看当时那份报告」，示例助手
+就应按原编号打开保存的报表。旧报告记录的是
+<code>v1</code>，只算实际支付，两天是 100 万元和 128 万元，差 <strong>28
+万元</strong>。今天用新办法得到 33 万元，不会把旧报告里的 28
+万元改掉。回看旧报告和按今天的办法重算，是两件事。</p>
+<p>如果规则表里找不到适用的已批准版本，或者两份批准记录都说自己适用、结果却不同，服务就不要替团队猜。示例助手
+可以说明：「我还不能确认这份报表应该用哪套规则。」先请负责规则的人核对。用户如果明确说「先按只算实付看一下」，在数据允许的情况下可以给一个标明假设的试算，但不要把它说成团队正式口径。</p>
+<h1 id="实现选读找得到资料不代表它能决定算法">实现选读：找得到资料，不代表它能决定算法</h1>
+<p><a href="https://github.com/volcengine/OpenViking/blob/v0.5.6/docs/en/concepts/04-viking-uri.md" rel="noopener noreferrer">OpenViking
+v0.5.6 的目录说明</a>
+区分账号内的共享资源和个人空间。下面是文档里的两种路径写法，不是可执行代码；路径就像资料柜上的地址：</p>
+<pre class="text"><code>viking://resources/
+viking://~/memories/</code></pre>
+<p>第一行是账号内的共享资源，具体目录和文件还可以限制谁能读。第二行指当前登录用户自己的记忆目录，<code>~</code>
+会指向这个用户的空间。如果团队把飞书文档同步进这样的知识库，要分别检查同步到哪里、哪些人有权读取，以及哪一份是业务批准的正式版本。上面两个地址只帮程序找到资料；它们不说明文档已批准，也不说明
+示例助手 实际使用这个组件。</p>
+<p>在这个例子里，可以先不做复杂的文档打分。把「指标、适用范围、生效时间、批准状态、版本」保存在查数服务能核对的清单中。下面是教学伪代码，表示程序的判断顺序：</p>
+<pre class="text"><code>候选 = 查正式清单(指标, 范围, 规则日期)
+如果不能确认唯一适用的已批准版本：
+    返回“需要核对规则”，不算正式数字
+结果 = 按该版本算两期(数据日期)
+返回 结果、实际使用的版本</code></pre>
+<p>「唯一」指同一个版本，多个介绍它的文档不算多种规则。两套规则可能用了相同的名称，所以服务不能仅靠标题判断。读取旧报表是另一条路径：只要当前用户有权查看，就读回保存的结果和对应版本，不重新走现行规则选择。遇到无权公开的规则说明或业务数据时，也不能拿共享缓存绕过。</p>
+<h1 id="用三个小测试检查交给模型的材料">用三个小测试检查交给模型的材料</h1>
+<p>第一条先摆上写得更晚的私人笔记，再放上正式的
+<code>v2</code>。检查服务仍按 <code>v2</code> 算出 33
+万元，并且模型收到的是该规则与结果，不是两份待裁决的文字。第二条按编号打开保存的
+<code>v1</code> 报表，应看到 28
+万元；检查没有调用重算。第三条刻意放入两个同样适用、互相矛盾的已批准版本，检查程序显示待核对，不发出正式差值。这些都可以用假资料和几行数字来测。</p>
+<p>现在 示例助手
+能分清哪份资料可以参考、哪条规则能决定本次计算。下一篇会整理「上下文与记忆」专题：把同一次任务里该让模型读的、该交给程序保存的、以及以后还能回查的东西放到一起。</p>
+<h1 id="选做练习">选做练习</h1>
+<p>团队共享目录里出现了一份今天更新的 <code>v3</code>
+草稿。现行已批准规则还是 <code>v2</code>。用户要按团队现行规则出数，示例助手
+要换成 <code>v3</code> 吗？</p>
+<p><strong>答案：</strong>
+不换。草稿更新得晚、放在共享目录里，都不能代替正式批准。服务使用已确认仍适用的
+<code>v2</code>。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#ada-先分清用户要哪一种答案">示例助手 先分清用户要哪一种答案</a></li><li class="level-1"><a href="#查数服务确认规则再用同一套办法算钱">查数服务确认规则，再用同一套办法算钱</a></li><li class="level-1"><a href="#打开旧报表不等于按今天的规则重算">打开旧报表，不等于按今天的规则重算</a></li><li class="level-1"><a href="#实现选读找得到资料不代表它能决定算法">实现选读：找得到资料，不代表它能决定算法</a></li><li class="level-1"><a href="#用三个小测试检查交给模型的材料">用三个小测试检查交给模型的材料</a></li><li class="level-1"><a href="#选做练习">选做练习</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-13.html" rel="prev"><small>上一讲</small><span>第 13 篇｜比较两天的消耗，国家名单该用哪一天的？</span></a><a href="lesson-15.html" rel="next"><small>下一讲</small><span>第 15 篇｜报表算完了，示例助手 重启后怎么接着交付？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

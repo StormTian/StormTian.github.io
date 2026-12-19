@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 16 篇｜示例助手 知道怎么建草稿，这次就能建吗？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-04.html">专题 03｜工具、Skill 与安全边界</a></nav>
+<header class="reading-head"><p class="eyebrow">第 16 篇 / 共 34 篇</p><h1>第 16 篇｜示例助手 知道怎么建草稿，这次就能建吗？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-04.html">专题
+03｜工具、Skill 与安全边界</a> · <a href="lesson-15.html">上一篇：第
+15 篇</a></p>
+<p><strong>专题 03｜工具、Skill 与安全边界 · 第 1 讲 · 2026 年 12 月 1
+日</strong></p>
+<p>示例助手 知道怎么建草稿，也不能直接建。模型可以提出「给 A
+账户建草稿」，但发请求之前，程序要查清：这个人能不能用这个服务、能不能做这个动作、能不能动这个账户。</p>
+<p>上一讲，示例助手 找回了 iOS 投放报表：消耗从 101 万元升到 134
+万元。今天还是这份虚构报表，不过用户不只想看数字，还明确请 示例助手
+在测试账户里建一份待审核草稿。今天只建草稿，不发布广告，也不修改实际预算。</p>
+<h1 id="模型先填要做的事程序先确认是谁在请求">模型先填要做的事，程序先确认是谁在请求</h1>
+<p>收到报表后，小周说：「帮我在测试账户 A
+建一份待审核草稿，把这份报表合计写到说明里。先不要发布。」报表显示消耗增加了
+33 万元，不代表 示例助手
+已经查明上涨原因。草稿里因此只填观察到的数字，不写「某项调整导致了上涨」，也不替用户填一个没交代的预算。</p>
+<p>模型知道有一个叫 <code>create_draft</code>
+的工具。这里的<strong>工具</strong>就是程序可以调用的一个现成操作，例如「在指定账户建草稿」。模型看过操作说明，知道要填账户和草稿说明，于是提出：在账户
+A
+建草稿，附上这份报表的合计。提出以后，<strong>草稿还没有建立</strong>。</p>
+<p>示例助手
+的程序收到两个来源不同的信息：模型提出的动作和参数，以及登录系统已经确认的用户身份。动作和账号可以由模型按原请求填写；「请求的人是小周」要以登录记录为准，不能由模型填。也不能把用户在聊天里写的「我是管理员」当成权限。程序要用这个真实身份，检查他这次能不能做这个动作。</p>
+<h1 id="小周能看报表ada-仍然不能替他建草稿">小周能看报表，示例助手
+仍然不能替他建草稿</h1>
+<p>小周用得了测试投放服务，也有权看账户 A
+的报表。但他的角色只允许查看，不允许新建草稿。示例助手
+在发请求前查到这一点，就停在这里。测试投放服务没有收到新建请求，也没有生成编号。示例助手
+可以说：「你有权查看 A 的报表，但不能在 A
+创建草稿。本次没有创建；我可以把说明整理成文字。」</p>
+<p>有些 Agent
+通过**模型上下文协议（MCP）**接入工具。把它理解成双方约好的接线方式：一个消息问服务「你有哪些操作」，另一个消息才说「请执行其中这个操作」。目录中能列出工具，只说明服务提供它，不等于当前用户有权调用。这里把两件事分开后，就能解释为什么模型能叫出
+<code>create_draft</code> 的名字，但程序没有去执行它。</p>
+<h1 id="换成有权限的小林服务才会收到建草稿的请求">换成有权限的小林，服务才会收到建草稿的请求</h1>
+<p>小林也登录 示例助手，并提出同样的请求。示例助手
+的程序拿到的是小林的真实身份。它先确认小林能使用这项服务，再确认他被允许建草稿，最后确认这次填写的账户
+A 落在授权范围内。都通过后，程序才把「为 A
+建一份待审核草稿」发给投放系统。</p>
+<p>在这个设计里，投放系统也能识别请求代表谁，并检查具体账户和动作；它不能把「请求来自
+示例助手」当成对所有账户的许可。它保存草稿后，返回编号 <code>D-16</code>
+和状态「待审核」。示例助手
+收到这两样才说已创建。这是测试账户里的草稿，不是正式发布，也没有改任何正在运行的预算。</p>
+<p>如果小林改口说「到 B
+也建一份」，要重新检查。这个人和这个动作都没变，但 B
+不在他的授权范围，程序就不发请求；也不能偷偷改成他有权限的
+A。要查的是这一次的<strong>完整请求</strong>，不是缓存一句「小林可以建草稿」。</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>🔎</p>
+<p><strong>模型填写</strong>「建草稿，账户 A」。</p>
+<p><strong>程序检查</strong>「谁提出 → 能用哪个服务 → 能做什么 →
+哪个账户」。</p>
+<p><strong>投放系统保存</strong>草稿并回编号。收到结果后，示例助手
+才告诉用户创建成功。</p>
+</div>
+<h1 id="查不到权限时也不能当成通过">查不到权限时，也不能当成通过</h1>
+<p>假设检查权限的服务暂时没有回应。程序现在不知道小林有没有权限，不代表小林一定没权限；但也没有足够证据发出会写入业务数据的请求。示例助手
+可以明确说：「目前无法确认权限，草稿还没有创建。」服务恢复后，再用当时有效的权限重新判断；不要让模型尝试别的入口撞运气。</p>
+<p>提前从目录里隐藏用不到的工具，能减少模型选错的机会。但目录可能是上一轮拿到的，或同一个草稿工具可用在不同账号。隐藏适合用来减少干扰，不能代替调用前的检查。做两次检查也有成本：程序入口能给出更快的提示，业务系统的检查则守住真正写入的位置。对创建草稿这种会改变系统记录的操作，后者不宜省掉。</p>
+<h1 id="实现选读看看-deerflow-在哪里决定不发请求">实现选读：看看
+DeerFlow 在哪里决定不发请求</h1>
+<p><a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/backend/packages/harness/deerflow/guardrails/middleware.py#L250-L262" rel="noopener noreferrer">DeerFlow
+v2.2.0：<code>guardrails/middleware.py</code> 的
+<code>awrap_tool_call</code></a>
+有一个可以对照的位置。以下是分支末尾的短摘录；原代码在拒绝分支还写日志、记录事件，已省略：</p>
+<pre class="python"><code>if not decision.allow:
+    # 此处省略日志及事件记录
+    return self._build_denied_message(request, decision)
+return await handler(request)</code></pre>
+<p><code>decision.allow</code>
+是规则检查服务给出的「允许或拒绝」。第一行问「不是允许吗」；如果确实拒绝，程序直接返回拒绝消息，不往下走。只有走到最后一行，才进入负责执行工具的函数。比如「小周建
+A」被拒绝时，执行函数一次也不应收到请求。<a href="https://raw.githubusercontent.com/bytedance/deer-flow/v2.2.0/backend/packages/harness/deerflow/guardrails/middleware.py" rel="noopener noreferrer">同一文件的请求组装</a>
+也把工具名、参数和运行资料里的用户编号分别取出。这段上游源码说明<strong>检查放在哪里</strong>；A、B
+账户规则是本文举例，不是 DeerFlow 内置规则，也不代表实际 示例助手
+已这样部署。</p>
+<h1 id="验收时看业务系统有没有真的收到请求">验收时，看业务系统有没有真的收到请求</h1>
+<p>在假环境里接一个会数请求次数的投放服务，用同一份报表跑几遍：小周能看报表却不能建草稿，写入请求为零；小林建
+A，收到一次请求，只出现一张待审核草稿；小林建
+B，或没有服务权限的人请求建
+A，写入请求也是零。再让权限服务故障，确认程序显示「无法确认」，也没有发出写入。不能只检查回复里有没有「权限不足」，因为模型可能嘴上说拒绝，程序却已经把请求发了出去。</p>
+<p>今天加上的能力是：示例助手
+在执行前会用<strong>请求人的真实身份</strong>检查这一次操作。下一篇接着讲：假如操作说明里写着「使用建草稿工具」，这份说明能不能替程序授予权限？</p>
+<p><strong>选做题。</strong> 小林昨天在 A
+成功建了草稿，今天权限已被撤掉，但模型还看得见该工具。今天能直接建吗？<strong>不能。</strong>
+昨天的成功和工具说明都不是今天的授权，程序要按本次身份、动作和账户重新检查。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#模型先填要做的事程序先确认是谁在请求">模型先填要做的事，程序先确认是谁在请求</a></li><li class="level-1"><a href="#小周能看报表ada-仍然不能替他建草稿">小周能看报表，示例助手
+仍然不能替他建草稿</a></li><li class="level-1"><a href="#换成有权限的小林服务才会收到建草稿的请求">换成有权限的小林，服务才会收到建草稿的请求</a></li><li class="level-1"><a href="#查不到权限时也不能当成通过">查不到权限时，也不能当成通过</a></li><li class="level-1"><a href="#实现选读看看-deerflow-在哪里决定不发请求">实现选读：看看
+DeerFlow 在哪里决定不发请求</a></li><li class="level-1"><a href="#验收时看业务系统有没有真的收到请求">验收时，看业务系统有没有真的收到请求</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-15.html" rel="prev"><small>上一讲</small><span>第 15 篇｜报表算完了，示例助手 重启后怎么接着交付？</span></a><a href="lesson-17.html" rel="next"><small>下一讲</small><span>第 17 篇｜Skill 写着用建草稿工具，示例助手 就能建吗？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

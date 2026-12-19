@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 30 篇｜只给小林开新版，怎么证明小周还在用旧版？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-06.html">专题 05｜发布与治理</a></nav>
+<header class="reading-head"><p class="eyebrow">第 30 篇 / 共 34 篇</p><h1>第 30 篇｜只给小林开新版，怎么证明小周还在用旧版？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">AgentSphere
+总目录</a> · <a href="topic-06.html">专题
+05｜发布与治理</a> · <a href="lesson-29.html">上一篇：镜像没变，换了
+Skill 还算验收过吗？</a></p>
+<p><strong>专题 05｜发布与治理 · 第 2 讲 · 2026 年 12 月 15
+日</strong></p>
+<p><strong>让小林和小周各发一次真正的请求，再看 示例助手
+实际用了哪份说明。</strong>
+小林是试用者，应该走新版；小周不是，应该保持原样。后台显示「只对小林开启」只是计划，不能证明两个人实际拿到的答案是对的。</p>
+<h1 id="同一个程序只让一人先试">同一个程序，只让一人先试</h1>
+<p>上一篇，团队用同一份程序包 I7，分别搭配旧说明 S1 和新说明
+S2。程序包没变，但两份说明对同一句「昨天多花了多少」有不同解释。产品和
+QA 要按实际搭配验收，不能把旧验收移给新说明。</p>
+<p>今天假设团队已经确认两份说明各自该怎样算，但不想一次把比较方式改给所有人。于是把小林加入试用名单，小周仍用原版。<strong>先给少量人使用再决定是否扩大</strong>，就是这里说的灰度发布。</p>
+<p>两个人都能查同一份测试报表。权限没有改变，只是拿到的办事说明不同。</p>
+<h1 id="两个人问同样的问题结果应该不同">两个人问同样的问题，结果应该不同</h1>
+<p>工程师把测试数据固定下来：昨天花了 <strong>134
+万元</strong>，前天花了 <strong>101 万元</strong>，上一周同一天花了
+<strong>98
+万元</strong>。然后请小林和小周各发一次新的「昨天多花了多少？」</p>
+<p><strong>小林先问。</strong>
+程序根据已确认的登录身份发现他在试用名单里，选了 S2。示例助手 按 S2
+与上一周同一天比较：134 − 98 = <strong>36
+万元</strong>。回复里写清比较的是哪天。</p>
+<p><strong>小周再问。</strong> 他不在名单里，程序选了 S1。示例助手
+仍按旧方式跟前天比较：134 − 101 = <strong>33
+万元</strong>。他没有因为新版已经部署，就被切换到新口径。</p>
+<p>两个请求用的是同一份测试数据。刻意让两个比较日的金额不同，是为了让选错说明时更容易看出来。</p>
+<h1 id="后台显示已开启为什么还要发请求">后台显示已开启，为什么还要发请求？</h1>
+<p>有一次假想试跑，后台名单明明有小林，程序也确实给他选了
+S2，他却收到了「比前天多花了 33
+万元」。查处理记录才发现：程序之前把小周的旧答案存了下来，后来看到同样的问题，就把这份答案直接还给了小林。</p>
+<p>这种把先前算好的结果留下、下次尽量直接用的做法叫<strong>缓存</strong>。它可以省时间，但「问题文字一样」不代表「结果可以复用」。这次少看了一个条件：生成答案时到底用了
+S1 还是 S2。</p>
+<p>所以验收最好看三件事：程序为这次请求选了哪份说明；查数工具实际用了哪个比较日（如果直接返回缓存，就看缓存里的答案是用哪份说明和哪天算的）；最终回复的日期和金额是否一致。把这些记录与同一次请求对上，才能知道错在名单、选说明，还是取答案。</p>
+<h1 id="最小验收两个人都测而且换个顺序">最小验收：两个人都测，而且换个顺序</h1>
+<p>先让小周问，再让小林问。用一份干净的测试缓存重来，这次让小林先问。两轮都要求：<strong>小林拿到
+S2 的 36 万，小周拿到 S1 的 33
+万</strong>。只测小林，发现不了普通用户被误切到新口径；只按一个顺序测，可能漏掉另一版先填入缓存的问题。</p>
+<p>如果暂时不能确认缓存会不会混用，试用期间可以先绕过这层答案缓存，再决定是否恢复。需要保留缓存时，只有在影响答案的条件一致时才复用；这个例子至少要核对说明版本和固定数据，实际系统还得遵守原有的用户、租户与数据访问边界。<strong>试用资格不是查数权限。</strong></p>
+<h1 id="选读把三种结果分别留在记录里">选读：把三种结果分别留在记录里</h1>
+<p>下面是教学用伪代码，不是 示例助手
+源码。它只标出两个容易混在一起的来源：程序为请求选了哪份说明，以及实际交付的答案由谁生成。</p>
+<pre class="text"><code>本次说明 = 按已确认的用户身份选择试用版或旧版
+可复用结果 = 查找满足本次说明和数据等条件的结果
+如果找到：
+    记录本次所选说明、结果生成时的说明、比较日、缓存命中
+    交付该结果
+否则：
+    按本次说明查数
+    记录本次所选说明、实际查数日期和结果
+    交付新算出的结果</code></pre>
+<p>第一条记录能说明试用规则作了什么决定；第二条能说明最后交付的答案来自哪里。两条都需要核对。只记「开关为真」，或只记「命中缓存」，都不足以证明新版真的生效。</p>
+<p>现实里，<a href="https://openfeature.dev/specification/sections/flag-evaluation/" rel="noopener noreferrer">OpenFeature
+的开关求值规范</a>区分开关返回值和可取得的额外说明，比如版本分支或选中的理由。这些信息有助于定位<strong>选了什么</strong>；实际查了哪天、交付了哪份结果，仍得由应用自己的记录证明。这个例子和数字均为教学假设，没有测试真实
+示例助手。</p>
+<h1 id="下一篇">下一篇</h1>
+<p>今天能分别验证「该用新版的人真用到了」「不该切换的人保持原样」。如果试用期间发现问题，下一篇看：关掉新版开关后，怎样证明原来那批试用者真的回到了旧版，而不是只看到开关变成了关？</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#同一个程序只让一人先试">同一个程序，只让一人先试</a></li><li class="level-1"><a href="#两个人问同样的问题结果应该不同">两个人问同样的问题，结果应该不同</a></li><li class="level-1"><a href="#后台显示已开启为什么还要发请求">后台显示已开启，为什么还要发请求？</a></li><li class="level-1"><a href="#最小验收两个人都测而且换个顺序">最小验收：两个人都测，而且换个顺序</a></li><li class="level-1"><a href="#选读把三种结果分别留在记录里">选读：把三种结果分别留在记录里</a></li><li class="level-1"><a href="#下一篇">下一篇</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-29.html" rel="prev"><small>上一讲</small><span>第 29 篇｜镜像没变，换了 Skill 还算验收过吗？</span></a><a href="lesson-31.html" rel="next"><small>下一讲</small><span>第 31 篇｜关掉新版后，怎么确认试用的人真的切回去了？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

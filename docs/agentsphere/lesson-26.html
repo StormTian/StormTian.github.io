@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 26 篇｜同一份报表算了两次，示例助手 该收哪一份？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-05.html">专题 04｜长任务运行时</a></nav>
+<header class="reading-head"><p class="eyebrow">第 26 篇 / 共 34 篇</p><h1>第 26 篇｜同一份报表算了两次，示例助手 该收哪一份？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-05.html">专题
+04｜长任务运行时</a> · <a href="lesson-25.html">上一篇：第
+25 篇</a></p>
+<p><strong>专题 04｜长任务运行时 · 第 4 讲 · 2026 年 12 月 11
+日</strong></p>
+<p><strong>示例助手
+只交付查数服务认可的那一份报表。旧程序就算先交结果，也不能替已经接手的新程序完成任务。</strong></p>
+<p>上一篇讲旧计算什么时候真的停下。这一篇讲另一件事：同一份报表意外被算了两次，系统怎样只收下该收的那份。全文是教学示例。</p>
+<h1 id="小林只提交了一次">小林只提交了一次</h1>
+<p>小林又问 示例助手：“11 月 26 日的 iOS 广告消耗，比 25
+日多了多少？两天都包含已用掉的赠送额度。”查数服务把问题和计算条件存下来，给它一个任务编号
+<strong>Q-26</strong>。小林只按了一次提交。在这个例子里，两天的数据已固定，按同一规则计算，结果仍是
+101 万元和 134 万元，相差 33 万元。</p>
+<p>查数服务让程序甲开始算，给这一次执行编号
+<strong>E1</strong>。任务编号说明“要做哪件事”，执行编号说明“谁领到了第几次执行”。所以甲领到的是「Q-26
+的 E1」。</p>
+<p>过了一会儿，查数服务收不到甲的进度。它无法判断甲是停了，还是只是联系不上。为了让任务不会一直卡着，系统把这次失联标出来，并按这类只读任务的恢复规则，在另有计算预算的位置派程序乙接手。它为乙创建
+<strong>E2</strong>，把 Q-26 的记录从「由 E1 交付」改成「由 E2
+交付」。乙照着原来存下的日期和规则算，不让模型重新猜小林想查什么。</p>
+<p>这一步只换了<strong>哪次执行有权交付</strong>。它没有确认甲已经停，也没有把甲占着的计算位置腾出来。<a href="lesson-25.html">上一篇</a>的限制照样成立：如果系统只有一个计算位置，且无法确认甲已释放，就不能拿那个位置启动乙。</p>
+<h1 id="甲先算完为什么不能先到先收">甲先算完，为什么不能先到先收</h1>
+<p>网络恢复后，甲先把结果送了回来。它说：“我是 Q-26 的
+E1，报表已经算好。”数字对，日期也对。但查数服务打开 Q-26
+的记录，看到现在由 E2 交付，所以只记录 E1
+曾返回，不把它当成最终结果。小林还会看到“正在重新计算”，不会收到两条最终答案。</p>
+<p>后来，乙也把结果送了回来。查数服务确认这是当前的
+E2，并核对报表已经保存、两天的日期和计算口径都符合原请求，再把 Q-26
+标成完成，指向最终报表 <strong>R-26</strong>。示例助手
+读取那份报表，告诉小林“从 101 万元升到 134 万元，增加了 33
+万元”。两次计算不改变这个结论，也没有多交付一份报表。</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p><strong>Q-26 对得上，只说明两份结果都属于这条请求。查数服务还要核对
+E1 或 E2，才能知道哪一份可以交付。</strong></p>
+</div>
+<p>如果改成“看见 Q-26
+第一次交来结果就收”，整个系统也许只发送一条，表面上没有重复。可它可能收错了提交者。这个例子里甲、乙恰好用同一份固定数据，才得到相同数字。真实设计里，即便用的是同样日期，输入更换或程序出错都可能改变结果；不能靠“两份看起来一样”来代替对执行编号和输入的核对。</p>
+<h1 id="两种容易混淆的重复">两种容易混淆的重复</h1>
+<p><strong>同一次执行，把结果多送了一遍。</strong> 乙交出 R-26
+后没有收到确认，又发了一次相同的提交。服务发现 Q-26 已由 E2
+完成，并且交的是原来那一份，便返回先前的成功记录，不再安排一次交付。如果执行号没变，却换成了另一份内容，程序应把它当成冲突留待检查，不能覆盖先前验收的文件。</p>
+<p><strong>不同的执行，分别交出一份结果。</strong> 甲的 E1 和乙的 E2
+都写着 Q-26，但平台已经把交付交给
+E2。即使甲从来没交过结果、即使它先到，也不能用第一次收到来判断。第一种重复回答“这份我收过了吗”；第二种回答“现在轮到谁交”。两个检查各做一次，缺哪个都可能出错。</p>
+<p>有个顺序也反过来想一下：如果甲在换人之前确实已将报表登记为完成，服务处理换人时就会读到完成状态，不再派乙。关键是<strong>先保存成功的决定</strong>，而不是当前先收到甲或乙的哪条网络消息。</p>
+<h1 id="进阶报表先写在各自的地方">进阶：报表先写在各自的地方</h1>
+<p>甲和乙不要直接往同一个叫「最终报表」的文件写。即使程序拒收了 E1
+的消息，甲仍可能在最后一刻把那个公共文件覆盖掉。可以先让每次执行各写各的临时报表，例如「Q-26/E1
+候选」和「Q-26/E2
+候选」，写完后不得改动那份文件。两份候选这里指的是程序留待验收的文件，页面不把它们当最终报表展示。</p>
+<p>查数服务决定收下乙的候选时，把「Q-26
+完成」和「最终报表指向乙的这份文件」一起保存。保存时再次检查 Q-26 仍然等
+E2 交付。这样做是为了防止程序先读到 E2
+有资格，隔了一会儿才写，此时任务已经完成或换了人。这里的“一起保存”指两项记录要么都改成，要么都不改；它不要求文件本身放在同一处，只要求引用前能核验文件已经保存而且不会被替换。</p>
+<p>下面是教学用的伪代码。它只管登记交付，不负责启动或停止计算。</p>
+<pre class="text"><code>收到（任务号，执行号，候选报表）：
+
+  如果等于已经验收的同一份提交：
+      返回原来的成功记录
+  如果候选报表不完整或条件不符：
+      拒绝登记
+
+  仅当任务仍在等这个执行号交付时：
+      一起写下“已完成”和报表引用</code></pre>
+<p>报表引用告诉 示例助手
+去哪里读取已经验收的那一份。最后一步的条件要在真正写入的那一刻判断。如果登记还会触发消息发送，发送本身是另外一步：可把“待发送”记在同一次保存里，随后再按稳定的消息编号处理重复。保存一份最终报表，并不能证明网络上的通知恰好发了一次。</p>
+<h1 id="进阶为什么要假设程序可能启动两次">进阶：为什么要假设程序可能启动两次</h1>
+<p>Kubernetes 可以把一项后台工作交给一个叫 Job 的对象来管理。<a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/#handling-pod-and-container-failures" rel="noopener noreferrer">官方
+Job
+文档</a>明确提醒：即使设置一次只跑一个、完成一个就够、程序退出后不在同一个
+Pod
+里重启，同一程序仍可能被启动两次。这个事实解释了为什么交付处还要做检查；它不表示
+Kubernetes 会帮 示例助手 判断该交哪份报表。</p>
+<p>还有比今天例子更难的一种情况：系统把同一张开工单误交给了两台机器，两边都拿着一模一样的执行号。这时只检查
+E2
+还不够。要么在开始时给每个实际执行程序分配不同编号，要么让接收结果的服务额外核对“现在哪一个程序持有交付资格”，而不能相信程序自己写在消息里的名字。这里的目标一直一样：只有系统认定的那次实际执行能改变最终结果。</p>
+<h1 id="用四次小测试验收交接">用四次小测试验收交接</h1>
+<p>先用假服务，让查数服务明确把 Q-26 从 E1 交给 E2。分别让 E1 先到、E2
+先到，两次都检查最终记录只指向 E2 的候选；不能只看答案恰好都是 33
+万元。再单独重送 E2
+的同一份候选，核对返回的是原成功记录，没有多记一份交付。最后让 E1 在 E2
+完成之后才写自己的候选，核对 R-26 的内容和引用都没有变化。</p>
+<p>这些测试验证的是<strong>收下了谁的结果</strong>，不证明旧程序已停或资源已释放。要测后一件事，仍要看实际执行端的结束证据。下一讲继续看乙搬到另一台机器后能从哪一步接上：哪些材料要跟任务一起保存，哪些只留在甲机器上就会丢？</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#小林只提交了一次">小林只提交了一次</a></li><li class="level-1"><a href="#甲先算完为什么不能先到先收">甲先算完，为什么不能先到先收</a></li><li class="level-1"><a href="#两种容易混淆的重复">两种容易混淆的重复</a></li><li class="level-1"><a href="#进阶报表先写在各自的地方">进阶：报表先写在各自的地方</a></li><li class="level-1"><a href="#进阶为什么要假设程序可能启动两次">进阶：为什么要假设程序可能启动两次</a></li><li class="level-1"><a href="#用四次小测试验收交接">用四次小测试验收交接</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-25.html" rel="prev"><small>上一讲</small><span>第 25 篇｜小林点了停止，示例助手 什么时候能开始下一单？</span></a><a href="lesson-27.html" rel="next"><small>下一讲</small><span>第 27 篇｜换了一台机器，报表要从头算吗？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="三家模型 API、KV Cache 工程和实验讲稿"><title>四层实现怎么选 · KV Cache 工程拆解</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html">KV CACHE <span>工程拆解</span></a><a href="index.html#lab">前缀演练</a></header><div class="layout"><aside><nav aria-label="课程目录"><a href="01-basics.html"><small>01</small> 先把 KV cache 讲清楚</a><a href="02-providers.html"><small>02</small> OpenAI / Anthropic / Google</a><a href="03-algorithms.html" aria-current="page"><small>03</small> 四层实现怎么选</a><a href="04-agent-design.html"><small>04</small> 权限、产物与成本</a><a href="05-lab.html"><small>05</small> 实验与 25 分钟讲稿</a></nav></aside><main id="main"><article><p class="kicker">讲解手册 / 第 03 章</p><h1 id="自己实现索引分配调度搬运是四层">自己实现：索引、分配、调度、搬运是四层</h1>
+<p><strong>不要问「Trie 和 PagedAttention 选哪个」。Trie 决定找谁，分页决定 KV 放哪；这两者可以同时采用。</strong></p>
+<h2 id="找最长从朴素比较到链式-hash">1. 找最长：从朴素比较到链式 hash</h2>
+<p>只有几个前缀时，对每个条目逐个比 token，找第一个不同位置并选最长的有效边界即可。假设有 K 个候选、每个最多 N 个 token，直接扫描最坏 O(KN)。用压缩 Trie（Radix tree）则沿分支比较，压缩共享路径：两个请求共享 A→B，在 B 后分叉，树中只保留一份共享链。比较以 token 为单位，命中可以停在边中间，但物理能力是否支持部分页命中是另一回事。采用 radix path 时要处理分裂、节点锁和引用，优先回收空闲叶子，避免父前缀被提前回收。<a href="https://www.lmsys.org/blog/2024-01-17-sglang/">SGLang RadixAttention</a></p>
+<p>vLLM 公开的 v1 实现走完整块的 hash 索引。每个块的 key 依赖父块 hash、当前块 token 和额外维度（例如多模态输入和适配器标识）；可将 cache_salt 加到首块以分隔共享域。由头往尾找<strong>连续</strong>的块，首次缺失就停。用累计链是为了防止「同一个 B 块出现在不同 A 后面」被误用。哈希索引常见查找摊销 O(1)/块，仍需读取 token 算 hash，复杂度不能凭空消失。例：块大小 4，输入 A B C D | E F X H | I J K L 与已缓存 A B C D | E F G H | I J K L 理论共 6 token；页级复用只拿第一块 4 token，第三块即使字面相同也不能独立接上。块越小，少浪费尾部匹配；块表和调度开销相对更频繁。具体对齐、哈希选项和默认值按使用版本核验。<a href="https://docs.vllm.ai/en/stable/design/prefix_caching/">vLLM 设计说明</a></p>
+<pre class="text"><code># 教学伪码，不是某家闭源实现。入参来自服务端可信上下文。
+ns = namespace(tenant_or_safe_share_group, authorization_epoch,
+               model_revision, tokenizer_rev, template_rev,
+               adapters, kv_dtype/layout, positions, modality_pipeline)
+parent = H(versioned_encoding(ns))
+hit = []
+for full_block in rendered_tokens.full_blocks():
+    digest = H(encode(parent, full_block.token_ids, full_block.extra_inputs))
+    page = lookup_and_pin_if_ready(ns, digest)    # 查找与加引用要协调
+    if page missing: break
+    hit.append(page)
+    parent = digest
+validate_authorization_again_if_needed()
+prefill_remaining_tokens(hit)                  # 插入新的只读可共享页
+release_references_after_run()</code></pre>
+<p>namespace 是访问域的一部分，不是授权机制本身。多机需要稳定、无歧义的编码版本；哈希不是加密。对非可信输入使用强哈希和服务端派生的隔离值，且在索引授权层验证 tenant、版本、来源；不要允许客户端自行指定跨租户共享域。页发布用 ready 状态，引用计数避免读到正被驱逐的页；新分支写时复制，旧页只读。重复并发冷启动可做受限 single-flight，但等待超过预算时直接预填充，不让一个慢请求拖住整个租户。</p>
+<h2 id="放哪连续数组分页分层和量化">2. 放哪：连续数组、分页、分层和量化</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>好处</th>
+<th>代价 / 什么时候不选</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>每会话连续 KV</td>
+<td>简单、适合单 worker 原型，容易做增量</td>
+<td>长度难预分配，复制或扩容昂贵；跨请求共享差</td>
+</tr>
+<tr class="even">
+<td>PagedAttention 式块池</td>
+<td>逻辑 token 页映射到非连续物理页，减少浪费，可共享前缀并写时复制</td>
+<td>多一级映射，kernel/调度要适配；仍有末页碎片</td>
+</tr>
+<tr class="odd">
+<td>热显存/统一内存 + 冷 CPU/SSD</td>
+<td>热命中低延迟，冷层容量更大，可节省重算</td>
+<td>传输与序列化可能比预填充慢；驱逐抖动、限额、加密与擦除都要考虑</td>
+</tr>
+<tr class="even">
+<td>KV 量化（如更低位宽）</td>
+<td>降显存和传输字节数</td>
+<td>有反量化成本，可能影响答案；与模型权重量化是两个变量，必须单独对照</td>
+</tr>
+<tr class="odd">
+<td>滑窗、压缩或摘要</td>
+<td>限制每任务状态，减轻长上下文压力</td>
+<td>可能改变模型可用信息；不是精确前缀复用，不应拿命中率伪装质量</td>
+</tr>
+</tbody>
+</table>
+<p>实际例子：<a href="https://github.com/jundot/omlx/blob/main/README.md">oMLX 上游说明</a> 描述了统一内存热层与 SSD 冷层，也有不落盘选项。是否能重启复用、何时写盘、模型状态兼容性取决于固定版本、模式和实际可用的块；不能由文档推断某个部署已开启。单机测试应该分冷计算、热命中、冷层恢复三组。</p>
+<h2 id="调度有缓存的机器不一定最快">3. 调度：有缓存的机器不一定最快</h2>
+<p>简版网关可用稳定 session affinity 或一致性哈希；好处是让同一个前缀更容易落到原 worker，坏处是热点。进阶做法先查哪些 worker 有哪段前缀，并比较： <strong>预测 TTFT ≈ 排队 + 载入/传输 KV + 剩余 prefill + 首次 decode</strong>。 热门前缀的最长命中在 W1，但 W1 排队 900 ms；W2 空闲且少量重算 300 ms，W2 更合理。反过来数万 token 的冷请求，搬运也许更快，但要实测。热点复制、队列上限、每租户配额、短任务放行和有界过期共同决定尾延迟。不要为全局命中率把所有请求绑死在一台机器上。 - <a href="https://arxiv.org/abs/2407.00079">Preble</a>：研究可复用前缀与负载平衡的分布式调度。读它来设计实验，不把论文中的收益当自己的吞吐。 - <a href="https://arxiv.org/abs/2401.09670">DistServe</a>：把预填充与解码分开编排，改善资源干扰；引入 KV 传输、带宽和拓扑约束。 - <a href="https://github.com/kvcache-ai/Mooncake">Mooncake</a>：跨设备、主存、远端的 KV 组件与传输。开始先测「搬运 vs 重算」分界，集中池不是默认。 - <a href="https://arxiv.org/abs/2405.16444">CacheBlend</a>：RAG 文档不是前缀时，研究如何选择性重算组合上下文。不能把任意位置的旧 KV 当成天然可拼接；另测质量、顺序和延迟。</p>
+<h2 id="驱逐与准入决定长期效果">4. 驱逐与准入决定长期效果</h2>
+<p>不要把所有生成尾部都存下来。先观测字节命中率、TTL 内重复概率和未来节省的 prefill；低频超大文档可能冲掉很多热前缀。LRU 是起点，结合大小、频率、租户配额和引用计数。缓存失效或代际升级时可退回冷计算；业务权限失效则须先拒绝取用，<strong>不能以重算为由重新纳入无权数据</strong>。远程多层还要为元数据与 payload 不一致、权限撤销和过期留测试。</p>
+</article><nav class="adjacent" aria-label="相邻章节"><a href="02-providers.html">上一章：OpenAI / Anthropic / Google</a><a href="04-agent-design.html">下一章：权限、产物与成本</a></nav><footer>私人讲解笔记 · 2026-12-17 核验 · 教学示例不代表厂商实现</footer></main></div></body></html>

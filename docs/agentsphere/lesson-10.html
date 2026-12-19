@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 10 篇｜示例助手 换个对话以后，哪些旧信息还能用？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-03.html">专题 02｜上下文与记忆</a></nav>
+<header class="reading-head"><p class="eyebrow">第 10 篇 / 共 34 篇</p><h1>第 10 篇｜示例助手 换个对话以后，哪些旧信息还能用？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-03.html">专题
+02｜上下文与记忆</a> · <a href="lesson-09.html">上一篇：第
+09 篇</a></p>
+<p><strong>专题 02｜上下文与记忆 · 第 2 讲</strong>　2026 年 11 月 25
+日</p>
+<blockquote>
+<p><strong>先记住用户想怎么看，再查清这次发生了什么。</strong> 示例助手
+可以沿用「金额用万元显示」的偏好。上次调价的记录只能提示先查哪里；没有这次的证据，就不能把调价写成这次的原因。</p>
+</blockquote>
+<h1 id="ada-在新对话里收到同一个问题">示例助手 在新对话里收到同一个问题</h1>
+<p>上一讲的 示例助手
+已经查过两张报表，并给模型整理了一份小抄。这一讲从新的对话开始。用户再次问：「昨天
+iOS
+广告费为什么涨了？」新窗口没有前一段聊天，但用户以前明确说过：「以后金额用万元显示。」示例助手
+把这句话单独存了下来。像这样能在另一段对话继续使用的记录，就是这里说的<strong>跨会话记忆</strong>。</p>
+<p>这次仍用上一讲的虚构数据。示例助手
+先认出当前用户，确定他正在问哪个项目，按本次请求确定「昨天」和对照时段。它查到同一统计范围内的两份报表：总额由
+100 万元升到 128 万元；美国多花 22 万元，英国多花 4 万元，其他地区多花 2
+万元。三个部分加起来正好是 28 万元。预算操作记录还没查。</p>
+<p>在写说明之前，示例助手
+从这位用户的记录里读到了「金额用万元显示」。程序把两张已经核对的报表和这一条格式要求一起发给模型。于是答复可以写成：</p>
+<blockquote>
+<p>iOS 广告费比对照时段多了 28 万元，其中美国增加 22 万元，占净增量约
+79%。目前还没核对本次的预算操作，不能确认费用上涨的原因。</p>
+</blockquote>
+<p>「万元」来自用户的偏好。28 万元和 79% 则来自本次报表：79% 是 22 除以
+28 的近似值。即使这次忘了读取偏好，金额也不会变，只是有可能显示成
+280,000 元。两种信息的用途不同，程序最好从保存时就把它们分开。</p>
+<h1 id="ada-找到旧记录后只用它决定先查哪里">示例助手
+找到旧记录后，只用它决定先查哪里</h1>
+<p>假设旧对话还保存了一条调查笔记：「上一次这个项目的美国广告费上涨，核对后发现与那次调价有关。」它和今天的问题都出现了「美国」和「上涨」，很容易被搜出来。用当前问题去以前保存的记录里挑几条相关信息，叫作<strong>检索</strong>。</p>
+<p>示例助手
+要先看笔记上的日期、项目和类型。确认是同项目的旧调查后，它可以把这件事当线索：「如果继续查原因，可以先看本次时段的调价记录。」但只要本次预算操作还没查，回答就仍然写「原因未核实」。即使查到今天确实调过价，也要检查调价时间和花费变化是否对得上；两件事发生在同一天，不能证明其中一件导致了另一件。</p>
+<p>这并不要求把历史笔记都删掉。用户改问「上次调查的结论是什么」时，示例助手
+可以按旧日期找回授权范围内的那份材料，并说明那是上次的结论。这次问的是昨天，所以旧结论不能填在这次报告的「原因」一栏。</p>
+<h1 id="先确定哪些记录能用再挑相关的">先确定哪些记录能用，再挑相关的</h1>
+<p>如果每次都把整段旧聊天发给模型，它可能同时看到已经改掉的规则、别的项目的笔记和上次调查的结论。模型读得越多，越难判断哪一条是程序要它现在使用的。更实用的起点，是先给记录加上简单的标签，再在发给模型前做一轮筛选。</p>
+<p>例如「金额用万元显示」是用户确认过的展示偏好。它可以在这个用户的新对话中复用，但这次用户如果明确说「请按元列明细」，就按这次的话显示。另一类是项目自己的默认规则：如果项目后来把对照时段改为「上周同一工作日」，它适用于采用该默认时、尚未决定范围的新报告，不能悄悄改写已经按另一时段核对完的两张表。第三类是某天的历史事件，保留日期与来源，只能在当前有权查看时作为查旧事的材料，或作为本次调查的线索。</p>
+<p>程序实际可以按这个顺序做，直接照着读就行：</p>
+<ol>
+<li><p>先根据当前用户和项目找允许读的记录。没有权限的内容在这一步就拦掉，不给模型看过之后再嘱咐它保密。</p></li>
+<li><p>再按本次请求检查记录是否仍然适用。旧版本、已撤销的内容和不相干的项目先排除。当前明确的要求优先于默认偏好；打开新对话也不自动继承上个对话的临时筛选条件。</p></li>
+<li><p>最后才按相关程度挑少量材料。给模型时分开写「当前已核对」「展示偏好」「可补查的线索」。排得靠前的记录依然需要遵守自己的用途。</p></li>
+</ol>
+<p>这样，即使旧调价和今天的提问在文字上最相似，它也只能出现在「可补查的线索」里。如果检索服务没返回，或这次没有适用记录，示例助手
+仍能用已核对的报表回答；没有确认过的偏好，用普通格式即可。记忆不能成为只读工作继续进行的必要条件，也不能用来补上缺失的事实。</p>
+<h1 id="源码选读固定放入与按需搜索">源码选读：固定放入与按需搜索</h1>
+<p>下面看 <a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/backend/packages/harness/deerflow/agents/memory/backends/deermem/deer_mem.py#L286-L365" rel="noopener noreferrer">DeerFlow
+v2.2.0 的
+DeerMem</a>。这段固定版本的参考实现说明，程序可以先决定哪部分记忆自动发给模型，再决定哪些留给后续搜索。它不是
+示例助手 当前的代码。</p>
+<pre class="python"><code>injection_agent = None if self.mode == &quot;tool&quot; else _resolve_agent_name(agent_name)</code></pre>
+<p>这一行在 <code>get_context</code> 里。先看右侧的条件：如果设置的是
+<code>tool</code> 模式，传给后续读取的这项参数就是
+<code>None</code>；否则，程序用 <code>_resolve_agent_name</code>
+找到当前助手对应的名称。紧接着的代码把这一参数和用户 ID
+一起交给读取函数，再把读到的内容整理成模型能直接看到的文本。</p>
+<p>这里的 <code>None</code>
+不是「给模型所有助手的记忆」。在这条调用路径上，工具模式默认只放用户级摘要，具体事实留给
+<code>memory_search</code>
+另查。另一种中间件模式会由程序在请求模型之前，把选定助手的事实和同一用户的摘要一并放入。前一种让单次输入更短，但需要合适的搜索时机；后一种少一步搜索，却可能每轮都带着用不到的文字。两种模式都不能用排序替代权限检查，也没有替
+示例助手 定义哪些旧事实能支持今天的结论。</p>
+<p>如果往下读
+<code>search</code>，注意一个实现区别：默认先尝试文字索引，没命中或不可用时再用包含文字的方式兜底；打开相关度选项后，则直接在指定范围的事实中按相关程度排序，不是在默认索引的结果上又排一次。无论哪种，搜到的是「相关记录」。能不能拿来当证据，仍由上面讲的业务规则决定。</p>
+<h1 id="进阶在一份假报表上验证这条边界">进阶：在一份假报表上验证这条边界</h1>
+<p>验证时固定同一模型、提示和报表，先跑不读记忆的版本，再加「万元显示」和旧调价笔记。正常结果是：两次的当前数字和「原因未核实」相同，只有显示方式可以改变；打开记忆后若多出「本次因为调价上涨」，说明旧笔记混进了本次证据。这里不需要连接真正的业务账户，也不需要修改任何投放。</p>
+<p>排查时不要只读最后的答案。先查程序挑中了哪些记录，再看写答案的模型实际收到了哪些材料，最后看答复引用了哪个报表编号。如果程序误拿了别的项目的记录，即使模型这次碰巧没说出来，也要把筛选判为失败。还可以量一下新增输入的长度和请求耗时；很多场景只存少量已确认偏好，比每轮搜一遍历史更省事。</p>
+<p>再单独测一次默认口径更新：给一个尚未指定对照日的新请求，新口径应生效；给一份明确用固定时段且已核对的报告，旧的已验证证据范围不能被默认设置改掉。这样能分清「新规则没有读到」和「新规则用错了地方」这两种问题。</p>
+<p>有了这一步，示例助手
+可以在新对话保留过去有用的习惯，也能让旧记录和当前证据各归各处。下一讲回到那两张报表：当某一份有几千行时，怎样留住完整原表，只发模型真正需要看的几行。</p>
+<h1 id="选做练习">选做练习</h1>
+<p>用户以前偏好「金额用万元」，这次说「给财务发明细，请精确到元」。旧笔记还提到上一周涨价。示例助手
+写这次说明时，两条旧记录要怎么处理？</p>
+<p><strong>答案：</strong>
+按本次明确要求精确到元，不沿用万元格式。上一周涨价最多用来安排补查，不能写成这次上涨的原因。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#ada-在新对话里收到同一个问题">示例助手 在新对话里收到同一个问题</a></li><li class="level-1"><a href="#ada-找到旧记录后只用它决定先查哪里">示例助手
+找到旧记录后，只用它决定先查哪里</a></li><li class="level-1"><a href="#先确定哪些记录能用再挑相关的">先确定哪些记录能用，再挑相关的</a></li><li class="level-1"><a href="#源码选读固定放入与按需搜索">源码选读：固定放入与按需搜索</a></li><li class="level-1"><a href="#进阶在一份假报表上验证这条边界">进阶：在一份假报表上验证这条边界</a></li><li class="level-1"><a href="#选做练习">选做练习</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-09.html" rel="prev"><small>上一讲</small><span>第 09 篇｜示例助手 发给模型的这一轮，到底该放什么？</span></a><a href="lesson-11.html" rel="next"><small>下一讲</small><span>第 11 篇｜报表有几千行，示例助手 应该给模型看什么？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

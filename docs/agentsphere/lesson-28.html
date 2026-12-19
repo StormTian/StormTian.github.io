@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 28 篇｜示例助手 跑到一半停了，接手时先看哪几条记录？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-05.html">专题 04｜长任务运行时</a></nav>
+<header class="reading-head"><p class="eyebrow">第 28 篇 / 共 34 篇</p><h1>第 28 篇｜示例助手 跑到一半停了，接手时先看哪几条记录？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-05.html">专题
+04｜长任务运行时</a> · <a href="lesson-27.html">上一篇：第
+27 篇</a></p>
+<p><strong>专题 04｜长任务运行时 · 第 6 讲 · 2026 年 12 月 13
+日</strong></p>
+<p><strong>接手时先找那条任务，再看哪些事已被确认，最后才决定下一步。</strong>
+页面写着「还在处理」或「已算完」，不够回答三个实际问题：要不要继续查、旧程序真的停了吗、草稿能不能发布。今天用一条虚构的时间线，把前五篇串起来。</p>
+<h1 id="下午页面没等到报表">下午，页面没等到报表</h1>
+<p>小林请 示例助手 比较两天的 iOS
+投放消耗，结果要附在一份待审草稿上。查数服务先保存请求，给它一个编号。几秒后页面等不到结果，但这只说明<strong>页面等完了</strong>。示例助手
+重新连上时用原编号问查数服务，不另外下单。服务回答「还在算」，这时没有报表可以交付。</p>
+<p>小林发现选错了日期，点了「停止」，又提交了正确日期。查数服务记下停止请求，让新任务先排着。本例只有一个计算位置，旧任务收到停止要求后还需要收尾。等实际执行方确认旧计算已结束、位置确实空出来，服务才让新任务开工。收到停止请求和停下来，是两条不同的记录。</p>
+<h1 id="换人之后新的执行只补没存下来的一天">换人之后，新的执行只补没存下来的一天</h1>
+<p>正确日期的任务记作 <strong>Q-26</strong>。查数程序甲算出 25 日的小计
+<strong>101 万元</strong>，把文件和对应的数据版本存好；26
+日的小计还只在临时目录，甲就失联了。这个分支里系统有另一个获分配的计算位置，所以能安排程序乙接手；不能把失联本身当作旧位置已经释放。</p>
+<p>乙从任务记录打开已存好的 101 万元，按原版本的数据重算 26 日，得到
+<strong>134
+万元</strong>。如果甲这时也回来交结果，查数服务先看现在该由谁交，而不是挑先到的那份。它核对乙交来的两个小计和原条件，把正式报表
+<strong>R-26</strong> 登记到任务上。到这里，示例助手
+才能引用这份报表，告诉小林消耗增加了 <strong>33 万元</strong>。</p>
+<h1 id="隔夜等审核不需要让旧程序一直开着">隔夜等审核，不需要让旧程序一直开着</h1>
+<p>小林请 示例助手 把 R-26
+附到草稿里。投放服务保存草稿，流程留下「哪份草稿、哪一版、等谁批准」的记录，也记下尚未发出发布请求。程序可以退出，不用开一整夜等回复。</p>
+<p>第二天林姐批准时，系统保存她对这版草稿的决定。接手程序从审核记录继续，不再建一份相同草稿。它还要核对批准对应的版本和当前发布权限，再按流程决定是否发出发布请求。<strong>有审批决定，不等于已经发布；发布成功还得由投放服务确认。</strong>
+如果投放服务的回执没收到，先按原操作编号核对，不重新发起一次发布。</p>
+<h1 id="把时间线变成接手时看得懂的记录">把时间线变成接手时看得懂的记录</h1>
+<p>这里的<strong>运行时</strong>负责安排任务、保存进度和交接。它不必自己计算消耗，也不替投放服务判定发布成功。至少要能从同一条工作记录追到下面三类证据：</p>
+<ol>
+<li><p><strong>原来要做什么。</strong>
+日期、计算规则和数据版本。网页关掉、机器换了，也不能让程序猜一遍。</p></li>
+<li><p><strong>哪一步已经确认、还缺什么。</strong>
+查数服务能说明是否在算、是否真停、哪份报表已登记；审核系统能说明谁批准了哪一版。</p></li>
+<li><p><strong>接下来谁能做，做完到哪里核对。</strong> 乙有权交付
+Q-26，不代表甲已经退出。接手程序看见批准，也不代表投放服务已改动任何东西。</p></li>
+</ol>
+<p>可以把这条路径记成：<strong>查原任务 → 确认旧执行停在哪 →
+用原输入续算 → 验收报表 → 按草稿版本继续审批与发布。</strong>
+这条路径串起已经讲过的步骤；机器如何恢复连接，以及给多个业务部署哪一版
+Agent，还不是这套任务记录能单独决定的事。</p>
+<h1 id="选读用一条回放检查有没有接错">选读：用一条回放检查有没有接错</h1>
+<p>用假服务走一遍上面的时间线。页面断线后，查数请求不增加；一个位置还被旧任务占用时，新任务不起跑；乙在可用位置接手后只补第二天，检查正式报表来自乙；审核前后，草稿仍只有一份，批准也不会被记录成发布成功。逐项检查，比最后只看聊天里有没有「+33
+万元」更可靠。</p>
+<p>专题 04
+到这里收束：我们有了一套能在中断后继续、又不把未确认动作当成完成的任务记录。下一专题转到发布与治理：<strong>如果镜像没变，示例助手
+实际读到的 Skill（它照着办事的说明）变了，产品和 QA
+原先验收的还是同一套吗？</strong></p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#下午页面没等到报表">下午，页面没等到报表</a></li><li class="level-1"><a href="#换人之后新的执行只补没存下来的一天">换人之后，新的执行只补没存下来的一天</a></li><li class="level-1"><a href="#隔夜等审核不需要让旧程序一直开着">隔夜等审核，不需要让旧程序一直开着</a></li><li class="level-1"><a href="#把时间线变成接手时看得懂的记录">把时间线变成接手时看得懂的记录</a></li><li class="level-1"><a href="#选读用一条回放检查有没有接错">选读：用一条回放检查有没有接错</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-27.html" rel="prev"><small>上一讲</small><span>第 27 篇｜换了一台机器，报表要从头算吗？</span></a><a href="lesson-29.html" rel="next"><small>下一讲</small><span>第 29 篇｜镜像没变，换了 Skill 还算验收过吗？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

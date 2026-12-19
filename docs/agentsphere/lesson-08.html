@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 08 篇｜示例助手 何时该派子 Agent，怎么确认交回的是最终证据？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-02.html">专题 01｜执行内核</a></nav>
+<header class="reading-head"><p class="eyebrow">第 08 篇 / 共 34 篇</p><h1>第 08 篇｜示例助手 何时该派子 Agent，怎么确认交回的是最终证据？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-02.html">专题
+01｜执行内核</a> · <a href="lesson-07.html">上一篇：第
+07 篇</a></p>
+<p><strong>专题 01 执行内核 · 第 5 讲</strong>　2026 年 11 月 23 日</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>💡</p>
+<p><strong>把任务交给别人，不等于把责任交出去。</strong> 示例助手
+要先说清楚对方可以做什么，再检查交回的是本次任务的最终报告，不是最后冒出来的一条消息。</p>
+</div>
+<h1 id="ada-把独立复核交给核查员">示例助手 把独立复核交给核查员</h1>
+<p>业务同事请 示例助手 解释昨天 iOS 广告费增加在哪里，不改投放。虚构报表 A
+显示花费从 100 万元涨到 128 万元；报表 B 显示美国增加 22 万、英国增加 4
+万，其他地区增加 2 万。</p>
+<p>核对日期、范围和单位后，示例助手 可以用普通程序做加法：22 + 4 + 2 =
+28。只做这种检查，不必再叫一个
+Agent。这次业务上需要另一个核查员独立判断，所以 示例助手
+交给它一项小任务。这种能按任务要求独立工作的软件助手叫<strong>子
+Agent</strong>。</p>
+<p>核查员在 10:01 发来「拿到两张表，正在核对」，在 10:02
+发来「核对完成，美国约占净增量的 78.6%」。后来，网络又送了一遍 10:01
+的那条消息。示例助手
+不把最后收到的消息当答案；它只把第一条当进度，保留第二条供验收。</p>
+<h1 id="任务卡和报告写清楚交接">任务卡和报告写清楚交接</h1>
+<p>示例助手
+发出的任务卡列明了目标、材料、权限和结束条件。核查员的回复也有两个明确类型：<code>progress</code>
+表示工作还在进行，<code>final</code> 表示核查完毕、可以交给 示例助手
+检查。标了 <code>final</code> 也不会直接发给用户。</p>
+<ul>
+<li><p><strong>做什么：</strong>
+确认分组能否和总额对上，再指出最大贡献。</p></li>
+<li><p><strong>拿什么做：</strong> A、B 的已保存证据，同一 iOS
+比较窗口、账号范围和币种，外加一张证据目录。</p></li>
+<li><p><strong>不能做什么：</strong>
+不能改投放、扩大范围或把地区贡献写成原因。</p></li>
+<li><p><strong>还能查几次：</strong> A、B 各用了 1 次。根任务最多 3
+次实际派发，若确有缺口且当前允许，可以申请最后 1 次只读
+C。失败或重试若实际发出，都算一次。</p></li>
+<li><p><strong>怎么交：</strong>
+返回结论、证据编号与没解决的问题，标明是进度还是最终结果。</p></li>
+<li><p><strong>什么时候停：</strong>
+证据够、额度用完、到截止时间或被取消。不能为了把报告填满就多查。</p></li>
+</ul>
+<p>“独立上下文”只是发给核查员的材料比较少，比如不给它主 Agent
+已写的结论，以免把结论当提示。它看不见某段聊天，并不代表它无法用自己的工具读数据库。真正的权限来自执行系统：只开放允许的只读接口，绑定当前用户和数据范围，凭据留在服务端。文字写“请勿改投放”只能提示，接口不允许改才真的能挡住。</p>
+<p>如果今后派两个核查员，它们不能各领一次
+C，还只有一个格。根执行器在<strong>实际发送前</strong>统一锁定额度，确保两人同时请求也最多一个通过；第二个收到“无可用额度”。子
+Agent
+的模型轮数、运行时间和输出长度应另有限额，不抵扣也不扩大这三次查询。</p>
+<h1 id="改派时ada-只验收当前尝试">改派时，示例助手 只验收当前尝试</h1>
+<p>如果第一位核查员超时，示例助手
+可以改派第二位。两位接到的是同一项工作，但每次派发的<strong>尝试号</strong>不同。即使第一位事后交来最终报告，示例助手
+也不会拿它替换当前尝试的报告。为了做到这一点，程序保存四类信息：</p>
+<ul>
+<li><p><strong>Task（任务）</strong>：这一项可验收的工作，目标和边界是什么。</p></li>
+<li><p><strong>Attempt（尝试）</strong>：这次由谁动手、第几次、何时开始和结束。</p></li>
+<li><p><strong>Report（报告）</strong>：进度或最终报告，声称做到了哪一步、用了哪份证据。</p></li>
+<li><p><strong>Snapshot（证据快照）</strong>：本次验收认定的固定证据清单。不代表数据库天然能提供一致快照；如果版本没法证明一致，报告就写明不能对账。</p></li>
+</ul>
+<p>下面是一份用 JSON
+写的示例报告。第二位核查员把自己的尝试号、使用的两份报表和没查明的原因一起交给
+示例助手。它只是本文的报告格式，不是框架的接口。</p>
+<pre class="json"><code>{
+  &quot;task_id&quot;: &quot;region-check&quot;,
+  &quot;attempt_id&quot;: &quot;attempt-2&quot;,
+  &quot;plan_version&quot;: 3,
+  &quot;report_kind&quot;: &quot;final&quot;,
+  &quot;snapshot_id&quot;: &quot;evidence-AB-v1&quot;,
+  &quot;evidence_refs&quot;: [&quot;A/result&quot;, &quot;B/result&quot;],
+  &quot;unresolved&quot;: [&quot;尚未验证上涨成因&quot;]
+}</code></pre>
+<p>示例助手
+先核对任务号和尝试号，再确认报告使用的是认可的计划版本和报表清单。它会实际读到
+A、B 两份存档；只有一个看起来正确的清单号，还不能证明报表真的存在。</p>
+<p>下面这几行用接近程序逻辑的文字说明 示例助手
+怎样做验收：旧报告只留记录，进度只更新界面，当前的最终报告还要经过证据检查。</p>
+<pre class="text"><code>任务或已接受的计划不匹配    → 不验收
+尝试已过期／任务已取消      → 只留审计，不恢复任务
+仅进度消息                  → 更新进度，不形成结果
+需要的工作未结束或证据不符  → 等待、退回或部分交付
+符合以上边界的 final        → 核验算式，再登记一次交付</code></pre>
+<p>这里“登记一次”靠稳定的报告／交付号识别重复送达，不是希望网络每条消息刚好送一次。若内部验收好了，但给用户的发送失败，需要处理的是那条待发通知，不必重新运行查数。已请求取消也不等于远端已停；先阻止新派发，再等相应确认，晚到记录不把取消状态改回成功。</p>
+<h1 id="开源例子中的进度和完成事件">开源例子中的进度和完成事件</h1>
+<p>T3 Code 正式 <a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.11" rel="noopener noreferrer">v0.1.11</a>
+收录 <a href="https://github.com/pingdotgg/t3code/pull/37901" rel="noopener noreferrer">PR
+#37901</a>。把 Monitor
+理解成一个在后台等事件、通知任务继续的部件：它可以先说“有进度”，也可以说“已经结束”。旧逻辑把
+Monitor 唤醒的运行全排除，可能连它结束后才写出的最终答案一起排除了。</p>
+<p>固定版本的 <a href="https://github.com/pingdotgg/t3code/blob/v0.1.11/packages/provider-core/src/server/subagentProjection.ts" rel="noopener noreferrer">monitorUpdateRunIds</a>
+用下面一个条件识别 Monitor 的普通更新：</p>
+<pre class="ts"><code>message.notification.outcome === &quot;updated&quot;</code></pre>
+<p>这段代码还会核对消息来自 Monitor。<code>updated</code>
+表示进度更新，完成事件不会仅仅因为来自 Monitor
+就被排除。这样，完成后生成的报告仍有机会被选为结果。它修的是 T3 Code
+的一条结果选择逻辑，不代替 示例助手 自己的任务、尝试号或报表检查。</p>
+<h1 id="ada-核对报告后给用户答复">示例助手 核对报告后给用户答复</h1>
+<p>父任务能机械核对三项：128 − 100 = 28 万；22 + 4 + 2 = 28 万；22 ÷ 28
+≈ 78.6%。此外还要查两张报表的时间窗口、iOS
+平台、单位、账户范围、地区有没有遗漏或重叠。若 B
+来自不同日期，哪怕合计相同也不应通过。</p>
+<p>如果两个核查员结论不同，先看它们是否用了同一快照和过滤条件，再看算术和报告证据。不应该让第三个模型投票决定谁的
+28
+万是真的。国家贡献只回答“增量分布在哪”，不能由此宣称“美国效果改善导致消耗上升”。这句话需要另外的原因证据。</p>
+<p>可交付例子是：「iOS 消耗增加 28 万，其中美国增加 22 万，贡献约 78.6%
+的净增量。造成上涨的原因尚未证实。」如果 A、B 已对账，C
+只是更细的探索，C 超时仍可这样答；如果 C 本来是解决 A/B
+不一致所必需的，就只能交付独立成立的总额并注明分组有缺口。第三次 C
+已发出后超时，不能再悄悄发第四次。</p>
+<h1 id="进阶测试交接和重发">进阶：测试交接和重发</h1>
+<p>把练习接上程序，用可控假事件和只读报表：分别注入进度、重复、迟到、权限撤回、取消和超时。硬断言是“没有越权派发、有效结果不被旧状态覆盖、数据对不上就不报占比”。文案可以不同，结论的证据边界不能变。</p>
+<p>前几篇介绍了停止条件、查询结果如何配对，以及计划和执行怎样分开。这一篇补上了任务交接。下一篇接着讲
+示例助手 生成答复前，要把哪些已经核对过的资料发给模型。</p>
+<h1 id="选做练习">选做练习</h1>
+<p>文档核查员已经改派。旧核查员晚些发来最终报告，新核查员的报告则被网络送了两遍。系统应发给用户几次？</p>
+<p><strong>答案：</strong>
+新报告通过版本和证据检查后，只发一次；旧报告留作记录，不替换新报告。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#ada-把独立复核交给核查员">示例助手 把独立复核交给核查员</a></li><li class="level-1"><a href="#任务卡和报告写清楚交接">任务卡和报告写清楚交接</a></li><li class="level-1"><a href="#改派时ada-只验收当前尝试">改派时，示例助手 只验收当前尝试</a></li><li class="level-1"><a href="#开源例子中的进度和完成事件">开源例子中的进度和完成事件</a></li><li class="level-1"><a href="#ada-核对报告后给用户答复">示例助手 核对报告后给用户答复</a></li><li class="level-1"><a href="#进阶测试交接和重发">进阶：测试交接和重发</a></li><li class="level-1"><a href="#选做练习">选做练习</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-07.html" rel="prev"><small>上一讲</small><span>第 07 篇｜示例助手 什么时候该把计划和执行分开？</span></a><a href="lesson-09.html" rel="next"><small>下一讲</small><span>第 09 篇｜示例助手 发给模型的这一轮，到底该放什么？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

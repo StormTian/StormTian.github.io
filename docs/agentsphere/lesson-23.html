@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 23 篇｜程序关掉后，林姐点了同意，示例助手 怎么接着做？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-05.html">专题 04｜长任务运行时</a></nav>
+<header class="reading-head"><p class="eyebrow">第 23 篇 / 共 34 篇</p><h1>第 23 篇｜程序关掉后，林姐点了同意，示例助手 怎么接着做？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-05.html">专题
+04｜长任务运行时</a> · <a href="lesson-22.html">上一篇：第
+22 篇</a></p>
+<p><strong>专题 04｜长任务运行时 · 第 1 讲 · 2026 年 12 月 8
+日</strong></p>
+<p><strong>后台先把任务停在哪一步存下来。林姐点同意时，由另一个还开着的服务记下她的决定。等新的执行程序启动，它用这两条记录接着走，不必重建草稿。</strong></p>
+<p>上一讲里，示例助手 为测试账户 A 建了草稿 D-21 v1，里面是蓝底广告图 C1
+和报表 R-15
+的附件。这次林姐第二天才审核，原来处理任务的程序已经退出。人物、账户和发布仍是教学用的虚构例子。</p>
+<h1 id="下班前先把等谁审核哪一版存下来">下班前，先把「等谁审核哪一版」存下来</h1>
+<p>小林在 示例助手 里说：「把 R-15
+的附件放进草稿，让林姐审过再发布。」投放服务已经保存了 D-21 v1，蓝底图
+C1 和附件都在。系统给这件待办事编了一个任务号
+T-23，又把这次审核请求编号为
+A-23。任务号用来找回整件事；审核请求号用来找回林姐看到的那一份。</p>
+<p>负责执行任务的程序在退出前，把进度存进一个退出后仍能读取的地方。可以先把它想成一张由后台保存的工作单。这一行写着：任务
+T-23，测试账户 A，草稿 D-21 v1 已保存，等审核
+A-23，尚未发出发布请求。这样的保存点也叫<strong>检查点</strong>：它写明上次做到哪里，下一个程序从哪里开始。</p>
+<p>保存成功后，原来的执行程序就可以退出了。任务仍然是「等审核」，并没有因为这段程序退出而结束。第二天也不需要模型重新翻聊天来猜「昨天大概建好了」。如果连进度记录都没存成功，系统就不能把这次退出当成已经交接好；应先找回保存结果，再决定从哪里继续。</p>
+<h1 id="第二天林姐点同意有别的服务接住">第二天，林姐点同意，有别的服务接住</h1>
+<p>林姐打开审核页面，看见的是 D-21 v1
+的蓝底图。她登录后点「同意」。按钮后面有一个<strong>接收服务</strong>，就是专门负责收下审核决定的后台程序。负责执行任务的程序没有开着，但接收服务和保存记录的地方仍然可用，所以这个按钮还能工作。</p>
+<p>接收服务核对林姐的身份和审核权限，给这次决定编号
+E-23，并把内容写下来：审核请求 A-23、任务 T-23、账户 A、草稿 D-21
+v1、林姐同意。保存成功才回给页面：「已收到，待处理。」这句话只确认决定已经存下。即使页面已经显示这行字，测试投放服务里也可能还没有任何发布记录。要是接收服务或存储不可用，页面就不能先说「已收到」，再指望后台日后找回来。</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>🧭</p>
+<p><strong>收到决定：</strong> 接收服务存下了林姐的同意。</p>
+<p><strong>审批已处理：</strong>
+接手的程序核对了任务和版本，记下这一步已经通过。</p>
+<p><strong>已发布：</strong> 投放服务做完发布，给出了能查到的回执。</p>
+</div>
+<h1 id="新的执行程序只做还没做完的事">新的执行程序只做还没做完的事</h1>
+<p>后来，负责安排任务的后台发现 T-23
+有一条新决定，启动另一段执行程序来处理。新的程序拿到的是
+T-23，不是昨天那段程序的内存。它先读任务记录，知道草稿已经保存、正在等待
+A-23，再读 A-23 对应的决定，确认林姐同意的是账户 A 的 D-21
+v1。它没必要重新做附件，也不再向投放服务建一次草稿。</p>
+<p>这个例子里，小林没换图，当前草稿还是
+v1。执行程序记录已处理这条决定，并登记还要发一次发布请求。给这一步用一个固定的操作编号，后面才好追查。投放服务仍按<a href="lesson-21.html">第
+21 篇的规则</a>检查当前权限和版本。它确实发布后返回回执，示例助手
+才能告诉小林「D-21 v1 已发布」。如果暂时只看到决定，示例助手
+可以说「审批已收到，发布还未确认」。</p>
+<p>有的团队会把「接收审核」和「执行发布」放在同一个不能离线的服务里。设计小、部署容易，但得保证这个服务一直能接请求。把接收和执行分开以后，等待一晚不需要占着昨天那段执行程序；代价是要明确保存两份记录，还要让后来启动的程序有办法找到待处理的决定。在这篇的设计里，接收服务仍需在线，省掉的是执行程序的空等。</p>
+<h1 id="换过图或者决定收了两遍">换过图，或者决定收了两遍</h1>
+<p><strong>林姐点完后，小林换了图。</strong> 接收服务确实收到了对 v1
+的同意，没有记错。但新程序接手时，D-21 已经是橙底图
+v2。它发现两条记录对不上，就不安排发布，并留下「旧决定不能用于
+v2」的结果。页面应说明新版要重新审核。即使换图发生得更晚，到实际发布时投放服务也得再检查版本。</p>
+<p><strong>页面把同一次同意发了两遍。</strong>
+第一次已经保存，第二次仍带着同一个决定编号
+E-23。接收服务可按编号找原记录；执行程序也按这个编号识别已经处理过的决定。重复送达不能多排一个发布请求。同一编号若带来不同的决定内容，应返回冲突，不覆盖原记录。这样，看到「收到两次」时，工程师能核对实际只安排了一次。</p>
+<h1 id="进阶选读怎样让中途退出也不会漏一步">进阶选读：怎样让中途退出也不会漏一步</h1>
+<p>执行程序处理决定时，最好把「已处理决定
+E-23」和「待发往投放服务的操作」一起保存。否则，它可能先写下已处理，没来得及留下发布待办就停掉；新程序看到已处理，会以为没有事可做。相反，如果只把待办留了两份，后台就得猜哪一份该发。把两条写入放在一次<strong>事务</strong>里，也就是要么一起存、要么都不存，可以避免出现这种半份交接。它只保证本地记录一起保存；外部发布仍要靠投放服务识别固定操作编号，不能靠这个事务保证外部只执行一次。</p>
+<p><a href="https://docs.temporal.io/develop/java/nexus/development-walkthrough/send-messages#nudge-check-and-decide" rel="noopener noreferrer">Temporal
+的审批示例</a>里有一个类似的区分：提醒消息可以先由 Temporal
+保存下来，然后由执行程序处理。调用方收到接受确认，不表示提醒动作已经做完。这个示例用另一种调用来提交决定并等处理结果。我们借用的是「安全收下」与「后续处理」的区别，不是说
+示例助手 已选用 Temporal。</p>
+<p>做个小测试就能验证这次交接：保存 T-23
+后关闭原执行程序，保持接收服务运行；提交林姐的模拟决定，检查存储里有决定而投放记录还是
+0；再启动一个全新的执行程序，核对原草稿没被重建，最终只产生一份发布记录。另跑一次「处理前换成
+v2」，结果应为 0 次发布；同一个决定重复送达，正常情况仍只有 1
+次。让真实程序退出、再用一个新程序接手，比在同一个程序里清空变量更能验证记录有没有真的交出去。</p>
+<p>这讲把「原来的程序退出」和「这件事结束」分开了。下一讲看另一种常见情况：小林等查数等到超时，页面说还没拿到结果，后台到底要继续算，还是就此停掉？</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#下班前先把等谁审核哪一版存下来">下班前，先把「等谁审核哪一版」存下来</a></li><li class="level-1"><a href="#第二天林姐点同意有别的服务接住">第二天，林姐点同意，有别的服务接住</a></li><li class="level-1"><a href="#新的执行程序只做还没做完的事">新的执行程序只做还没做完的事</a></li><li class="level-1"><a href="#换过图或者决定收了两遍">换过图，或者决定收了两遍</a></li><li class="level-1"><a href="#进阶选读怎样让中途退出也不会漏一步">进阶选读：怎样让中途退出也不会漏一步</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-22.html" rel="prev"><small>上一讲</small><span>第 22 篇｜从建草稿到发布，示例助手 在哪几步要停下来？</span></a><a href="lesson-24.html" rel="next"><small>下一讲</small><span>第 24 篇｜页面等查数超时了，后台还在算吗？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

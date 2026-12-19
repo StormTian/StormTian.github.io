@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 04 篇｜示例助手 什么时候该继续查，什么时候该停？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-02.html">专题 01｜执行内核</a></nav>
+<header class="reading-head"><p class="eyebrow">第 04 篇 / 共 34 篇</p><h1>第 04 篇｜示例助手 什么时候该继续查，什么时候该停？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-02.html">专题
+01｜执行内核</a> · <a href="lesson-03.html">上一篇：草稿已创建但响应丢了，怎么安全重试</a></p>
+<p><strong>专题 01 执行内核 · 第 1 讲</strong>　2026 年 11 月 19 日</p>
+<h2 id="什么时候继续查">什么时候继续查</h2>
+<p>示例助手 是一个能帮同事查投放数据的助手。有人问它：「昨天 iOS
+投放为什么多花了钱？先解释，不要改投放。」示例助手
+要先查清多花了多少，再查多花的钱来自哪里。如果手头的数据不能证明增长原因，就把查到的数字和仍不知道的事分开说。</p>
+<p>这篇用的是一组虚构数据。示例助手
+先向报表服务查两个可比较的时段：对照日花了 100 万元，昨天花了 128
+万元。用昨天减去对照日，得到净增 28 万元，比对照日高
+28%。如果同事只问多花了多少，一次查询就够了。</p>
+<p>但总量不能解释钱花在哪。示例助手 再按国家查同一批数据：美国多花 22
+万元，英国多花 4 万元，其他地区多花 2
+万元。程序核对两次查询的日期、账户范围、币种和指标定义，再检查 22＋4＋2
+是否等于 28。条件相同、金额对得上，示例助手 才能说美国贡献了净增的约
+79%（22÷28）。这说明增长主要来自美国，不证明是预算、竞价或其他因素造成的。把「预算提高」填进
+JSON（一种带字段名的文本格式）也不会多出一份证据。</p>
+<h2 id="谁决定发出下一次查询">谁决定发出下一次查询</h2>
+<p>模型负责理解问题和提出要查什么；运行时是管理这次任务的程序，负责检查权限、实际调用报表接口、记录结果和结束任务。程序每问模型一次、收到一次回复，算一个模型回合。回合不是查询次数：模型可以在同一份回复里建议查两次，也可以一次都不建议。</p>
+<p>第一回合，模型提议查总量和国家拆分。程序确认两项都在授权范围内且只读取数据，然后发出两个查询。下面把它们简称为
+A（总量）和 B（国家拆分）。</p>
+<p>第二回合，模型看过两份结果后，提议把美国多花的 22
+万元按广告活动继续拆开。若这能回答同事的问题、查询没做过且还有时间和名额，程序才发送
+C（美国活动拆分）。这组教学数据里，活动 X 多花 18 万元，其他美国活动多花
+4 万元。</p>
+<p>第三回合，模型拿到活动结果，不再建议继续查询。程序核对 18＋4＝22
+后交付：美国贡献约 79%，其中活动 X 贡献全球净增的约 64%（18÷28）。18
+万元已经包含在美国的 22 万元里，不能加第二遍。即使查到了活动
+X，也不能据此确认增长原因。</p>
+<h2 id="查询之前-先看时间和名额">查询之前 先看时间和名额</h2>
+<p>程序分别限制模型回合、实际查询次数和整次任务的等待时间。下列三个限制互不替代。</p>
+<ul>
+<li><p>**模型回合上限：**最多向模型问几次。这例是 3
+次，其中第一回合提了两个查询，第三回合没提查询。</p></li>
+<li><p>**工具派发上限：**最多真正发出几个请求。两个请求同时发仍占两个名额；只提议而被拒绝，不算已派发。</p></li>
+<li><p>**总时限：**从开始到结束能等多久。即使名额没花完，时间到也要停止发起新查询。</p></li>
+</ul>
+<p>例如程序最多能问模型两次、发四个查询，任务还没到 20
+秒的时限。模型第一次让程序发了总量和国家拆分，第二次提议查活动。如果活动结果只能让模型解释，程序不应再发：结果回来时已开不了第三个模型回合，即使查询额度还有两个。</p>
+<p>程序可以交付已经核实的地区结论，同时说明还没核实哪几个活动。只有活动结果的格式足够稳定，程序自己就能算并填写固定模板时，才适合发出第三个查询后直接交付。这是另一套示例上限；后续专题里的例子限制为总共三次查询。</p>
+<p>还有一个并发陷阱：只剩一个名额时，不能让两个请求都读到“还有
+1”，各自发出去。统一在派发之前扣名额，让两次扣减不能同时花掉同一个额度。查数在外部服务已经开始时，示例助手
+等待超时也不代表那个服务已经确认取消。</p>
+<h2 id="停下来时-把做到哪一步说清楚">停下来时 把做到哪一步说清楚</h2>
+<p>程序应记录为什么停止，用户就能区分「已经答完」和「只能先答到这里」。</p>
+<ul>
+<li><p>**完成：**证据足以回答当前约定目标，例如核对地区增量，并说明因果没确认。</p></li>
+<li><p>**未完成：**预算或时间用尽，或者数据不足。给出已经核实的部分和还缺的证据。</p></li>
+<li><p>**等待：**还缺用户参数或授权，记录等什么和从哪一步继续。暂停执行不等于任务结束。</p></li>
+<li><p>**取消、系统故障：**单独记录，别和“正常没查到”混成同一个状态。</p></li>
+</ul>
+<p>程序每次发查询前都可以检查：查的是允许读取的账号吗？同一个日期、指标和筛选条件已经查过了吗？还有时间和名额吗？回来后有办法用吗？一个重复的建议换了说法，也不能当成新的证据再查一次。</p>
+<h2 id="源码解释-模型回合是怎么限的">源码解释 模型回合是怎么限的</h2>
+<p>固定阅读版本：<a href="https://github.com/openai/openai-agents-python/blob/v0.1.0/src/agents/run.py" rel="noopener noreferrer">OpenAI
+Agents SDK Python v0.1.0 的 run.py</a>。这是历史版本中非流式的
+<code>AgentRunner.run</code>。下面保留原代码顺序，省略一处跟踪记录：</p>
+<pre class="python"><code>current_turn += 1
+if current_turn &gt; max_turns:
+    # …省略 trace 记录
+    raise MaxTurnsExceeded(f&quot;Max turns ({max_turns}) exceeded&quot;)</code></pre>
+<p>第一行给即将开始的回合加
+1。第二行是“大于”，不是“大于或等于”。如果上限是
+2，第二回合仍然会运行；准备开始第三回合时才被挡住。所以这段代码限制模型回合，不是对每个工具请求做权限、时间或次数检查。</p>
+<p>同一版本的 <a href="https://github.com/openai/openai-agents-python/blob/v0.1.0/src/agents/run.py" rel="noopener noreferrer">run.py</a>
+与 <a href="https://github.com/openai/openai-agents-python/blob/v0.1.0/src/agents/_run_impl.py" rel="noopener noreferrer">执行分支实现</a>
+会区分“最终输出”“交给另一个
+Agent”和“继续一轮”。有工具调用时，一段好看的文本不自动变成最终答案；某些配置也允许使用合规的工具结果直接结束。无论哪条分支，SDK
+判定可返回，不等于业务证据够用。这些链接用于追溯，不必先读。</p>
+<h2 id="可选练习-查数超时怎么回答">可选练习 查数超时怎么回答</h2>
+<p>**练习：**两次查询已按同一口径核对到 28
+万元，随后美国活动拆分超时。示例助手
+还能交付什么？这次超时的查询算不算一次？</p>
+<p>**答案：**可以给总量和地区贡献，说明活动拆分和确定原因都没有查实。查询确实发过，要计入次数；没有报表服务的取消回执，也不能说查询已取消。</p>
+<p>下一篇延用 A 和 B：如果先收到 B 的结果，怎么保证它不会被当成 A？</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-2"><a href="#什么时候继续查">什么时候继续查</a></li><li class="level-2"><a href="#谁决定发出下一次查询">谁决定发出下一次查询</a></li><li class="level-2"><a href="#查询之前-先看时间和名额">查询之前 先看时间和名额</a></li><li class="level-2"><a href="#停下来时-把做到哪一步说清楚">停下来时 把做到哪一步说清楚</a></li><li class="level-2"><a href="#源码解释-模型回合是怎么限的">源码解释 模型回合是怎么限的</a></li><li class="level-2"><a href="#可选练习-查数超时怎么回答">可选练习 查数超时怎么回答</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-03.html" rel="prev"><small>上一讲</small><span>第 03 篇｜草稿已创建但响应丢了，怎么安全重试</span></a><a href="lesson-05.html" rel="next"><small>下一讲</small><span>第 05 篇｜并行查数时，示例助手 怎么把结果接回正确的调用？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

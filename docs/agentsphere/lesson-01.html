@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 01 篇｜工具和 Skill 按需加载 · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-01.html">专题 00｜把一个 Agent 跑起来</a></nav>
+<header class="reading-head"><p class="eyebrow">第 01 篇 / 共 34 篇</p><h1>第 01 篇｜工具和 Skill 按需加载</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-01.html">起跑专题</a></p>
+<p><strong>专题 00｜把一个 Agent 跑起来 · 第 1 讲</strong>　2026 年 11
+月 16 日</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>💡</p>
+<p>只有一个查数工具时，把它的使用说明直接给模型就够了。工具多了，可以先给简短目录，需要哪项再加载哪项。但不管说明怎么给，程序实际调用工具前都要检查权限。</p>
+</div>
+<h1 id="ada-怎样查出钱花在哪">示例助手 怎样查出钱花在哪</h1>
+<p>同事问 示例助手：「昨天 iOS 的广告花费为什么涨了？」示例助手
+是个能使用模拟业务系统的工作助手，也就是这里说的
+<strong>Agent</strong>。</p>
+<p>先只接一项工具：「按账号、日期和渠道查消耗」。工具就是一项程序能调用的功能。它的说明会告诉模型要填什么，比如账号、日期和平台。只有这一项时，把完整说明直接给模型，就能开始查数。</p>
+<p>收到问题后，真正执行查询的程序（也叫宿主）先确定「昨天」是哪一天、用哪个时区，并从模拟业务系统读取同事有权查看的账号。</p>
+<p>模型根据工具说明填查询条件。宿主检查字段和账号权限后，才把请求发给报表系统。</p>
+<p>假设报表显示，渠道 X 比前一天多花 4 万元，其他渠道合计多花 1
+万元。示例助手 就能说：总消耗多了 5 万元，其中 80% 来自渠道 X。</p>
+<p>但报表没有告诉 示例助手 为什么多花了 4
+万元。要核对是不是改过预算，它还得查预算变更记录。</p>
+<h1 id="工具多了先给目录">工具多了，先给目录</h1>
+<p>假设公司后来接了 60
+项工具。这次只用到查消耗和查预算变更，没必要每次一起发其他 58
+项的完整说明。可以先发一个简短目录。目录里只需要写明各项工具能做什么，比如「按账号和日期查预算调整记录」。</p>
+<p>模型决定查预算变更后，宿主再提供这项工具的完整参数说明。这里称为<strong>按需装配</strong>，指只把当前需要的工具说明交给模型。例子和数字都是教学假设，不连接真实广告账户。</p>
+<h1 id="从看到工具到发出请求有三步">从看到工具到发出请求，有三步</h1>
+<figure class="diagram"><figcaption>发现、装配与执行鉴权</figcaption><ol><li><span class="stage-n" aria-hidden="true">01</span><div><strong>发现</strong><span>先看 Skill 和工具的名称及用途</span></div></li><li><span class="stage-n" aria-hidden="true">02</span><div><strong>装配</strong><span>按需加载 Skill 正文与工具参数定义</span></div></li><li><span class="stage-n" aria-hidden="true">03</span><div><strong>鉴权</strong><span>MCP 与 Tool 均通过才执行，否则拒绝</span></div></li></ol></figure>
+<ol>
+<li><p><strong>发现工具。</strong>
+模型从目录看到可以查预算变更。目录本身也只列出同事有权看见的工具。</p></li>
+<li><p><strong>加载说明。</strong>
+宿主把预算变更工具的参数说明交给模型。模型据此填账号、日期和渠道。</p></li>
+<li><p><strong>检查权限。</strong>
+发出查询前，宿主核对同事现在是否有权查这个账号，以及此次任务是否允许该动作。这一步叫<strong>鉴权</strong>，也就是检查谁现在可以做什么。看过说明并不代表有权发起调用。</p></li>
+</ol>
+<p>工具的参数定义（schema）说明日期等字段怎么填。<strong>Skill</strong>
+则说明任务应该怎样做，比如先算各渠道的增量，再对照预算变更。它是分析步骤，不会给用户新的查询或写入权限。</p>
+<p>你可能会遇到
+<strong>MCP</strong>。把它先理解成工具服务和应用说话的一套通用格式：可以问对方有哪些工具，拿到每项工具的参数说明，再发调用请求。它不要求所有应用都用同一种延迟加载策略，也不代替业务访问控制。<a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools" rel="noopener noreferrer">MCP
+固定版 Tools 规范</a></p>
+<h2 id="ada-怎样核对预算变更">示例助手 怎样核对预算变更</h2>
+<p>示例助手
+沿用第一次查数的账号、日期、时区、币种和统计口径，避免把两个范围不一样的结果放在一起比较。</p>
+<p>通过权限检查后，示例助手 查到渠道 X 当天改过预算。</p>
+<p>现在能确认两件事：渠道 X 多花了 4
+万元，它当天也改过预算。还不能说前者由后者造成。例如，如果涨幅出现在改预算之前，预算变更就解释不了那段涨幅。</p>
+<p>结论可以直接写：「渠道 X 贡献了 80%
+的增量；当天有预算变更，但还要对比变更时间和分时消耗，才能判断它是否解释这次上涨。」</p>
+<p>这次用户只请 示例助手
+查原因，没有要求创建或发布广告。如果模型提议新建草稿，宿主仍要拒绝。只把创建工具藏在目录外，不能替代这次检查。</p>
+<h2 id="想读代码goose-在哪里决定要给模型哪些说明">想读代码：Goose
+在哪里决定要给模型哪些说明</h2>
+<p>Goose 是一个开源 Agent。这里固定看 <a href="https://github.com/aaif-goose/goose/blob/v1.59.0/crates/goose/src/agents/state_machine/ops_toolcalling.rs#L848-L869" rel="noopener noreferrer">Goose
+v1.59.0 的源码</a>，不要求会
+Rust。以下只摘录其中决定哪些工具进入模型视图的几行，展示的是该版本、启用相关路径后的行为。</p>
+<pre class="rust"><code>tools.retain(|tool| {
+    !deferred.contains(tool.name.as_ref())
+        || enabled.contains(tool.name.as_ref())
+});
+tools.push(enable_tools_tool()?);</code></pre>
+<p>逐行翻译：</p>
+<ul>
+<li><p><code>retain</code> 是「把符合条件的条目留下」。</p></li>
+<li><p><code>!deferred.contains(...)</code>
+是「这项不需要延迟，直接留」。</p></li>
+<li><p><code>|| enabled.contains(...)</code>
+是「或者，它虽需要延迟，但已经启用，也留」。</p></li>
+<li><p>最后一行添回「启用工具」的入口。否则还没加载的工具找不到启用方式。</p></li>
+</ul>
+<p>拿纸画四项：A、B、C、D。B、C、D 是延迟项，只有 C 已启用，那么 A 和 C
+就会留下，外加启用入口。B 和 D 本轮不展示完整定义。</p>
+<p>这里的「启用」只改变模型再往下看时能用到哪些定义，<strong>不表示执行了
+B，也不等于拿到了 B
+的数据访问权限</strong>。代码没有展示整个权限系统，也不能证明 Goose
+这一路径适用于所有安装、所有版本或 示例助手 的实现。</p>
+<h2 id="skill-里保留哪些步骤">Skill 里保留哪些步骤</h2>
+<p>一个适合今天任务的
+Skill，简介写明「分析消耗上涨，分渠道算增量并核对变更」，正文只保留关键顺序。先确认账号和日期，这种每次都必须知道的要求要留在正文；只有遇到特殊统计口径才需要的细节，可以放附录，在正文中说明何时去读。</p>
+<p><a href="https://agentskills.io/specification#progressive-disclosure" rel="noopener noreferrer">Agent
+Skills 规范</a>
+把这个做法分成名称和描述、完整主文件、按需资源三层。已安装不等于已加载；已经加载也不等于加载的是最新版本。定位错误时，可以分别记下用过哪个
+Skill
+版本、装配了什么参数定义、哪次调用最终被允许或拒绝。日志只保留必要信息，不记凭据或完整的敏感请求。</p>
+<p>如果某份 Skill
+意外写着「查完顺手提预算」，那是手册的错，不是新的授权。先验收请求是否被执行器拒绝，再决定怎么修文档。</p>
+<h2 id="按需加载能节省多少输入">按需加载能节省多少输入</h2>
+<p>假设有 60 项工具。每份完整定义是 400 个 token，目录每项只有 20
+个。<strong>Token</strong>
+可以先想成模型计量输入大小的一小格，不等同于一个汉字。</p>
+<ul>
+<li><p>全量定义：60 × 400 = 24,000 token。</p></li>
+<li><p>如果先给目录，之后这一份模型输入同时带上 3 项定义：60 × 20 + 3 ×
+400 = 2,400 token。</p></li>
+</ul>
+<p>这是人为设定的输入片段，只说明某一次装配更小，不是总费用降到十分之一。模型往往还得多跑一轮请求启用工具，可能更慢；前后多轮输入还要相加。遇到总要用、说明又短的工具，常驻反而简单。</p>
+<p>试点时保留原有鉴权，把低频工具定义改成按需加载；用相同的模型与固定题库比较。至少记总输入、模型轮数、首次查到有效数据所花时间、是否查对了账号范围，以及有无意外写入。先找到代价最低的改动，别为了省输入牺牲正确性。</p>
+<h1 id="可选练习">可选练习</h1>
+<p>模型已经加载查预算工具的说明，但同事的账号权限刚被撤回。查询可以发出去吗？</p>
+<p><strong>答案：</strong>
+不可以。宿主要在查询发出前检查当前权限。有说明只意味着模型知道参数怎么填。</p>
+<p><a href="lesson-02.html">下一篇：上下文压缩后如何恢复任务</a>就从这两个状态的区别继续。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#ada-怎样查出钱花在哪">示例助手 怎样查出钱花在哪</a></li><li class="level-1"><a href="#工具多了先给目录">工具多了，先给目录</a></li><li class="level-1"><a href="#从看到工具到发出请求有三步">从看到工具到发出请求，有三步</a></li><li class="level-2"><a href="#ada-怎样核对预算变更">示例助手 怎样核对预算变更</a></li><li class="level-2"><a href="#想读代码goose-在哪里决定要给模型哪些说明">想读代码：Goose
+在哪里决定要给模型哪些说明</a></li><li class="level-2"><a href="#skill-里保留哪些步骤">Skill 里保留哪些步骤</a></li><li class="level-2"><a href="#按需加载能节省多少输入">按需加载能节省多少输入</a></li><li class="level-1"><a href="#可选练习">可选练习</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-02.html" rel="next"><small>下一讲</small><span>第 02 篇｜上下文压缩后如何恢复任务</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

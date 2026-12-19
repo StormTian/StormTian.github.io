@@ -1,0 +1,35 @@
+name: Publish learning sites
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'editorial/**', 'tools/**', '.github/workflows/learning-pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: learning-pages
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/assemble_public.py docs editorial _public
+      - run: python3 tools/check_public.py _public
+      - run: python3 -c 'from pathlib import Path; from subprocess import run; [run(["node", "--check", str(p)], check=True) for p in Path("_public").rglob("*.js")]'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _public
+  deploy:
+    needs: check
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy verified files
+        id: publish
+        uses: actions/deploy-pages@v4

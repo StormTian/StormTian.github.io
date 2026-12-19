@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 15 篇｜报表算完了，示例助手 重启后怎么接着交付？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-03.html">专题 02｜上下文与记忆</a></nav>
+<header class="reading-head"><p class="eyebrow">第 15 篇 / 共 34 篇</p><h1>第 15 篇｜报表算完了，示例助手 重启后怎么接着交付？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-03.html">专题
+02｜上下文与记忆</a> · <a href="lesson-14.html">上一篇｜个人笔记和团队规则不一样，示例助手
+听谁的？</a></p>
+<p><strong>专题 02 · 第 7 讲（专题复盘）｜2026 年 11 月 30
+日</strong></p>
+<p>报表算好了，聊天里却还没有答案。这时 示例助手
+应该找回原来的报表，接着交付，而不是让模型凭记忆回答，或者重新查一遍。</p>
+<p>上一讲，示例助手 已经按团队批准的 <code>v2</code> 规则算好了两天的 iOS
+广告消耗。今天跟着同一份报表走一遍：它算好以后存在哪，示例助手
+重新启动时怎么找到它，用户点开明细时又会发生什么。</p>
+<h1 id="1-查数服务先算完并保存报表">1. 查数服务先算完，并保存报表</h1>
+<p>用户说：「按团队现在的规则，比较 11 月 25 日和 26 日的 iOS
+广告消耗，给我一份能打开的明细。」下文的数字、报表和任务都是教学用的。</p>
+<p>示例助手 的程序把日期、iOS
+范围和用户要用的规则交给查数服务。这个服务负责查记录和算钱。它确认团队已批准的规则是
+<code>v2</code>，已花掉的赠送额度也算消耗。25 日是实付 100 万加赠送额度
+1 万，共 <strong>101 万元</strong>；26 日是 128 万加 6 万，共
+<strong>134 万元</strong>。两天一减，净增 <strong>33
+万元</strong>。这说明消耗增加了多少，单靠这张报表还不能判断上涨的原因。</p>
+<p>查数服务把这次用过的明细、两天的合计、日期范围和规则版本保存在一起，给它一个编号
+<code>R-15</code>。这个编号就像取件号：它不包含报表内容，但程序以后可以用它找到当时那一份。服务确认报表已保存后，才把
+<code>R-15</code> 和这次的合计回给 示例助手。</p>
+<h1 id="2-ada-记下已经算完但还没发出去">2. 示例助手
+记下「已经算完，但还没发出去」</h1>
+<p>示例助手
+的程序收到结果后，把任务进度存到重启后仍能读取的地方。它写的不是「用户问过消耗」，而是「这次查询已完成，产出
+<code>R-15</code>，回答待发送」。这条能用来接着做事的记录叫<strong>检查点</strong>。就像同事交接时写下「表已做完，编号
+R-15，待发送」，接手的人知道哪一步不用重做。</p>
+<p>接下来 示例助手 会请模型把结果写成人话。它只需要给模型本次问题、已经核对的
+101 万和 134 万、净增 33 万、<code>v2</code>
+包含已用赠送额度，以及不能靠这张表解释原因的限制。<strong>这一轮实际交给模型看的材料叫上下文。</strong>
+模型不用看几千行原始明细，也不负责凭空拼一个报表链接；链接由 示例助手
+的程序根据真实的报表编号生成。</p>
+<h1 id="3-程序在发出答案前停了新的程序从编号接上">3.
+程序在发出答案前停了，新的程序从编号接上</h1>
+<p>假设旧程序刚保存「已算完、待发送」就停了，聊天里一片空白。新的程序启动后，先读这次任务的检查点。看到「查数完成，报表
+R-15」，它就去读取原报表的合计，不重新扫投放明细。确认当前用户仍有权查看合计后，它把同一组数字交给模型写答复，再附上程序生成的入口。</p>
+<p>用户点「打开报表」时，报表服务用 <code>R-15</code>
+找原明细，并检查点击的人<strong>现在</strong>能不能看。还在、也有权限，才打开。哪怕团队后来改了规则，再打开
+<code>R-15</code>，看到的也还是按 <code>v2</code> 保存的 33
+万元，不会悄悄变成新算法的结果。想用最新规则重算，可以发起新查询、得到另一个编号。</p>
+<h1 id="4-报表打不开需要分清是哪一步出了问题">4.
+报表打不开，需要分清是哪一步出了问题</h1>
+<p>如果原始明细文件过期了，但系统仍保存了合计，而且用户有权看合计，示例助手
+可以说「本次增加 33
+万元，原明细目前无法打开」。不要把不可打开的入口说成已交付，也不要另查一份悄悄顶替。如果是<strong>查看权限</strong>被取消，先按当前权限处理：有权看合计但无权看明细，就只给合计；连合计权限也撤掉，就不把数字再交给模型，也不向用户复述。</p>
+<p>还有一个更早的故障：如果程序是在收到报表编号前就停了，「查数未完成」也可能只是本地没记下结果。较稳的做法是先用这次任务原有的请求编号去查数服务核对，确认是否已经生成报表；只有服务支持这样的查询，才有机会找回同一份。查不到，不等于肯定没算过。这和<a href="lesson-03.html">第
+03
+篇的草稿已存但回复丢了</a>是同一种判断。本文的主例停在编号已保存之后，恢复不依赖猜测。</p>
+<h1 id="专题复盘同一份报表三条不同的路">专题复盘：同一份报表，三条不同的路</h1>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>📎</p>
+<p><strong>模型写答复：</strong> 程序挑出本轮问题、合计、规则和限制 →
+模型写成一句话。见<a href="lesson-09.html">第
+09 篇</a>和<a href="lesson-11.html">第
+11 篇</a>。</p>
+<p><strong>程序接着跑：</strong> 查数服务回报编号 → 程序记下做到哪一步 →
+重启后按编号恢复。见<a href="lesson-02.html">第
+02 篇</a>。</p>
+<p><strong>用户回看：</strong> 点击报表 → 服务按当前权限检查 →
+取回当时那份明细。报表用哪版规则、是否固定同一批国家，分别见<a href="lesson-12.html">第
+12 篇</a>和<a href="lesson-13.html">第
+13 篇</a>。</p>
+</div>
+<p>这三条路都不需要把本次 33
+万元写进长期记忆。以后开新对话，可以记住用户习惯看「万元」，但那只是展示偏好。历史数字要从报表找，正式计算规则要从已批准的清单找。前者见<a href="lesson-10.html">第
+10 篇</a>，后者见<a href="lesson-14.html">第
+14 篇</a>。</p>
+<h1 id="实现选读文件已经在磁盘上不代表界面能显示它">实现选读：文件已经在磁盘上，不代表界面能显示它</h1>
+<p>DeerFlow
+曾有一个类似的历史问题：文件已写到磁盘，但负责把文件挂到界面的工具找不到这次对话的编号，因此没有展示文件。<a href="https://github.com/bytedance/deer-flow/pull/2181" rel="noopener noreferrer">2026 年 4 月 13
+日合入的 #2181</a>给工具加了一条从运行配置找编号的路径。以下是<a href="https://github.com/bytedance/deer-flow/commit/e65e8f6" rel="noopener noreferrer">固定提交
+e65e8f6</a>中
+<code>backend/packages/harness/deerflow/tools/builtins/present_file_tool.py</code>
+的 <code>_get_thread_id</code> 部分真实代码：</p>
+<pre class="python"><code>runtime_config = getattr(runtime, &quot;config&quot;, None) or {}
+thread_id = runtime_config.get(&quot;configurable&quot;, {}).get(&quot;thread_id&quot;)
+if thread_id:
+    return thread_id</code></pre>
+<p>第一行取程序交给工具的运行设置，没有设置就用空表；第二行从设置里找对话编号；后两行在找到时交回编号。例如配置里写了
+<code>thread-from-config</code>，这几行就返回该编号。原函数此前会优先看工具自己的运行资料；这里是其中一条备用路径。该修复验证的是文件可登记到正确对话，不等于实现了本课的报表恢复或用户权限校验，也不是在说
+示例助手 有同一个缺陷。</p>
+<p>在假环境里可以做一个小验收：让查数服务保存一份
+<code>R-15</code>，在进度落盘后、发送之前停掉执行程序。重启后断言<strong>查数仍只执行一次，返回的编号不变，合计仍是
+101、134 和 33
+万元</strong>。再分别模拟明细过期和用户失去合计权限，检查第一种能明确显示「合计可看，明细打不开」，第二种不交给模型任何受限数字。不要只检查界面有没有出现一条消息。</p>
+<p>至此，「上下文与记忆」专题收束：同一份结果，模型能把它讲清，程序能接着做，用户也能回到当时的证据。下一专题进入「工具、Skill
+与安全边界」：先看 示例助手
+即使知道某个工具怎么用，为什么也要由程序检查这次能不能用。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#1-查数服务先算完并保存报表">1. 查数服务先算完，并保存报表</a></li><li class="level-1"><a href="#2-ada-记下已经算完但还没发出去">2. 示例助手
+记下「已经算完，但还没发出去」</a></li><li class="level-1"><a href="#3-程序在发出答案前停了新的程序从编号接上">3.
+程序在发出答案前停了，新的程序从编号接上</a></li><li class="level-1"><a href="#4-报表打不开需要分清是哪一步出了问题">4.
+报表打不开，需要分清是哪一步出了问题</a></li><li class="level-1"><a href="#专题复盘同一份报表三条不同的路">专题复盘：同一份报表，三条不同的路</a></li><li class="level-1"><a href="#实现选读文件已经在磁盘上不代表界面能显示它">实现选读：文件已经在磁盘上，不代表界面能显示它</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-14.html" rel="prev"><small>上一讲</small><span>第 14 篇｜个人笔记和团队规则不一样，示例助手 听谁的？</span></a><a href="lesson-16.html" rel="next"><small>下一讲</small><span>第 16 篇｜示例助手 知道怎么建草稿，这次就能建吗？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

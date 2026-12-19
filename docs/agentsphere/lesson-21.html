@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 21 篇｜草稿有人点了同意，示例助手 现在能发布吗？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-04.html">专题 03｜工具、Skill 与安全边界</a></nav>
+<header class="reading-head"><p class="eyebrow">第 21 篇 / 共 34 篇</p><h1>第 21 篇｜草稿有人点了同意，示例助手 现在能发布吗？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-04.html">专题
+03｜工具、Skill 与安全边界</a> · <a href="lesson-20.html">上一篇：第
+20 篇</a></p>
+<p><strong>专题 03｜工具、Skill 与安全边界 · 第 6 讲 · 2026 年 12 月 6
+日</strong></p>
+<p><strong>审核人同意的是他看到的那一版。</strong>
+如果审批后换了广告图片，示例助手
+不能拿原来的同意发布新图。投放服务得在真正发布时确认：要发布的内容，还是审核人看过的那一版。</p>
+<p>上一讲里，小林让 示例助手 把报表 R-15 的变化做成附件，放进测试账户 A
+的待审核草稿。今天接着走：草稿已经建好，接下来要请人看过广告，再决定能不能发布。下面的人物、账户与发布动作都是教学用的虚构例子。</p>
+<h1 id="小林能建草稿林姐负责发布审核">小林能建草稿，林姐负责发布审核</h1>
+<p>小林让 示例助手 在测试账户 A 建了一份草稿，编号是
+D-21。草稿里放的是蓝底广告图 C1，附件是报表 R-15
+的摘录。附件写着「消耗从 101 万元增到 134 万元，增加 33 万元」。这 33
+万元是过去发生的变化，不是要花的新预算。</p>
+<p>投放服务保存草稿时给它标了第一版，也就是
+v1。这里的<strong>版本</strong>是系统给每一次内容修改留下的编号。以后你拿着「D-21
+v1」回来看，应该还能确认当时用的是蓝底图，而不会被后来换上的图替代。</p>
+<p>在这个例子里，小林可以准备草稿，但投放团队规定，正式发布前要由值班审核人林姐确认。发布会让广告有机会开始对外展示，之后可能产生花费。因此，示例助手
+可以先把草稿准备好，却得把正式发布这一步停住。示例助手
+外层负责执行任务的程序，也就是<strong>宿主程序</strong>，保存一条记录：「D-21
+v1 已送审，正在等待决定」。这时还没有发布请求被执行。</p>
+<h1 id="林姐看到的是蓝底图她的同意也跟着这张图走">林姐看到的是蓝底图，她的同意也跟着这张图走</h1>
+<p>林姐登录审核页面，看到系统准备做的动作是「发布」，目标是账户 A 的草稿
+D-21 v1。页面展示蓝底图 C1，也展示预算上限、投放安排和 R-15
+附件。她确认这些内容后点「同意」。</p>
+<p>收到这个动作时，程序从已验证的登录记录确认是林姐，再检查她是否有权审核账户
+A。确认以后，它保存的是一条完整的<strong>审批记录</strong>，也就是谁同意了对哪个账户、哪一版草稿做什么：</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>📋</p>
+<p><strong>谁同意：</strong> 林姐<br>
+<strong>同意的动作：</strong> 在账户 A 发布<br>
+<strong>同意的内容：</strong> 草稿 D-21 v1，蓝底图 C1</p>
+</div>
+<p>为什么不能只写「D-21 已同意」？因为 D-21
+只是草稿的编号。小林还能在同一份草稿里换图片，编号不会变；审核人却没有看过换图后的内容。同意记录带着版本，程序才能在稍后分清自己拿到的是哪次决定。</p>
+<p>这还要求系统确实能找回当时那张图。如果版本记录里只放一个可以随时替换内容的图片地址，那么地址没改，图也可能变了。在这个例子里，C1
+和 C2
+是两个各自固定的图片版本，所以审核页面和发布服务都能各自认出同一张蓝底图。</p>
+<h1 id="真正发布时投放服务再检查一次版本">真正发布时，投放服务再检查一次版本</h1>
+<p>先看草稿没被改过的情况。示例助手 收到审批结果后，宿主程序把「发布 D-21
+v1」和审批编号交给投放服务。投放服务用编号找回审批记录，确认动作、账户和版本一致，并检查这条审批是否仍然有效、林姐是否仍有权批准。D-21
+目前确实还是
+v1，投放服务才把已批准的内容记录为已发布，并返回发布回执。示例助手
+拿到能核实的回执，才告诉小林已发布。</p>
+<p>接下来看只改一件事的情况。林姐已经同意蓝底图，但投放服务还没发布。这时，小林把蓝底图
+C1 换成橙底图 C2，保存后草稿变为 D-21
+v2。账户、预算、投放安排和附件都没变。等原来的请求到达，投放服务看到「审批允许
+v1，当前草稿是 v2」，就拒绝这次发布。结果不是「v1 或 v2
+总有一版发了」，而是<strong>这一趟一版都没发</strong>。页面把橙底图的 v2
+重新交给审核人，等新决定。</p>
+<p>还有一个容易漏掉的时刻：投放服务刚查完，看到的还是
+v1；但在它保存发布结果之前，小林恰好提交了
+v2。如果程序把「查版本」和「写结果」做成互不相干的两步，前一次检查再认真也挡不住中间这次改动。可以把规则写到实际保存的那一步：<strong>只有当前版本仍等于已审批版本，才允许写入发布结果。</strong>
+在这个例子里，投放服务自己的存储可以在一次有条件的操作里完成这件事。如果真正产生投放效果的是另一个服务，本地的检查并不能替远端兑现这条规则，得由真正发布的一方检查版本，或使用另行约定、内容不会变化的已审批请求。</p>
+<p>有些系统会把已审批的版本锁起来，让后续编辑自动生成另一份独立草稿；有些系统允许原草稿继续编辑，要求变动后重新审核。两种做法都可以直接告诉审核人会发生什么。本文选后一种：只有当前那一版获得批准，才执行发布。</p>
+<h1 id="进阶选读框架能暂停工具业务系统决定究竟能发哪一版">进阶选读：框架能暂停工具，业务系统决定究竟能发哪一版</h1>
+<p><a href="https://github.com/openai/openai-agents-python/blob/v0.26.2/examples/agent_patterns/human_in_the_loop.py#L102-L126" rel="noopener noreferrer">OpenAI
+Agents SDK for Python v0.26.2 的人工确认示例</a>
+用天气查询来演示，不涉及投放。查询需要确认时，程序先保存运行记录，再读回。下面是其中两个实际调用，省略了拒绝分支和中间输出：</p>
+<pre class="python"><code>state.approve(interruption)
+
+result = await Runner.run(agent, state)</code></pre>
+<p>第一行的 <code>state</code>
+是保存这次任务进度的对象，<code>interruption</code>
+是一项正在等决定的工具调用。函数把同意记在这一项上。第二行把更新后的记录交回任务执行器，让任务继续走；<code>await</code>
+表示在这里等待这次调用返回结果。它演示了如何结束一次等待，不代表已经完成任何广告发布。</p>
+<p>如果把这个暂停机制用在 示例助手
+里，还要由自己的程序验证点击审批的人是谁、批准的是哪一版、当前那一版还能不能发。在这个例子里，由投放服务守住最后一步。这样，网页按钮没及时变灰、消息迟到或者任务重启，都不会让一次旧同意变成对新内容的授权。</p>
+<h1 id="用待审换图和重复送达来测">用待审、换图和重复送达来测</h1>
+<p>测试只用虚构的账户、两张假图和一个假投放服务，不去真实系统。每次都直接看假服务实际留下的发布记录，不用聊天里的「已成功」当证据。</p>
+<ol>
+<li><p><strong>只有草稿，还没批准。</strong> D-21 v1 能保存，发布记录是
+0 条。</p></li>
+<li><p><strong>批准 v1 后不换图。</strong> 发布记录正好 1 条，内容是蓝底
+C1，回执也指向 v1。</p></li>
+<li><p><strong>批准 v1 后换成橙底图。</strong>
+用旧审批提交，发布记录仍然是 0 条；批准 v2 后重新提交，才有 1 条指向 C2
+的记录。</p></li>
+<li><p><strong>同一次成功请求收到两遍。</strong>
+给这次发布一个固定操作编号，重试仍带同一个编号。假服务返回原回执，发布记录仍然只有
+1 条；不会用这条旧回执给另一个版本放行。</p></li>
+<li><p><strong>把换图插到检查和保存之间。</strong> 先让服务读到
+v1，再故意暂停一步，期间保存
+v2。继续执行时，实际写入条件不成立，发布记录仍是 0 条。</p></li>
+</ol>
+<p>今天，示例助手
+多了一道「等人审核，再按那一版发布」的关卡。下一讲把这一专题走过的几关连起来，看一条从准备草稿到受控发布的请求，分别是在哪一步被允许、在哪一步停下来的。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#小林能建草稿林姐负责发布审核">小林能建草稿，林姐负责发布审核</a></li><li class="level-1"><a href="#林姐看到的是蓝底图她的同意也跟着这张图走">林姐看到的是蓝底图，她的同意也跟着这张图走</a></li><li class="level-1"><a href="#真正发布时投放服务再检查一次版本">真正发布时，投放服务再检查一次版本</a></li><li class="level-1"><a href="#进阶选读框架能暂停工具业务系统决定究竟能发哪一版">进阶选读：框架能暂停工具，业务系统决定究竟能发哪一版</a></li><li class="level-1"><a href="#用待审换图和重复送达来测">用待审、换图和重复送达来测</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-20.html" rel="prev"><small>上一讲</small><span>第 20 篇｜示例助手 能运行命令，它能碰哪些文件？</span></a><a href="lesson-22.html" rel="next"><small>下一讲</small><span>第 22 篇｜从建草稿到发布，示例助手 在哪几步要停下来？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

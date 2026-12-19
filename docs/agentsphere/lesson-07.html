@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 07 篇｜示例助手 什么时候该把计划和执行分开？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-02.html">专题 01｜执行内核</a></nav>
+<header class="reading-head"><p class="eyebrow">第 07 篇 / 共 34 篇</p><h1>第 07 篇｜示例助手 什么时候该把计划和执行分开？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-02.html">专题
+01｜执行内核</a> · <a href="lesson-06.html">上一篇：第
+06 篇</a></p>
+<p><strong>专题 01 执行内核 · 第 4 讲</strong>　2026 年 11 月 23 日</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>💡</p>
+<p><strong>计划是还没做的事；执行记录是已经发生的事。</strong>
+一次查数超时，可以在原计划上再试；发现原接口根本不支持按国家查，才需要换路线。</p>
+</div>
+<h1 id="ada-先按固定步骤查两张表">示例助手 先按固定步骤查两张表</h1>
+<p>同事请 示例助手 解释昨天 iOS
+广告费涨在哪里，并顺带判断是否和美国换广告素材有关。这次只能查资料，不能改投放。</p>
+<p>先不谈 Agent。你手里有两张虚构报表。A 是总账：从 100 万元到 128
+万元，增加 28 万元，涨幅 28%。B 列出地区增加额：美国 22 万、英国 4
+万、其他 2 万。三个数字加起来是 28
+万，说明分组结果能和总账对上。美国占净增量约 78.6%（22 ÷
+28）。这不代表美国占总消耗的
+78.6%，也不说明换素材造成了上涨。要核实原因，还得另看素材什么时候变更、影响范围和可比对照。</p>
+<p>示例助手 先查总额 A，再查地区明细
+B，最后用加法核对两张表。如果每一步都能事先写好，这三步用普通程序就够了。这样的固定流程也叫<strong>工作流（Workflow）</strong>。下面用同一组虚构数据，看看
+示例助手 在查询失败后怎么继续。</p>
+<p>在这次运行中，示例助手 先拿到了总额 A。它第一次查 B
+时没有等到回复；原查询仍可能可用，所以在剩余时间和次数内再试了一次。第二次，接口明确说它不能按国家返回数据。示例助手
+不再发同一条查询，而是改用已获准的备用接口。备用接口返回了同一时段的
+B，两张表对得上，示例助手 才报告美国约贡献了净增量的
+78.6%。如果没有可用的备用接口，它就只报告 A。</p>
+<h1 id="需要交接或恢复时把计划单独保存">需要交接或恢复时，把计划单独保存</h1>
+<p>已知的主备切换可以直接写进工作流。只有当下一条路线需要临时决定、让别人审核，或重启后还要接着跑时，才值得把路线单独保存成一张任务单。这张单叫<strong>计划</strong>；程序写的「A
+查到了，B
+第一次超时」是<strong>执行记录</strong>。计划说接下来做什么，执行记录说已经发生了什么。</p>
+<p>有些系统把提出路线的部分叫<strong>计划器</strong>，把核对权限、发送查询的部分叫<strong>执行器</strong>。两者分开后，示例助手
+可以在重启或交接时找到上次同意的路线，但程序也要多维护一份计划和它的版本。</p>
+<p>下面用
+JSON（一种由字段和值组成的文本格式）写下第一版计划。它先查总额，再查地区明细，最后对账。<code>scope_ref</code>
+指向事先存好的比较范围，包括日期、时区、账号、iOS
+平台、币种和指标；它只是一个编号，不是权限。</p>
+<pre class="json"><code>{
+  &quot;schema_version&quot;: 1,
+  &quot;plan_rev&quot;: 1,
+  &quot;scope_ref&quot;: &quot;ios_same_scope&quot;,
+  &quot;steps&quot;: [
+    {&quot;id&quot;: &quot;S1&quot;, &quot;op&quot;: &quot;read_totals&quot;, &quot;needs&quot;: []},
+    {&quot;id&quot;: &quot;S2&quot;, &quot;op&quot;: &quot;read_region_delta&quot;, &quot;needs&quot;: [&quot;S1&quot;]},
+    {&quot;id&quot;: &quot;S3&quot;, &quot;op&quot;: &quot;reconcile&quot;, &quot;needs&quot;: [&quot;S1&quot;, &quot;S2&quot;]}
+  ]
+}</code></pre>
+<p><code>schema_version</code> 是任务单格式的版本；<code>plan_rev</code>
+是这次任务实际采用的路线版本。<code>needs</code>
+写的是前置步骤，比如对账要等 S1 和 S2。<code>attempt</code>
+不在这份计划里，由执行记录保存，表示同一步已经尝试了几次。示例助手 第一次重试
+B 时只加 <code>attempt</code>；确认改走备用接口后，才保存新版计划。</p>
+<p>不要把计划中的操作名直接当函数执行。系统自己保有一份允许操作名单；如果模型写
+<code>update_budget</code>，这个词在本题的名单里就不应该存在。即使操作是只读，也得看当前用户能否读指定账户和维度，然后检查剩余次数和截止时间。计划描述“想查”，权限才裁决“准查”。用户看见计划也不自动扩大授权。操作、主体、范围和期限必须符合当前许可。</p>
+<p>计划不能直接执行。下面用接近程序逻辑的文字写出执行器真正发查询前要做的检查，包括操作名单、当前权限和剩余查询次数。</p>
+<pre class="text"><code>步骤不是登记过的只读操作       → 拒绝
+当前用户无权读该账号或维度     → 拒绝
+截止或任务没有剩余查询次数     → 不发新查询
+否则先领取一次共享额度，再查询
+结果通过口径检查后，保存证据号</code></pre>
+<p>任务单格式的检查属于程序的额外保护：每个步骤要有不同的编号，前置步骤必须存在，步骤不能互相等待。上线时把计划、权限检查、执行记录和查到的证据分开保存，通过编号关联。B
+超时后，前三类记录都有信息，证据却仍然只有 A。</p>
+<h1 id="进阶记录查询次数和保存结果">进阶：记录查询次数和保存结果</h1>
+<p>上面的过程在这里具体记账：最多发出四次查询、修改一次计划，共用一个截止时间。一次查询只要发出就扣一次，即使没有回复；程序自己做加法不扣次数。</p>
+<ol>
+<li><p><strong>S1 第一次成功。</strong> 查到 A：100 和 128；把它存成
+E1。余 3 次。</p></li>
+<li><p><strong>S2 第一次超时。</strong>
+什么也没收到；同样的数据、同样的权限、同样的操作可以检查后重试。余 2
+次。</p></li>
+<li><p><strong>S2 第二次明确报错：不支持该分组。</strong>
+这不是某国消耗为零，也不是空报表；同样的查询再发，大概率还是同一个能力错误。余
+1 次。</p></li>
+<li><p><strong>提交并核验第二版计划。</strong>
+换一个获准、能查相同口径地区数据的只读来源，给替代步骤一个新
+ID，把对账步骤的前置步骤改过去。同范围、同快照、同查询语义且仍可读的 E1
+可以复用。若应用早已写死这一主备切换，仍可以用普通
+Workflow，不必模型参与。</p></li>
+<li><p><strong>替代查询返回 B。</strong> 查到美国 +22、英国 +4、其他 +2
+万，余 0 次。S3 仍可本地计算 22 + 4 + 2 = 28，因此可以交付。</p></li>
+</ol>
+<p>一个经常写错的判断是“余 0
+次就失败”。其实没额度只阻止<strong>新的外部查询</strong>。既然最后一次已经拿到了
+B，省钱不等于把对账也省掉。反过来，如果新的 B
+用的不是同一个窗口，就算正好加出 28，也不能交付
+78.6%；报告已核对的总量并写明缺口。</p>
+<p>换版本也不会自动让旧查询停下来。旧工作者慢一点返回时，记录可保留用于排查，但旧步骤的结果不能覆盖它已不负责的新步骤。程序如果在查到结果后、保存前重启，也不能假装执行过且只执行一次。先从已保存的记录看
+E1
+是否确实存在；若已经确认并仍有效，不必重查。若没有保存证据，就按当前政策和预算决定重查还是部分交付。写操作的风险更高，本例不允许。</p>
+<h1 id="看两条真实参考但不把它们当成-ada-的实现">看两条真实参考，但不把它们当成
+示例助手 的实现</h1>
+<p>开源框架里也能看到任务单和工具消息分开保存。LangChain <a href="https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.4.10/libs/langchain_v1/langchain/agents/middleware/todo.py#L140-L150" rel="noopener noreferrer">固定版
+<code>langchain==1.4.10</code> 的 <code>write_todos</code></a> 用
+Command
+更新待办和对应工具消息。下面只摘短字段，省略构造细节，不是一段能单独运行的代码：</p>
+<pre class="python"><code>&quot;todos&quot;: todos,
+&quot;messages&quot;: [ToolMessage(...)]</code></pre>
+<p>第一项更新待办清单，第二项更新给模型看的工具消息。它们能记录进度，但「地区已查完」这条待办不能当成报表；在
+示例助手 的例子里，真正的证据是备用查询存下来的结果 E2。</p>
+<p><a href="https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-06-18/docs/specification/2025-06-18/server/tools.mdx#L12-L32" rel="noopener noreferrer">MCP
+2025-06-18：Tools / User Interaction Model</a>
+是应用对接工具的一套协议。该版本用 SHOULD
+建议留给人拒绝调用的机会；并非说每个客户端都会弹框，也没有规定本文的计划格式、预算或恢复策略。记住区别就够：模型提出调用，应用负责判断能不能发。</p>
+<h1 id="进阶用假数据检查程序">进阶：用假数据检查程序</h1>
+<p>测试时用固定返回的假报表和可控制的假时钟。核对查询次数、实际参数、保存下来的证据编号和用户看到的结论。再单独测一种错误：任务排队时本来有权限，轮到它发送时权限已撤回，此时一次也不能发。</p>
+<p>这次 示例助手 最终报告：「iOS 广告费增加 28 万，其中美国增加 22
+万，约占净增量的
+78.6%。现有数据不能证明这是美国更换广告素材导致的。」下一篇接着讲 示例助手
+把复核交给别人后的处理过程。</p>
+<h1 id="选做练习">选做练习</h1>
+<p>课程系统已查到本学期总分，但明细接口明确不提供实验分数，备用报表只有上学期数据。程序应交付什么？</p>
+<p><strong>答案：</strong>
+交付已核对的本学期总分，并说明实验分数没有查到。用上学期的报表补齐会混淆两个学期。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#ada-先按固定步骤查两张表">示例助手 先按固定步骤查两张表</a></li><li class="level-1"><a href="#需要交接或恢复时把计划单独保存">需要交接或恢复时，把计划单独保存</a></li><li class="level-1"><a href="#进阶记录查询次数和保存结果">进阶：记录查询次数和保存结果</a></li><li class="level-1"><a href="#看两条真实参考但不把它们当成-ada-的实现">看两条真实参考，但不把它们当成
+示例助手 的实现</a></li><li class="level-1"><a href="#进阶用假数据检查程序">进阶：用假数据检查程序</a></li><li class="level-1"><a href="#选做练习">选做练习</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-06.html" rel="prev"><small>上一讲</small><span>第 06 篇｜昨天 iOS 消耗涨了，示例助手 应该按流程查，还是自己决定下一步？</span></a><a href="lesson-08.html" rel="next"><small>下一讲</small><span>第 08 篇｜示例助手 何时该派子 Agent，怎么确认交回的是最终证据？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

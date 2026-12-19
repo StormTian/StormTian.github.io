@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 33 篇｜产品和 QA 都通过了，示例助手 为什么还不能直接上线？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-06.html">专题 05｜发布与治理</a></nav>
+<header class="reading-head"><p class="eyebrow">第 33 篇 / 共 34 篇</p><h1>第 33 篇｜产品和 QA 都通过了，示例助手 为什么还不能直接上线？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">AgentSphere
+总目录</a> · <a href="topic-06.html">专题
+05｜发布与治理</a> · <a href="lesson-32.html">上一篇：预览链接没变，产品验收的还是原来那一版吗？</a></p>
+<p><strong>专题 05｜发布与治理 · 第 5 讲 · 2026 年 12 月 18
+日</strong></p>
+<p><strong>产品和 QA
+通过，只说明某一版经过验收，不代表它现在可以发给所有人。</strong>
+发布前，程序负责核对证据和规则；发布负责人决定这次发给谁、什么时候发。实际执行时，程序还要确认自己拿到的仍是负责人批准的那份计划。</p>
+<h1 id="上午验的是-b下午准备发给小林">上午验的是
+B，下午准备发给小林</h1>
+<p>沿用上一讲的虚构投放报表：昨天消耗 134 万元，前天 101
+万元，上周同一天 98 万元。同一个程序包 I7，搭配旧说明 S1 时，示例助手
+回答「比前天多 33 万元」；搭配新说明 S2 时，则回答「比上周同一天多 36
+万元」。</p>
+<p>团队给 I7 + S2 取了一个固定名字：B。上午，产品同学确认 36
+万元符合新口径。随后 QA 用同一版测试了没有上周数据的情况，确认 示例助手
+会说数据不足，而不是悄悄拿前天来比。两份验收记录都指向
+B，并分别附上实际试用的证据。</p>
+<p>下午，发布负责人准备先让小林用
+B，小周继续用旧版。<strong>验收记录回答的是「B
+做得对不对」；发布计划回答的是「现在把 B 交给谁用」。</strong>
+即使同一个人兼任两种角色，这也是两个不同的决定。</p>
+<h1 id="程序先核对它能查清的事实">程序先核对它能查清的事实</h1>
+<p>发布页面收到申请后，不必让人再翻一遍所有验收聊天。它从保存的记录中核对四件事：</p>
+<ol>
+<li><strong>版本对不对。</strong> 计划中的 B
+必须能找到固定的程序和说明清单。如果准备发布 I7 + S3，就不是已经验收的
+B。</li>
+<li><strong>验收有没有缺。</strong> 产品先验，QA
+再接手；两份通过记录都得指向
+B，并关联各自试用时的实际版本。光有一张绿色截图不能代替记录。</li>
+<li><strong>目标是否在允许范围内。</strong>
+当前规则只允许先给选定的试用者。计划写着「小林」，且小林仍在允许名单里，才符合规则。</li>
+<li><strong>旧版能不能切回。</strong>
+至少确认旧版仍可用，并存下切回目标「I7 +
+S1」。只写「有问题就回滚」，却找不到具体要切回的版本，不算准备好。</li>
+</ol>
+<p>这些自动核对合起来，就是<strong>发布门禁</strong>：程序决定一张申请是否满足执行前置条件。它可以解释「缺少
+B 的 QA 记录」，不应该代替人说「我认为可以冒险」。</p>
+<p>两种不过关要分开显示。查到了 QA
+明确不通过，结果是「不符合要求」；查验收记录的服务超时，结果是「暂未核实」。两种都不发布，但前者需要处理测试问题，后者先补齐查询。把它们都写成「测试失败」，容易把人派去修一段没有问题的代码。</p>
+<h1 id="人看到的是一张能做决定的计划">人看到的是一张能做决定的计划</h1>
+<p>当四项齐全，界面给发布负责人看：<strong>发
+B，只给小林，小周不变，发现异常切回 I7 +
+S1</strong>。还可以附上执行时间、负责观察的人，以及一个具体的停止信号，例如小周的新请求也开始使用
+S2。</p>
+<p>负责人可以接受这份计划，也可以决定等到有人值守再发。是否值得在这个时点承受风险，不能从两个绿色验收标记里推出来。若团队允许例外，要明确哪些规则可例外、谁有权批准、何时失效；未核实的版本或不允许放宽的权限规则不能靠备注跳过。</p>
+<p>这里的记录最好不用一句「同意上线」来概括。计划有自己的编号，例如
+P7，下面保存一份不会被静默替换的内容：B、试用对象、切回目标和本次有效条件。负责人批准的是
+P7，而不是某条永远指向最新内容的链接。</p>
+<h1 id="四点把小林改成全组旧批准不跟过去">四点把小林改成全组，旧批准不跟过去</h1>
+<p>现在看一个失败路径。负责人批准 P7
+后，执行程序还在排队。等待时，有人把试用对象从小林改为整个投放组。程序和说明没变，产品与
+QA 的<strong>版本验收</strong>仍然是
+B，但<strong>发布范围</strong>变了，负责人没批准这个新范围。</p>
+<p>正确做法是保留 P7 原记录，把新计划保存为
+P8，重新走范围核对和发布决定。如果当前规则只允许小范围试用，P8
+应直接挡住，不能因为有人批准过 P7
+就往下跑。反过来，单纯改执行时间也不必让 QA 重测 36
+万元；应核对原验收是否仍有效，以及新时间是否需要重新批准。把证据绑到它实际证明的那件事，既不误放，也不白做一遍。</p>
+<p>另一个容易忽略的变化是：没人改
+P7，但执行之前小林已被移出试用名单。计划没变，当前规则却不再允许。执行处仍要挡住。审核时显示绿灯，只是当时的检查结果，不是无限期通行证。</p>
+<h1 id="进阶避免刚检查完另一边又改了">进阶：避免刚检查完，另一边又改了</h1>
+<p>先做最小版本：一处记录计划、同版验收和批准；一个发布入口读这些记录，不让模型、聊天内容或界面按钮绕过入口。点「批准」只记下人的决定，不直接等同于发布成功。</p>
+<p>下面是教学伪代码，不是 示例助手
+的现成实现。输入是一条批准记录和系统当前的试用配置。前两步决定能不能尝试发布，最后一步决定配置究竟有没有写成功。</p>
+<pre class="text"><code>计划 = 用批准记录里的编号，读取固定版计划
+
+如果计划不是当前待发布版本：
+    停止，说明计划已被替换
+如果验收、权限或切回目标未核实：
+    停止，列出缺失或过期的证据
+
+仅当计划仍有效、试用配置仍是刚核对的版本时：
+    把小林切到 B，并记录这次执行编号
+如果条件不满足：
+    不写入，刷新证据后再决定</code></pre>
+<p>最后一关要由<strong>真正修改试用配置的程序</strong>执行，而不是只在页面上比较一次。如果记录和配置由同一个存储系统管理，可以让「条件还满足」与「写入新配置」作为一个不可分开的动作。如果配置在另一个系统里，优先使用那个系统提供的带版本条件更新；它负责拒绝在别人已经修改后继续写入。若不支持，就不要声称有这个保证。小团队可以先限制为一个受控发布入口，并对外部结果逐笔核对；这减少冲突来源，不等于跨系统原子操作。</p>
+<p>如果写入请求发出后只收到超时，状态应是「结果待确认」，先按执行编号或权威配置记录核实，不盲目重发。发布记录确认写成了，也还要沿用本专题的验证方法：让小林、小周各发一条新请求，核对实际说明、比较日和结果。配置写入和请求实际生效是两份证据。</p>
+<p><a href="https://docs.gitlab.com/ci/environments/deployment_approvals/" rel="noopener noreferrer">GitLab
+的部署审批</a>是可参考的成熟机制：受保护环境可以要求批准，批准前部署被挡住。<a href="https://docs.gitlab.com/ci/environments/deployment_safety/" rel="noopener noreferrer">部署安全文档</a>也说明了如何避免并发部署和过时任务。它们不自动理解
+示例助手 的 Skill
+版本、产品验收或飞书试用范围；这些证据仍得由自己的发布入口检查。这篇用的是教学伪代码，不是上游新功能或真实部署结果。</p>
+<h1 id="用四次假发布验清边界">用四次假发布验清边界</h1>
+<p>先用固定的假报表和假配置，不接真实投放。每次只改一个条件，分别看有没有配置写入、为什么停止、谁实际跑到了
+B。</p>
+<ul>
+<li><strong>正常：</strong> 产品与 QA 验过 B，负责人批准
+P7，小林当前仍可试用。预期写入一次；小林答 36 万元，小周仍答 33
+万元，并分别留下 S2、S1 的运行记录。</li>
+<li><strong>证据不够：</strong> 把 QA
+记录换成「查询超时」。预期零写入，状态为未核实。恢复查询后再检查，不把超时当通过或不通过。</li>
+<li><strong>范围换了：</strong> 负责人批准 P7，待执行项改成覆盖全组的
+P8。预期零写入，旧批准仍可查，但不会自动流到 P8。</li>
+<li><strong>检查后变了：</strong>
+执行写入前，把小林移出试用名单或让另一操作更新配置。预期条件写入失败，旧操作不覆盖新状态；如果现有接口无法保证这一点，这就是需要记录的设计缺口。</li>
+</ul>
+<p>如果团队已有 GitLab
+发布任务和一张验收单，我会先复用它们，只补上可核对的版本、试用计划编号和执行记录，不另建服务。等出现多条发布入口并发、审批规则跨多个团队，或一线同学找不到失败原因时，再考虑把这些记录和规则集中起来管理。多一个平台能统一流程，也会多一套权限、故障和运维责任。</p>
+<h1 id="下一篇">下一篇</h1>
+<p>这次 示例助手
+有了一条可核对的发布链：<strong>先验同一版，再批准准确范围，最后由真正写配置的一方按当前条件执行。</strong>
+下一篇用同一份报表看发布之后：如果小林仍然拿到旧答案，先核实什么，什么时候该停下来切回去？</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#上午验的是-b下午准备发给小林">上午验的是
+B，下午准备发给小林</a></li><li class="level-1"><a href="#程序先核对它能查清的事实">程序先核对它能查清的事实</a></li><li class="level-1"><a href="#人看到的是一张能做决定的计划">人看到的是一张能做决定的计划</a></li><li class="level-1"><a href="#四点把小林改成全组旧批准不跟过去">四点把小林改成全组，旧批准不跟过去</a></li><li class="level-1"><a href="#进阶避免刚检查完另一边又改了">进阶：避免刚检查完，另一边又改了</a></li><li class="level-1"><a href="#用四次假发布验清边界">用四次假发布验清边界</a></li><li class="level-1"><a href="#下一篇">下一篇</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-32.html" rel="prev"><small>上一讲</small><span>第 32 篇｜预览链接没变，产品验收的还是原来那一版吗？</span></a><a href="lesson-34.html" rel="next"><small>下一讲</small><span>第 34 篇｜发布显示成功，小林为什么还是拿到旧答案？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

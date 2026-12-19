@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="围绕一个 Go 模拟项目学习 Agent 任务授权。">
+<title>D01｜同一个人有改预算权限，为什么只读任务的 Agent 不能改？</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div><a class="brand" href="index.html">Agent 授权工程</a><nav aria-label="课程"><a href="index.html#roadmap">路线</a><a href="index.html#lessons">日读</a></nav></div></header>
+<main id="main"><article class="reading lesson"><p class="eyebrow"><a href="index.html#lessons">日读目录</a> · D01 / 60</p><h1>D01｜同一个人有改预算权限，为什么只读任务的 Agent 不能改？</h1><p><strong>小林能改广告预算，但他这次只让 Agent 查账。所以 Agent 可以回答花了多少钱，不能替他改预算。</strong> 我们用同一个广告计划，看小林先查账、再调预算时，程序分别怎么处理。</p>
+<h2 id="第一次小林只想查昨天花了多少">第一次，小林只想查昨天花了多少</h2>
+<p>小林打开「查消耗」，选中广告计划 C7，问：「昨天花了多少钱？」</p>
+<p>小林提交后，程序先给这次任务记下一条规则：<strong>可以查 C7 花了多少钱，不能改预算。</strong> 程序从「查消耗」这个入口就知道这次要做什么，不用等模型自己判断有哪些权限。</p>
+<p>模型提出「去查 C7 昨天的消耗」。程序看了任务规则，允许查询。查数服务返回 820 元，Agent 就把这个数字告诉小林。C7 的预算还是 1,000 元。820 元是已经花掉的钱，1,000 元是原本设定的预算。</p>
+<p>假设模型又提议：「把预算调到 1,100 元吧。」这时，程序再看同一条任务规则：这次只准查账。它把提议拦下来，不给负责改预算的服务发请求。</p>
+<h2 id="第二次小林确实要改预算">第二次，小林确实要改预算</h2>
+<p>后来，小林打开「调整预算」，另建一项任务：「把 C7 的预算从 1,000 元改到 1,100 元。」</p>
+<p>程序确认小林有权申请这项改动，就把申请送去审批。<strong>等批准的时候，预算还是 1,000 元。</strong> 审批人同意后，程序核对批准的确实是这次申请、这个计划和这个金额，才让预算服务写入 1,100 元。</p>
+<p>两次都是小林，模型甚至能提出同一个改法。区别在于：第一次的任务只准读；第二次明确要改，而且拿到了这次改动的批准。<strong>把权限记在每次任务上，执行前按这次任务的记录检查，就叫任务级授权。</strong></p>
+<h2 id="选读怎么证明程序真的拦住了">选读：怎么证明程序真的拦住了？</h2>
+<p>只看 Agent 说「我没改」，不能证明请求没发出去。做练习时，用一个假的预算服务记录收到几次改预算请求。第一次任务结束后，计数应该是 <strong>0</strong>。第二次任务在批准前也应该是 <strong>0</strong>；批准后才变成 <strong>1</strong>，预算随之变成 1,100 元。</p>
+<p>这些是教学用的模拟结果，不涉及真实广告账户。</p>
+<h2 id="下一篇">下一篇</h2>
+<p>程序怎么知道这句话真是小林说的？下一篇讲清两个问题的先后顺序：先确认「你是谁」，再检查「你能做什么」。</p>
+<p><a href="index.html">回到 60 天学习攻略</a></p>
+<nav class="lesson-nav" aria-label="前后篇"><a href="index.html#lessons">回目录</a><a href="day-02.html">下一篇</a></nav></article></main>
+<footer>公开学习资料 · 使用模拟投放数据与本地假服务</footer>
+</body></html>

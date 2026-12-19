@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="围绕一个 Go 模拟项目学习 Agent 任务授权。">
+<title>D06｜助手说「小林让我交」，系统该信吗？</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div><a class="brand" href="index.html">Agent 授权工程</a><nav aria-label="课程"><a href="index.html#roadmap">路线</a><a href="index.html#lessons">日读</a></nav></div></header>
+<main id="main"><article class="reading lesson"><p class="eyebrow"><a href="index.html#lessons">日读目录</a> · D06 / 60</p><h1>D06｜助手说「小林让我交」，系统该信吗？</h1><p><strong>不能只信助手这句话。</strong> 系统要查自己留下的记录，看小林是不是真的请助手交过这份申请。就算系统认得助手，也不等于知道小林交代过什么。</p>
+<h2 id="小林先确认要交哪份申请">小林先确认要交哪份申请</h2>
+<p>小林登录后，看到一张申请预览：任务 B，把广告计划 C7 的预算从 1,000 元调到 1,100 元。他点「请助手提交申请」。</p>
+<p>这时，程序从登录状态认出小林，并记下一件事：<strong>小林请助手为任务 B 提交这份 1,100 元的申请。</strong> 这条记录由程序保存，助手不能替小林新建或改写它。小林点的是「提交申请」，不是「批准调价」。</p>
+<h2 id="助手来交时系统把两份内容对一遍">助手来交时，系统把两份内容对一遍</h2>
+<p>助手发来申请，说「小林让我交」。系统不拿这句话当凭据，而是找到任务 B 的原始记录，对照计划、金额和要办的事。</p>
+<p>如果都对得上，系统收下申请，任务 B 显示「待审批」，C7 还是 1,000 元。如果只收到助手的说法，找不到小林的原始记录，或者记录里是 1,100 元、助手却送来了 1,200 元，系统就不收这份申请。</p>
+<p>这就是今天的区别：<strong>认得来交的人，和知道他受托交什么，是两回事。</strong></p>
+<h2 id="怎么检查选读">怎么检查？（选读）</h2>
+<p>拿同一份 1,100 元申请试两次：一次有小林的确认记录，一次没有。助手说的话一字不改，结果应该不同：前一次收件，后一次不收。再把有记录的那份申请改成 1,200 元，也应该不收。</p>
+<p>在这三个模拟场景里都没有人审批，所以预算服务的写入次数应当都是 0。下一篇再看：同一个助手同时在办查数和调价，怎么知道它这一步是为哪件事做的？</p>
+<p><a href="day-05.html">上一篇 D05：代交申请时回执该写谁？</a> · <a href="index.html">回到 60 天学习攻略</a></p>
+<nav class="lesson-nav" aria-label="前后篇"><a href="day-05.html">上一篇</a><a href="day-07.html">下一篇</a></nav></article></main>
+<footer>公开学习资料 · 使用模拟投放数据与本地假服务</footer>
+</body></html>

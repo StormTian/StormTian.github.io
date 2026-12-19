@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="围绕一个 Go 模拟项目学习 Agent 任务授权。">
+<title>D07｜同一个助手同时办两件事，这一步算哪一件？</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div><a class="brand" href="index.html">Agent 授权工程</a><nav aria-label="课程"><a href="index.html#roadmap">路线</a><a href="index.html#lessons">日读</a></nav></div></header>
+<main id="main"><article class="reading lesson"><p class="eyebrow"><a href="index.html#lessons">日读目录</a> · D07 / 60</p><h1>D07｜同一个助手同时办两件事，这一步算哪一件？</h1><p>小林让助手先查昨天花了多少，又请它代交一份调价申请。两件事同时进行时，<strong>程序要知道这一步是从哪件事接着做的</strong>，不能看聊天里最后一句说了什么。</p>
+<h2 id="查数还没回来小林又交代了一件事">查数还没回来，小林又交代了一件事</h2>
+<p>小林先问：「C7 昨天花了多少？」程序记为任务 A，只准查数。助手把查询发出去，等报表返回。</p>
+<p>报表还没回来，小林又确认了一份申请：把 C7 的预算从 1,000 元调到 1,100 元，请助手代交。程序记为任务 B，允许提交这份申请，仍要等人审批。</p>
+<p>现在同一个助手有两件事在手上。最新的一句谈的是调价，可正在等待的那份报表，还是任务 A 要的。</p>
+<h2 id="报表回来时程序接着办原来的事">报表回来时，程序接着办原来的事</h2>
+<p>报表返回「820 元」。程序找到当初发出这次查询的那次执行，接着处理任务 A。助手可以告诉小林「昨天花了 820 元」，但不能在这一步代交调价申请。</p>
+<p>换到任务 B 的那次执行，程序才检查小林的确认记录，把 1,100 元的申请交出去。申请收下后显示「待审批」，C7 的预算依然是 1,000 元。</p>
+<p>程序在每次开始办事时，会记下「这次执行属于哪件任务」。工程里常把这一次实际执行叫 <strong>Run</strong>。执行到一半去等结果，接回来还得用原来那条记录。助手可以提出下一步要做什么，但不能靠自己报一个任务号，就把这一步挪到另一件事下面。</p>
+<h2 id="怎么检查选读">怎么检查？（选读）</h2>
+<p>用假服务让 A 先等着，等 B 已经可以交申请后，再放回 A 的报表。安排同一份 1,100 元的申请分别从 A 和 B 的执行发出：A 应被拦在提交之前；B 在确认记录匹配时可以代交。最后检查三件事：A 回了 820 元，申请只记在 B 下，没有审批时预算写入次数为 0。</p>
+<p>这是一个模拟验收例子，还没有跑真实服务。下一篇看助手提出「查 C7」时，工具实际收到什么。</p>
+<p><a href="day-06.html">上一篇 D06：系统怎么确认小林委托了助手？</a> · <a href="index.html">回到 60 天学习攻略</a></p>
+<nav class="lesson-nav" aria-label="前后篇"><a href="day-06.html">上一篇</a><a href="day-08.html">下一篇</a></nav></article></main>
+<footer>公开学习资料 · 使用模拟投放数据与本地假服务</footer>
+</body></html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 32 篇｜预览链接没变，产品验收的还是原来那一版吗？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-06.html">专题 05｜发布与治理</a></nav>
+<header class="reading-head"><p class="eyebrow">第 32 篇 / 共 34 篇</p><h1>第 32 篇｜预览链接没变，产品验收的还是原来那一版吗？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">AgentSphere
+总目录</a> · <a href="topic-06.html">专题
+05｜发布与治理</a> · <a href="lesson-30.html">前置：第
+30 篇</a></p>
+<p><strong>专题 05｜发布与治理 · 第 4 讲 · 2026 年 12 月 17
+日</strong></p>
+<p><strong>不一定。同一个预览链接可以换成另一版。产品验收要记下自己实际试了哪一版，QA
+才知道能不能接着验。</strong>
+上一篇我们给小林发了一条新请求，确认关掉试用后 示例助手
+确实按旧说明回答。这次把同样的检查用在交接上：不是看卡片上写了哪一版，而是看实际回答来自哪一版。</p>
+<h1 id="工程师先交一份待验版本">工程师先交一份待验版本</h1>
+<p>还是那份虚构的投放报表：昨天花了 134 万元，前天 101 万元，上周同一天
+98 万元。程序包 I7 没换，旧说明 S1 让 示例助手 和前天比，答案是 <strong>33
+万元</strong>；新说明 S2 则和上周同一天比，答案是 <strong>36
+万元</strong>。</p>
+<p>工程师把「I7 + S1」交给产品验收，起个短名字叫
+A。这里的<strong>待验版本</strong>就是这一组固定搭配，后面提到
+A，指的始终是这套程序和说明。验收卡写着
+A，也附了预览链接。链接只是大家打开测试页面的入口，不是 A
+的另一个名字。</p>
+<h1 id="产品试完-a测试同学接着验-a">产品试完 A，测试同学接着验 A</h1>
+<p>产品同学打开链接，问 示例助手「昨天多花了多少？」示例助手 回答「比前天多 33
+万元」。这一次的处理记录也显示，示例助手 实际读的是 S1，查的是前天。</p>
+<p>产品同学确认这符合要交付的规则，于是点通过。系统把这项决定和本次请求的证据一起留在
+A 的卡上，再把整张卡交给 QA。QA
+是负责测试验收的同学，会继续核对边界，例如缺少前天数据时，示例助手
+不应悄悄换成和上周比。QA 自己试的时候，也要确认实际走的是 A。</p>
+<p>产品确认的是「这个结果符不符合业务预期」，QA
+确认的是「同一版在其他该测的情况下能不能按预期工作」。两个人不必重做对方的检查，但必须说清自己验的是哪一版。</p>
+<h1 id="同一个链接后来换成了-b">同一个链接，后来换成了 B</h1>
+<p>再走一遍。这次工程师把预览换成「I7 + S2」，简称
+B。链接没变，产品手里的旧卡仍写着
+A。产品打开旧卡上的链接问同样的问题，示例助手 这次按 S2 与上周同一天比，答了
+36 万元。</p>
+<p>这不是 A 通过了，也不是 B 自动通过了。产品打开的是 A
+的验收卡，实际试到的是
+B。系统应保留这次看到的结果，提醒当前卡片与试用版本不一致，<strong>不把旧卡标成通过，也不把它交给
+QA</strong>。要验 B，应打开对应 B 的验收卡并确认这次实际跑的是 B。</p>
+<p>还有一种容易漏掉的情况：产品确实试到了
+A，但在按下通过之前，团队已经把待交接的版本改成 B。此时可以保留产品试过
+A 的历史记录，不能拿它来推进
+B。<strong>实际试到的版本对不对，和此刻还准备交付哪一版，是两次不同的核对。</strong></p>
+<h1 id="只留三样证据就能开始">只留三样证据就能开始</h1>
+<p>卡片写清预期版本；示例助手
+给这次问题留下实际使用的程序和说明；交接时程序再查当前要验哪一版。三者对得上才推进，缺了一份就显示「未核实」，不要猜。证据应当来自这次请求，不能用另外打开一次预览或稍后查到的版本代替。</p>
+<p>如果团队已有一条固定到 A 的独立预览，而且能看出这次确实由 A
+回答，就直接复用，不必新增部署系统。如果只有一个会反复使用的预览入口，先让这一次请求返回可核对的处理记录，就能把错配说明白。产品侧只需要看到「本次试到
+B，卡片要求 A」和下一步，不必去翻提交记录。</p>
+<h1 id="选读交接程序怎么挡住旧卡">选读：交接程序怎么挡住旧卡</h1>
+<p>下面是教学伪代码，不是 示例助手 或 GitLab
+的真实实现。输入是一张产品卡和本次请求的记录。程序核对通过后，才把验收与交接写入同一次受保护的更新，避免刚检查完，别人正好又换了要交付的版本。</p>
+<pre class="text"><code>如果没有这次请求的可靠版本记录：
+    保留记录，标记未核实
+否则如果实际版本不等于卡上的版本：
+    保留试用结果，不交给 QA
+否则如果当前待验版本已经改变：
+    只保留旧版的验收历史
+否则：
+    记录产品通过，把同一版和证据交给 QA</code></pre>
+<p>用假服务验三条就够：实际是 A 且当前仍是 A，交接一次；链接从 A 改到
+B，旧卡不推进；确实试到 A 但提交前待验切到
+B，也不推进。<strong>分别看通过记录属于哪版，以及 QA
+收到了几张卡</strong>，别只看页面弹没弹「成功」。</p>
+<p><a href="https://docs.gitlab.com/api/deployments/#retrieve-a-deployment" rel="noopener noreferrer">GitLab
+的部署记录接口</a>示例中有部署状态、提交编号等信息，可用来追查部署的是谁。它不是这次
+示例助手
+回答实际使用了哪份说明的证据。文中的验收卡、报表和结果都是教学假设，没有改真实发布流程。</p>
+<h1 id="下一篇">下一篇</h1>
+<p>今天的交接可以说清三件事：计划验哪版、实际试了哪版、QA
+接的是哪版。接下来把这个检查往前挪：哪些证据应该在发布前自动核对，哪些决定仍然得留给人？</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#工程师先交一份待验版本">工程师先交一份待验版本</a></li><li class="level-1"><a href="#产品试完-a测试同学接着验-a">产品试完 A，测试同学接着验 A</a></li><li class="level-1"><a href="#同一个链接后来换成了-b">同一个链接，后来换成了 B</a></li><li class="level-1"><a href="#只留三样证据就能开始">只留三样证据就能开始</a></li><li class="level-1"><a href="#选读交接程序怎么挡住旧卡">选读：交接程序怎么挡住旧卡</a></li><li class="level-1"><a href="#下一篇">下一篇</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-31.html" rel="prev"><small>上一讲</small><span>第 31 篇｜关掉新版后，怎么确认试用的人真的切回去了？</span></a><a href="lesson-33.html" rel="next"><small>下一讲</small><span>第 33 篇｜产品和 QA 都通过了，示例助手 为什么还不能直接上线？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

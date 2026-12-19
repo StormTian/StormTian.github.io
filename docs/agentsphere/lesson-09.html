@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 09 篇｜示例助手 发给模型的这一轮，到底该放什么？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-03.html">专题 02｜上下文与记忆</a></nav>
+<header class="reading-head"><p class="eyebrow">第 09 篇 / 共 34 篇</p><h1>第 09 篇｜示例助手 发给模型的这一轮，到底该放什么？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-03.html">专题
+02｜上下文与记忆</a> · <a href="lesson-08.html">上一篇：第
+08 篇</a></p>
+<p><strong>专题 02｜上下文与记忆 · 第 1 讲</strong>　2026 年 11 月 24
+日</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>💡</p>
+<p><strong>这次只让模型写说明，示例助手 就只发写说明所需的信息。</strong>
+两张报表已核对，预算操作没有核实，所以模型可以说明钱多花在哪里，不能把上涨归因于预算变更。</p>
+</div>
+<h1 id="ada-先核对报表再请模型写答复">示例助手
+先核对报表，再请模型写答复</h1>
+<p>同事请 示例助手 解释昨天 iOS
+广告费上涨的情况，不修改投放。下面的金额都是虚构数据。示例助手
+先查到两张报表，再请语言模型把查到的事实写成一段容易读的说明。</p>
+<p>程序给模型发一次请求，拿回一次输出，这叫一次<strong>调用</strong>。这一次真正发过去、模型能看到的内容，叫<strong>上下文</strong>。系统里还存着哪次查询超时、哪次重试成功，这叫<strong>运行记录</strong>。示例助手
+不用把整份记录发给模型，只挑能支撑答复的资料。</p>
+<p>第 02
+篇讲的是历史太长、程序中断之后如何继续。这里从查询已经返回的时候开始，讲
+示例助手 怎样挑资料来写最终说明。</p>
+<h1 id="两张报表只支持一部分结论">两张报表只支持一部分结论</h1>
+<p>我们有两个只读查询结果。<strong>只读</strong>就是只看资料，不改广告或预算。</p>
+<ul>
+<li><p>查询 A 给总数：对照时段 100 万元，昨天 128 万元，多花了 28
+万元。</p></li>
+<li><p>查询 B 按国家拆分同一个变化：美国多 22 万，英国多 4
+万，其他地区多 2 万。</p></li>
+<li><p>查询 C 原本可以查预算操作记录，但本轮没有执行。</p></li>
+</ul>
+<p>先不请模型计算。程序检查 A 和 B
+是否按<strong>同一套比较规则</strong>统计：比较的是同样的两个时段、同一时区、同一批广告账号、同一指标和币种。再检查
+B 的国家分组有没有重复或缺漏。都满足时，才用 22 + 4 + 2 对上总增量
+28。</p>
+<p>美国占的是<strong>这次净增加的钱</strong>：22 ÷ 28 ≈ 79%。如果用 128
+当分母，回答的就是另一个问题。根据这些数字可以说「增量主要来自美国」，不能说「美国上调预算导致了增长」：C
+没查，原因还没有证据。</p>
+<p>示例助手
+可能在工单里看到同事留言「美国应该扩量了」。这只是一个猜测，不是预算操作记录，也不构成调整投放的指令。</p>
+<h1 id="给模型一份短而完整的输入">给模型一份短而完整的输入</h1>
+<p>先看这一轮的任务是什么。现在只要求写解释，不要求继续查询。程序可以不给模型任何业务工具。输入里写「不得改投放」能提醒模型，但<strong>实际是否有按钮可按，由程序决定</strong>。哪怕模型输出「请调高预算」，这次也没有写入接口可调用。以后开启补查，还得按当时的人和账号重新核对访问权限。</p>
+<p>下面是 示例助手
+准备发给模型的内容。先读第一行的任务，再看报表和没查到的材料；它是一份教学示意，不是接口格式。真实程序还会带上精确时段和可以追查的报表编号。</p>
+<pre class="text"><code>当前任务：解释昨天 iOS 花费变化，不改投放
+可用工具：无
+比较规则：同一账号范围、币种、指标和已核对时段
+A（总额）：100 → 128 万元，增加 28 万元
+B（国家）：美国 +22、英国 +4、其他 +2 万元
+核对：国家分组完整、不重复，和总增量对得上
+C（预算操作）：没查；原因尚未验证
+要写的答案：已确认的事实、来源、还不能确认什么</code></pre>
+<p>程序保留完整账本，不需要把账本原样送给模型。比如重试几次、哪台机器做的任务，留在内部排错；访问密钥既不放进模型输入，也不随手记进日志。「用万元显示」这类偏好在有空间时可加；上周的投放故事不是今天的证据。</p>
+<p>如果下一次调用改成「建议补查什么」，小抄也要换：说明缺了哪条证据、哪些只读查询可用、还允许查几次。<strong>同一次任务可以请模型做几个不同的步骤，每一步可以拿到不同的小抄。</strong></p>
+<h1 id="源码示例整理过的条目才进入请求">源码示例：整理过的条目才进入请求</h1>
+<p>在 <a href="https://github.com/openai/openai-agents-python/blob/v0.1.0/src/agents/run.py" rel="noopener noreferrer">OpenAI
+Agents SDK Python v0.1.0 的 run.py</a> 里，模型不边生成边返回的路径用
+<code>_run_single_turn</code> 准备输入。这里短引一行源代码：</p>
+<pre class="python"><code>input.extend([generated_item.to_input_item() for generated_item in generated_items])</code></pre>
+<p>这行 Python
+分三步读。已有的输入在左边，本次任务中新产生的条目在右边：</p>
+<ol>
+<li><p><code>input</code>
+是已有输入列表，例如最早那条用户问题。</p></li>
+<li><p><code>generated_items</code>
+是这次任务过程中产生的条目。例如模型提出过一次查数请求，程序后来拿到了结果。</p></li>
+<li><p>对每个条目调用
+<code>to_input_item()</code>：先把内部条目转换成模型接口能接受的格式；<code>extend</code>
+再把这些转换后的消息追加到列表尾部。随后程序把组好的输入连同约束、工具名单等传给模型。</p></li>
+</ol>
+<p><code>to_input_item()</code>
+负责把程序内部的条目改成模型接口认识的格式。这行代码说明了条目怎样进入请求，但没检查报表日期和权限，也不会替
+示例助手 删除重复或无关的资料。这些仍然要由 示例助手 的应用程序处理。</p>
+<p>还要区分两种情况：如果沿着原来的工具对话问下一轮，就像第 05
+篇讲的，查数请求和回复要靠调用编号配对，不能为了变短只留回复。如果像本课一样<strong>另起一次只做解释的新调用</strong>，就可以把可靠的
+A、B 摘成带来源的普通证据，不必装作新一轮又调用了工具。</p>
+<h1 id="报表不匹配时ada-只答核实的部分">报表不匹配时，示例助手
+只答核实的部分</h1>
+<p>假如 B 实际查的是上一周，即使美国、英国和其他地区的数字碰巧仍合计 28
+万，它也不是昨天的地区明细。</p>
+<p>示例助手 在发送前检查了日期，所以不把 B 放进输入。它只发正确的
+A，并说明地区贡献还未核实。最后模型可以说「iOS 广告费从 100 万升到 128
+万，目前还不能确认增加主要来自哪个国家」。需要地区答案时，示例助手
+再用正确日期查询。</p>
+<p><strong>没权看。</strong> 假设程序曾经读过
+B，现在用户没有权限。旧缓存和旧摘要也不能送给模型；不是把「79%」改成「可能
+79%」就行。A 仍然可读的话只回答总额，不泄露 B
+的内容或细节。对不上和没权看都要移除 B，但内部记录的原因应区别开。</p>
+<p><strong>放不下。</strong> 模型能读的长度有限。常用的长度单位叫
+token，可以粗略理解为「文字被切成的一小段」，不等于中文字数。输入还要给程序说明、工具定义，以及模型写答案预留空间。空间紧时，先删无关日志，再删可选背景。日期、单位、范围和「原因未核实」不是装饰。只装得下
+A 时可以说「总额由 100 万升到 128 万」，但不能继续说美国占
+79%。如果连支撑总额的信息也放不下，就缩小问题，或让程序直接用已核对的数值生成简短答复。</p>
+<p>还有一个实用区别：C
+<strong>没查</strong>、<strong>查了没找到</strong>、<strong>等太久没返回</strong>，以及<strong>确实查到
+0</strong>，都不是同一回事。输入写错了，措辞再好也救不了结论。</p>
+<h1 id="进阶检查实际发给模型的请求">进阶：检查实际发给模型的请求</h1>
+<p>可以先用假数据，不必连接线上账户或真实模型。把程序即将发出的请求截下来核对，而不是只看界面上的答案：正常情况有没有
+A、B 的当前编号；删掉 B
+的权限后，它的数字有没有从请求、回答和普通日志消失；把 B
+放错日期时，即使恰好对上
+28，系统是否仍禁止交付贡献结论。重复收到同一编号的同一结果不多记一条，两个内容不同的结果却用了同一编号，则先隔离等核对。</p>
+<p>对照三种输入也很有用：把全部材料倒给模型、只给一句无来源摘要、给有证据的小抄。用相同模型和设置，分别记下能验证的结论、该保留的未知、实际发送的长度和耗时。别只比文风。尤其要同时验证工具名单和实际写入次数：一个听话的回答不能证明程序没发出写操作。</p>
+<p>同一项任务里，查数、核对和写说明可以使用不同的输入。下一讲接着看 示例助手
+已经保存的记忆，怎样在后来的任务里重新找出来。</p>
+<h1 id="选做练习">选做练习</h1>
+<p>课程助手拿到了本学期总分和上学期实验分项。用户只让它说明本学期总分的变化。哪一张表应该发给模型？</p>
+<p><strong>答案：</strong>
+只发本学期的总分表和比较规则。上学期的实验分项不能解释本学期的变化。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#ada-先核对报表再请模型写答复">示例助手
+先核对报表，再请模型写答复</a></li><li class="level-1"><a href="#两张报表只支持一部分结论">两张报表只支持一部分结论</a></li><li class="level-1"><a href="#给模型一份短而完整的输入">给模型一份短而完整的输入</a></li><li class="level-1"><a href="#源码示例整理过的条目才进入请求">源码示例：整理过的条目才进入请求</a></li><li class="level-1"><a href="#报表不匹配时ada-只答核实的部分">报表不匹配时，示例助手
+只答核实的部分</a></li><li class="level-1"><a href="#进阶检查实际发给模型的请求">进阶：检查实际发给模型的请求</a></li><li class="level-1"><a href="#选做练习">选做练习</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-08.html" rel="prev"><small>上一讲</small><span>第 08 篇｜示例助手 何时该派子 Agent，怎么确认交回的是最终证据？</span></a><a href="lesson-10.html" rel="next"><small>下一讲</small><span>第 10 篇｜示例助手 换个对话以后，哪些旧信息还能用？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

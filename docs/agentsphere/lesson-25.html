@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 25 篇｜小林点了停止，示例助手 什么时候能开始下一单？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-05.html">专题 04｜长任务运行时</a></nav>
+<header class="reading-head"><p class="eyebrow">第 25 篇 / 共 34 篇</p><h1>第 25 篇｜小林点了停止，示例助手 什么时候能开始下一单？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-05.html">专题
+04｜长任务运行时</a> · <a href="lesson-24.html">上一篇：第
+24 篇</a></p>
+<p><strong>专题 04｜长任务运行时 · 第 3 讲 · 2026 年 12 月 10
+日</strong></p>
+<p><strong>收到停止请求后，示例助手
+先显示「正在停止」。等查数服务确认旧任务不再占用计算位置，才让下一单开始。</strong></p>
+<p>上一篇里，小林只是关掉页面，报表后来照常算完了。这次换一种情况：小林发现自己选错日期，主动点了「停止」，马上又提交一份新报表。两单共用一个计算位置。本文是教学示例。</p>
+<h1 id="小林点下停止后台手里还有旧任务">小林点下停止，后台手里还有旧任务</h1>
+<p>小林刚让 示例助手 比较 11 月 25 日和 26 日的 iOS
+广告消耗。查数服务把这份任务记为
+<strong>Q-24</strong>，并让数据库开始算。这里的数据库是存放数据、按条件算出报表的程序。两天都按「包含已用赠送额度」的同一口径。旧任务如果跑完，会得到上一篇的
+101 万元和 134 万元。</p>
+<p>等到第 7 秒，小林才发现自己其实想比较 26 日和 27 日。他点了 Q-24
+旁边的「停止」，随后提交正确的日期。示例助手
+把新请求交给查数服务。服务照样收下，给它一个新编号
+<strong>Q-25</strong>，但先让它排队。旧报表没算完，新报表也还没开始。两件事各有记录，小林不必守在页面上等。</p>
+<p>这套教学系统只有<strong>一个计算位置</strong>：一次只派一份这样的查询。它不是屏幕上的一行，也不是某一台电脑；只是查数服务给自己定的一条规则，避免两份重报表同时打到数据库。下一单什么时候能开工，要看上一单占着的计算是否真的结束。</p>
+<h1 id="从正在停止到已停止中间有人在收尾">从「正在停止」到「已停止」，中间有人在收尾</h1>
+<p>小林点按钮后，示例助手 的程序告诉查数服务：“请停止
+Q-24。”服务先把这句话存下来，状态改成「正在停止」，再把停止请求送给正在执行
+Q-24
+的程序。页面这时可以告诉小林“已收到停止请求，新的报表正在排队”。它还没有证据说旧计算停了。</p>
+<p>拿到停止请求的程序找到这一次查询，把停止要求交给数据库。数据库可能要等手里的操作到一个能停的地方，再结束这次查询。有时计算已经停了，相关的读取或临时资源还在清理。查数服务要等到它所限制的那份资源确实可以让给别人。在这个例子里，它以数据库对这次查询的结束确认为准，而不是以
+示例助手 的页面是否还开着为准。</p>
+<p>假设第 9 秒，查数服务确认 Q-24 已经因为取消而结束。它把 Q-24
+记为「已停止」，不保存一个假装完成的报表，然后把计算位置交给
+Q-25。小林现在看到的两条状态是：“原报表已停止”，“新报表开始计算”。</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>第 7 秒保存的是「请停下」；第 9
+秒确认的是「已经停下」。第一个消息能让页面及时回复，第二个消息才能让系统派下一单。</p>
+</div>
+<h1 id="如果旧报表恰好先做完">如果旧报表恰好先做完</h1>
+<p>换一种到达顺序：库里的旧计算已经成功结束，查数服务也已经把 R-24
+保存好并记成「已完成」，停止请求刚好晚一步到。这时服务告诉小林“原报表已完成，未能取消”，不用把真实记录改成「已停止」。位置已经腾出来，Q-25
+可以开始算。新任务只读和 Q-25 对应的结果，不会把 R-24 的 33 万元拿来回答
+26 日到 27 日的问题。</p>
+<p>还有一种容易误判的情况：服务已确认 Q-24
+停止，但一条更早发出的进度消息现在才送到，说“扫描到
+80%”。这条消息可以留给工程师查日志，不能把已停止的任务改回运行中。同理，迟来的
+Q-24 消息不能清空此时已经由 Q-25
+占用的位置。判断看的是<strong>消息说的是哪一次执行、任务现在记录到哪一步</strong>，不按通知弹出来的先后来猜。</p>
+<h1 id="停止确认丢了先去问真正执行的人">停止确认丢了，先去问真正执行的人</h1>
+<p>再换一种情况：查数程序发出停止请求后，突然和数据库断了联系。此时可能已经停了，也可能还在算。示例助手
+对小林说“已请求停止，暂时无法确认；新报表还在排队”。这比永远显示“马上就好”更准确，也比直接放行
+Q-25 更安全。</p>
+<p>后台并非只能干等。它可以按原来的查询编号向执行端查状态。如果执行端能证明这次查询已结束，就补上确认；如果它只能回答“目前查不到”，要弄清它的接口是否保证「查不到」就代表旧查询不会再跑。比如服务刚重启，历史列表查不到，未必就能证明另一个进程里没有旧工作。超过预定的等待时间，可以标记需要核查，让值班程序或人员按规则处理，但不能光凭计时器把计算位置当空位。</p>
+<p><a href="lesson-24.html">第
+24
+篇</a>讲的是页面少等一会儿；这里处理的是后台真的要停。两种情况下都能保留原任务编号，不过只有这一次，服务要等真正占着资源的工作交还位置。</p>
+<h1 id="进阶把谁占着位置存清楚">进阶：把「谁占着位置」存清楚</h1>
+<p>查数服务除了记 Q-24
+的阶段，还要记下是谁在执行。任务编号回答“在做哪份报表”；执行编号回答“具体是哪一次动手”。如果以后允许用另一个程序重跑同一份任务，任务编号可以还是
+Q-24，两次执行编号必须分开。这样旧程序留下的消息就不会落到新程序名下。</p>
+<p>下面用伪代码表达调度部分。第二个条件是为了防止一条迟到或重复的确认把别人的位置腾掉。</p>
+<pre class="text"><code>收到执行端结束确认（任务，执行）：
+
+    如果位置当前属于（任务，执行）：
+        一起保存：
+            这次执行已结束，写下实际结果
+            位置现在空闲</code></pre>
+<p>“实际结果”可以是成功、失败或已取消。若确认说成功，先核对对应报表已经保存，再按成功交付；若确认说已取消，就不给它发布一份迟到的结果。这里的“一起保存”是为了避免程序记了任务结束，却忘了还位置；也避免在状态没记下时就提前调下一单。派
+Q-25
+时也要确保同一个空位只能被领一次，例如用一次带条件的存储更新，写入时才检查位置是否仍空闲。只让两个程序各自先读到「空闲」，再分别写入，不够。</p>
+<p>这条规则解决的是<strong>交还计算位置</strong>，不等于撤回已经发生的动作。这个例子只读报表。若换成已经成功发送的消息，或投放服务已经接收的发布请求，停掉发起它的程序并不会自动撤回。要不要另做撤销，由业务服务用它自己的记录和规则决定。</p>
+<h1 id="进阶为什么不能只看运行列表里还有没有它">进阶：为什么不能只看运行列表里还有没有它</h1>
+<p>在 Kubernetes 里，Pod 是承载一组运行程序的单位。它的<a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/#forced-pod-termination" rel="noopener noreferrer">官方生命周期文档</a>说明：强制删除时，管理接口可以把
+Pod
+从列表移除，而不等机器确认上面的程序已经停掉。在这种情况下，列表里没看见旧
+Pod，不能直接拿来证明它已经不占资源。即使能确认本地程序退出了，如果它启动的计算在远端数据库里，还要看远端对那次查询的记录。</p>
+<p>这是一个已有系统里的同类边界，不表示 示例助手 采用 Kubernetes
+管理报表任务，也不表示所有普通删除都会这样。做设计时需要先定清楚<strong>限制的是哪份资源</strong>，才知道要向谁确认。</p>
+<h1 id="怎么验收让旧任务故意晚两秒才停">怎么验收：让旧任务故意晚两秒才停</h1>
+<p>用假的查数服务做测试，不需要接真实数据库。先让 Q-24
+占住唯一位置；测试在第 7 秒请求停止，并立即提交
+Q-25。假服务暂时不发结束确认。此时检查两件事：示例助手
+显示「正在停止」，后台实际启动过的任务仍只有
+Q-24。然后让执行端发出结束确认，检查 Q-25 恰好启动一次。补发两次 Q-24
+的旧确认，Q-25 仍占着自己的位置。</p>
+<p>再把事件顺序调过来：先保存 R-24 并确认成功，再发停止请求，检查 Q-24
+仍显示完成。最后做一遍停止确认永远没回来的情况：状态保持待核实，Q-25
+不会因页面刷新或本地超时自己开跑。不要只看页面字样。把两个任务实际开始和结束的时间放在一起，才能看出它们有没有重叠执行。</p>
+<p>这讲给 示例助手
+加了一个明确的交接条件：旧执行确认结束，下一单才能占用它的位置。下一讲看另一种麻烦：后台没确认第一份执行停了，另一个程序已经接到了同一份任务，两个结果回来时该收哪一个？</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#小林点下停止后台手里还有旧任务">小林点下停止，后台手里还有旧任务</a></li><li class="level-1"><a href="#从正在停止到已停止中间有人在收尾">从「正在停止」到「已停止」，中间有人在收尾</a></li><li class="level-1"><a href="#如果旧报表恰好先做完">如果旧报表恰好先做完</a></li><li class="level-1"><a href="#停止确认丢了先去问真正执行的人">停止确认丢了，先去问真正执行的人</a></li><li class="level-1"><a href="#进阶把谁占着位置存清楚">进阶：把「谁占着位置」存清楚</a></li><li class="level-1"><a href="#进阶为什么不能只看运行列表里还有没有它">进阶：为什么不能只看运行列表里还有没有它</a></li><li class="level-1"><a href="#怎么验收让旧任务故意晚两秒才停">怎么验收：让旧任务故意晚两秒才停</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-24.html" rel="prev"><small>上一讲</small><span>第 24 篇｜页面等查数超时了，后台还在算吗？</span></a><a href="lesson-26.html" rel="next"><small>下一讲</small><span>第 26 篇｜同一份报表算了两次，示例助手 该收哪一份？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

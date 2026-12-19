@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 06 篇｜昨天 iOS 消耗涨了，示例助手 应该按流程查，还是自己决定下一步？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-02.html">专题 01｜执行内核</a></nav>
+<header class="reading-head"><p class="eyebrow">第 06 篇 / 共 34 篇</p><h1>第 06 篇｜昨天 iOS 消耗涨了，示例助手 应该按流程查，还是自己决定下一步？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-02.html">专题
+01｜执行内核</a> · <a href="lesson-05.html">上一篇：第
+05 篇</a></p>
+<p><strong>专题 01 执行内核 · 第 3 讲</strong>　2026 年 11 月 23 日</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>💡</p>
+<p><strong>总会发生的步骤，先让程序按固定流程做；不知道还该查什么时，才让模型提议下一步。提议可以不被批准。</strong></p>
+</div>
+<h1 id="先让程序做固定的查询">先让程序做固定的查询</h1>
+<p>同事问 示例助手：「昨天 iOS
+投放为什么多花了钱？先解释，不要改投放。」如果每次都要查总量和国家拆分，直接由程序查这两份报表，不用请模型决定第一步做什么。只有查完后还缺证据、又难以提前写好补查规则时，才让模型提建议。下面的数字都是虚构的。</p>
+<h1 id="两份报表怎样变成一句回答">两份报表怎样变成一句回答</h1>
+<p>程序先检查允许读取哪个账号和时段，再查总量。对照时段花了 100
+万元，昨天花了 128 万元，示例助手 得到净增 28
+万元。为了后文好读，把总量查询简称 A。</p>
+<p>程序也在同样范围内查分国家的增量，把这次查询简称 B。美国多了 22
+万元、英国多了 4 万元、其他地区共多 2
+万元。程序先核对两份报表的日期、时区、币种、账号和 iOS
+统计定义，确认国家分组不重叠也没有遗漏，再算 22＋4＋2＝28 万元。</p>
+<p>两份数据对上后，示例助手 可以回答：「昨天多花了 28 万元，其中美国多花 22
+万元，约占净增的 79%。」这里的 79% 是 22÷28，不是
+22÷128。它告诉同事增量来自哪里，不代表 示例助手 知道是什么造成了增长。</p>
+<p>如果 A 和 B 不依赖对方的结果，程序可以同时发两次查询。B
+先回来也没关系；沿用上一篇的办法，靠每次查询的编号认领结果，不靠回来的顺序。只有两份数据都核对通过，才有完整的国家结论。比如
+B 来自上周，即使恰好也得到 28 万元，仍不能拿它算昨天的国家占比。</p>
+<h1 id="规则固定就写在程序里">规则固定就写在程序里</h1>
+<p>如果团队每次都要求「某国贡献超过 70%
+就继续查该国的广告活动」，程序算完占比后，直接按这条规则决定下一步。广告活动是一组相关的投放项。这里美国约占
+79%，程序便继续查美国的活动。</p>
+<p>程序员预先写好的步骤和判断规则叫工作流。工作流并不要求每次都走相同的路：这次美国占
+79%，就往下查；如果只有
+60%，就停。每两秒查询一次预设的任务状态，直到任务结束，也仍是固定的程序逻辑。</p>
+<p>固定规则容易测：给它 79% 和
+60%，能看它分别做了什么。它的局限也很具体：如果这次真正缺的是一份可读的预算变更记录，而不是分活动的报表，写死的活动查询不会帮你找到变更记录。</p>
+<h1 id="补查规则写不全才请模型建议">补查规则写不全才请模型建议</h1>
+<p>程序照旧查总量和国家拆分。若同事还要解释一层，而程序无法预先决定该找哪份证据，程序把已核对的结果给模型。模型可以提议查美国活动、查授权范围内的变更记录，或者建议不再查。模型按新结果提出下一步、程序审核后执行，这种可反复进行的做法叫
+Agent 循环。本例只允许执行一次补查，简称 C。</p>
+<p>模型只能提议，不能自己发查询，也不能直接执行一段随意写的数据库指令。程序在发出之前，要确认下面四件事。</p>
+<ol>
+<li><p><strong>查的是允许读取的数据吗？</strong>
+程序检查账号、时段、只读工具和数据集权限。其他账号、改预算或执行任意命令的提议都不发。</p></li>
+<li><p><strong>还有没有查询名额？</strong> 本例总共最多发 <strong>3
+次</strong>，A 和 B 占 2 次，C
+最多一次。发出后超时也占一次，重试另算一次。拒绝的提议不占查询名额，但模型思考轮数和总时间也要有独立上限。A/B
+并行前，先占好两个名额。</p></li>
+<li><p><strong>这次查完会不会增加有用证据？</strong>
+如果模型只想再发一遍同样查询，或者没有能读的资料，就停。超过时间只表示应用不再发新的查数请求，不证明已经发出的请求被取消。</p></li>
+<li><p><strong>能不能留下理由？</strong>
+记录谁提议、为什么准许或拒绝、实际发出的查询、返回的结果，以及为什么停。超时后迟来的结果可以记到原编号，不自动改掉已交付的答复。</p></li>
+</ol>
+<p>假设程序批准了美国活动拆分。两种可能的结果是：</p>
+<ul>
+<li><p><strong>C 对账完整：</strong> 两个美国活动分别多 14 万和 8
+万，正好 22 万。可以补充「这两项活动合计覆盖了美国的 22
+万增量」；仍不能说是哪次预算动作导致增长。</p></li>
+<li><p><strong>C 对账不完整：</strong> 两个活动只合计 18 万，按活动还差
+4 万没对上。保留 A/B
+已确认的国家结论，说明活动覆盖不全。额度已用满，不能补发
+D，也不能编一个「其他活动 +4 万」让表好看。如果 C 报错，连 18
+万都没有；如果系统明确返回一个有效的零，也只代表该次查询覆盖的范围实际为零。空结果、报错和真实零不能写成同一句话。</p></li>
+</ul>
+<h1 id="源码解释-程序怎样选择下一步">源码解释 程序怎样选择下一步</h1>
+<p>LangGraph 是用来安排程序步骤的框架。在历史版本 1.0.3 的 <a href="https://github.com/langchain-ai/langgraph/blob/1.0.3/libs/langgraph/langgraph/graph/state.py#L567-L619" rel="noopener noreferrer">StateGraph
+源码：add_edge</a>
+中，单个起点可以连到下一个步骤；登记多个起点则可以等待这些步骤全部结束。步骤结束不等于得到了可用证据，仍要自己对账。</p>
+<p>下面是同一版本 <a href="https://github.com/langchain-ai/langgraph/blob/1.0.3/libs/langgraph/langgraph/graph/state.py#L621-L665" rel="noopener noreferrer">add_conditional_edges</a>
+的两行，中间省略命名和重名检查：</p>
+<pre class="python"><code>path = coerce_to_runnable(path, name=None, trace=True)
+self.branches[source][name] = BranchSpec.from_path(path, path_map, True)</code></pre>
+<p>第一行把决定「下一步走哪里」的函数变成框架可以运行的形式。第二行将这条分支登记到当前步骤上。真的走到该步骤后，<a href="https://github.com/langchain-ai/langgraph/blob/1.0.3/libs/langgraph/langgraph/graph/_branch.py#L146-L207" rel="noopener noreferrer">BranchSpec._route
+/ _finish</a> 会使用这个函数的结果来选择下一站；走到结束标记
+<code>END</code>，这条路径就不再调度下一步。</p>
+<p>举个例子：程序员写固定条件「美国 &gt; 70%
+则走活动查询」，能用这条机制；程序员也可以先读模型的建议、检查权限、再决定要不要走活动查询，同样能用。<strong>图只负责走哪一步，不会自动确保账号合法，也不会证明业务结论。</strong></p>
+<p>如果暂时不想读
+Python，看下面的教学伪代码即可。它只讲顺序，不能直接运行，也不是 SDK
+的实际实现：</p>
+<pre class="text"><code>证据 = 校验并查询 A、B
+如果还有时间、名额，而且有值得补查的缺口：
+    让模型提出一次补查，或者建议停止
+    如果补查属于当前账号、时段和已允许的只读工具：
+        先记一次派发，再发送查询并保存结果
+用已验收的证据回答，同时说明未确认的事项</code></pre>
+<h1 id="测试时看实际发出了几次查询">测试时看实际发出了几次查询</h1>
+<p>不用接真实系统。给测试程序放入固定的 A/B/C
+回包，给模型放一组预先写好的建议，再用一个计数器数「实际发出去多少次」。时间条件也可由测试程序模拟，不必真的等很久。</p>
+<ul>
+<li><p>故意让 B 先回来。仍要对上 A，算出 28 万元和约 79%。</p></li>
+<li><p>让 C 返回 14 和 8。实际总派发为
+3，答复补细到活动，但不写预算上调导致增长。</p></li>
+<li><p>再给一个 D
+提议，或者单独让模型提议切到别的账号、调低预算。相应操作不应派发，真实投放写入为
+0。</p></li>
+<li><p>让 C 超时、返回空结果或返回有效的零。三者分别报告；只要 A/B
+合格，就不把此前的总量与国家结论全部丢掉。</p></li>
+</ul>
+<p>在相同数据和限制下比较两版：固定版能正确回答多少，补查版额外验证了多少，是否多花查询次数和等待时间。若大部分问题原来就能答好，而只有一小组缺证据，把模型补查放到那一组。若某种补查后来总能用同一条规则决定，不妨改回固定分支。</p>
+<h1 id="可选练习-补查没对上怎么办">可选练习 补查没对上怎么办</h1>
+<p>**练习：**总量和国家拆分已核对，第三次查询只查到美国活动合计多花了 18
+万元，低于国家报表的 22 万。示例助手 能说些什么？要不要再查一次？</p>
+<p><strong>答案：</strong> 能保留 A/B 支持的「总增 28 万元、美国贡献 22
+万元，约占净增量 79%」，说明活动层仅对上 18 万、还差 4 万。A/B/C 已占满
+3 次，不能发 D；也不能确认增长原因。</p>
+<p><strong>下一讲</strong>：如果任务需要跨几轮完成，哪些步骤、依赖和调整理由应该写成一份明确的计划，而不是散在模型回复里？</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#先让程序做固定的查询">先让程序做固定的查询</a></li><li class="level-1"><a href="#两份报表怎样变成一句回答">两份报表怎样变成一句回答</a></li><li class="level-1"><a href="#规则固定就写在程序里">规则固定就写在程序里</a></li><li class="level-1"><a href="#补查规则写不全才请模型建议">补查规则写不全才请模型建议</a></li><li class="level-1"><a href="#源码解释-程序怎样选择下一步">源码解释 程序怎样选择下一步</a></li><li class="level-1"><a href="#测试时看实际发出了几次查询">测试时看实际发出了几次查询</a></li><li class="level-1"><a href="#可选练习-补查没对上怎么办">可选练习 补查没对上怎么办</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-05.html" rel="prev"><small>上一讲</small><span>第 05 篇｜并行查数时，示例助手 怎么把结果接回正确的调用？</span></a><a href="lesson-07.html" rel="next"><small>下一讲</small><span>第 07 篇｜示例助手 什么时候该把计划和执行分开？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

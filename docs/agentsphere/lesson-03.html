@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 03 篇｜草稿已创建但响应丢了，怎么安全重试 · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-01.html">专题 00｜把一个 Agent 跑起来</a></nav>
+<header class="reading-head"><p class="eyebrow">第 03 篇 / 共 34 篇</p><h1>第 03 篇｜草稿已创建但响应丢了，怎么安全重试</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-01.html">起跑专题</a>
+· <a href="lesson-02.html">上一篇：上下文压缩后如何恢复任务</a></p>
+<p><strong>专题 00｜把一个 Agent 跑起来 · 第 3 讲</strong>　2026 年 11
+月 18 日</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>💡</p>
+<p>创建草稿超时后，先别把它当成一笔新请求。若草稿服务承诺按操作编号去重，就用原编号和原参数重试。服务不支持，或者无法核对结果时，告诉用户「结果待核对」，不要再建一份。</p>
+</div>
+<h1 id="草稿已经保存ada-却没收到回复">草稿已经保存，示例助手
+却没收到回复</h1>
+<p>用户对 示例助手 说：「在测试账号 A 新建一份日预算 100
+元的调整草稿。只保存，不发布。」正常时，示例助手
+把这句话按接口要求发给草稿服务。服务保存 <code>draft_42</code>
+后，把编号回给 示例助手。</p>
+<p>这次草稿已经保存，返回的消息却在路上丢了。示例助手
+等到超时，只知道自己没收到回复，不知道草稿有没有保存。</p>
+<p>如果 示例助手
+再发一笔「新建草稿」，草稿服务可能会建出第二份。可是如果第一次的请求根本没送到，什么都不做又会漏建。</p>
+<p>这两种情况在 示例助手
+那里看起来一样，都只有「超时」两个字。所以要让负责写入的草稿服务核对，而不是让模型猜。</p>
+<p>做法是：第一次发请求前，示例助手 就把这笔操作记为
+<code>op_732</code>。第一次创建和后续重试都带这个编号；创建服务用它确定这次请求是不是已经处理过。</p>
+<p>本篇全是隔离的教学数据。100
+元是草稿里的字段，不是一次真实付款或预算修改；实验不连接真实投放系统，也不发布广告。</p>
+<h1 id="先分清谁发了什么">先分清谁发了什么</h1>
+<ul>
+<li><p><strong>请求 / 响应：</strong> 示例助手
+发出「存一份草稿」是请求。草稿服务回「存好了，编号
+42」是响应。可以把它们想成两封分别寄出的信，其中任意一封都可能丢。</p></li>
+<li><p><strong>超时：</strong>
+等待的一方超过了自己设定的时间。只描述「我没等到」，不描述「你做没做」。</p></li>
+<li><p><strong>幂等：</strong>
+在约定条件下，同一件事送两次，业务上仍只做一次。这里的「一次」指只创建一份草稿，不是网络只发送一次。</p></li>
+<li><p><strong>事务 / 回执：</strong>
+事务把几项数据库写入装成同一包，要么一起落下，要么一起撤回。回执像取件凭证，写明「哪项操作得到哪份结果」。</p></li>
+</ul>
+<p>上一篇的<strong>检查点</strong>像 示例助手
+自己的书签：记录当前做到了哪一步。它可以写「请求待确认」，却不能替草稿服务写「已创建」。书签和回执回答不同问题。</p>
+<h1 id="ada-怎样用原编号找回草稿">示例助手 怎样用原编号找回草稿</h1>
+<p><strong>第一步：示例助手 保存操作编号和参数。</strong> 它把
+<code>op_732</code>、测试账号 A、日预算 100
+元和「仅草稿」保存到重启后也能读取的地方。写好这些，才发送请求。</p>
+<p><strong>第二步：示例助手 把 <code>op_732</code> 放进请求。</strong>
+这个用来认出同一笔操作的编号叫<strong>幂等键</strong>。本次发送另记为
+<code>try_1</code>，用于查日志；草稿服务不拿这个尝试编号判断是否重复。</p>
+<p><strong>第三步：草稿服务保存草稿和回执。</strong> 它同时写入
+<code>draft_42</code> 和
+<code>op_732 → draft_42</code>，写完才回消息。两项写入放在同一个事务里，也就是要么一起保存，要么都不保存，所以不会只有草稿、却找不到对应的回执。</p>
+<p><strong>第四步：重启后的程序按原编号核对。</strong> 它读回
+<code>op_732</code>
+和原参数，确认服务仍保证同编号去重后，再发一次。同一个编号已经对应
+<code>draft_42</code>，草稿服务就返回这个编号，不新建。第二次发送记为
+<code>try_2</code>，但仍是同一笔操作。</p>
+<p>如果 示例助手 已经把 <code>draft_42</code>
+记好了，只是聊天消息没送出，直接补发消息就行，<strong>不要再调创建接口</strong>。先看究竟是哪一段答复丢了。</p>
+<h1 id="哪些编号应该变哪些不该变">哪些编号应该变，哪些不该变</h1>
+<p><strong>运行 ID</strong> 标记 示例助手
+这一次启动的任务，一次任务可能做不止一件事。<strong>操作 ID</strong>
+标记其中一件事，重启后仍用原值。<strong>尝试 ID</strong>
+只标记这件事第几次发出，每次发送都可以不同。</p>
+<p>如果用运行 ID
+为草稿去重，同一运行里用户明确要创建第二份，可能被错误挡掉。如果用尝试
+ID，第一次 <code>try_1</code> 和第二次 <code>try_2</code>
+会被当成两件事。</p>
+<p>再看两个边界。用户真的要「两份完全相同的草稿」，是两个意图，所以需要两个操作
+ID。反过来，若已经使用 <code>op_732</code> 提交 100
+元，下一次沿用它却传了 200
+元，服务应返回<strong>参数冲突</strong>。这不是改草稿的入口，也不能默默把原回执当成
+200 元的结果。</p>
+<p>服务可以保存<strong>参数摘要</strong>：先统一金额单位、字段顺序等表示方式，再算出用来比较内容的指纹。<strong>编号回答「同一件事吗」，摘要回答「这件事的内容变了吗」。</strong>
+内容一样不一定是同一个意图。</p>
+<h1 id="想读代码请求怎样把原编号带给服务">想读代码：请求怎样把原编号带给服务</h1>
+<p>下面是开源客户端 <a href="https://github.com/stripe/stripe-go/blob/v82.5.1/stripe.go#L3104-L3120" rel="noopener noreferrer">stripe-go
+v82.5.1 的 stripe.go</a> 中 <code>NewRequest</code>
+的短摘。这里讲的是客户端怎么组装网络请求，不是 示例助手 或 Stripe
+服务端怎么写数据库。省略了调用方已提供键的条件和校验上下文；不懂 Go
+也可以逐行读。</p>
+<pre class="go"><code>        req.Header.Add(&quot;Idempotency-Key&quot;, idempotencyKey)
+} else if isHTTPWriteMethod(method) {
+        req.Header.Add(&quot;Idempotency-Key&quot;, NewIdempotencyKey())
+}</code></pre>
+<ol>
+<li><p>第一行的 <code>Header</code>
+可以理解成「信封上的标签」。调用方给了编号，比如
+<code>op_732</code>，客户端就把它写在名为 <code>Idempotency-Key</code>
+的标签里。</p></li>
+<li><p><code>else if</code>
+是「否则，如果」。没有显式给编号、这又是写请求时，代码会自己生成一个键。</p></li>
+<li><p>关键区别：同一个已构造好的请求由 SDK
+内部重试，可以重用已有的标签；<strong>Worker
+重启后再调用一次，重新走自动生成分支，就会得到另一个键。</strong>
+因此恢复程序要显式传入存好的原键，而不是指望自动生成会认出「还是昨天那件事」。</p></li>
+</ol>
+<p><a href="https://docs.stripe.com/api/idempotent_requests" rel="noopener noreferrer">Stripe
+幂等文档</a> 描述的是他们的服务合同，而非所有接口都遵守的规则。例如
+Stripe API v1 在端点开始执行后可以保存第一次响应，包括
+<code>500</code>；输入校验失败或因为同键请求正在执行而冲突时，不代表结果已经记下。同键参数不一致会报错；复用也要注意适用版本和保存期限。<strong>看到重复返回同一个错误，不等于已经确认没有写入。</strong></p>
+<p><a href="https://docs.temporal.io/activity-definition#idempotency" rel="noopener noreferrer">Temporal
+Activity 文档</a>
+给出另一层的例子：已经记录完成的步骤不会因为工作流重放再跑；如果 Worker
+做完动作却来不及报告，且这个步骤符合重试条件，执行框架仍可能再跑一次。<strong>框架能续跑步骤，不能替目标服务担保只写了一份。</strong></p>
+<h1 id="进阶为什么草稿和回执要一起保存">进阶：为什么草稿和回执要一起保存</h1>
+<p>如果你自己写这个草稿服务，可以把逻辑读成下面这样。是教学伪代码，不是任何产品的可直接运行代码。</p>
+<pre class="text"><code>先检查调用方能不能给账号 A 创建草稿
+在同一个数据库事务中：
+  用（租户、调用方、操作 ID）占住唯一位置
+  如果已经有对应回执：
+    参数不同 → 报冲突
+    参数相同 → 回旧草稿编号
+  否则创建草稿，并存下关联回执
+提交以后再答复</code></pre>
+<p>「占住唯一位置」不是先看一眼「没人占用」。两个执行者可能同时看到空位：都说没人，都去写。要由数据库的<strong>唯一约束</strong>保证同一位置只让一笔写入成功。正在执行的同键请求可以等待首笔事务，或按服务约定先收到「执行中」，不能直接写第二份。草稿和回执如果分两次各自保存，前一件写完、后一件没来得及写又是一个重启窗口。<a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="noopener noreferrer">AWS
+的幂等 API 设计</a> 也用同一个原子边界来处理业务写入与请求标识。</p>
+<p><strong>同键不是登录凭证。</strong>
+初次调用和恢复调用都要鉴权。权限变了，持有旧键的人也不能用它读取别人的草稿。回执可以只保留草稿
+ID、可核对状态和参数摘要，不必永久保留整个网络响应。</p>
+<p>如果调用的是另一个团队的系统，自己的数据库没法保证对方的写入与本地记录一起成败。先问对方能提供什么：</p>
+<ul>
+<li><p><strong>有有效的同键去重合同：</strong> 用原键重试，或先按该操作
+ID 查询。</p></li>
+<li><p><strong>只支持查可归属回执，不保证去重：</strong>
+找到就确认。查不到也可能是还在做、或查询端暂未同步。只有对方能证明原请求没生效且以后也不会生效，才考虑补做。</p></li>
+<li><p><strong>没有回执，或键已过期且查不清：</strong>
+显示「结果待核对」，保留原操作记录，不换键盲做。列表中有一份金额一样的草稿，不等于它就是这笔操作。</p></li>
+</ul>
+<p>真正可检验的承诺是：<strong>在约定范围和期限内，同一笔业务操作最多提交一次；不知道时如实说明。</strong>
+不必给包括网络和所有下游在内的整个系统承诺「恰好执行一次」。</p>
+<h1 id="可选练习">可选练习</h1>
+<p>第一次用 <code>op_732</code> 创建了 100
+元草稿，答复没有收到。接班的程序沿用 <code>op_732</code>，但把金额改成了
+200 元。接口应该做什么？</p>
+<p><strong>答案：</strong>
+拒绝并报告参数冲突，不新建，也不改原草稿。这个编号已经对应一笔 100
+元的操作。若用户要另外创建 200
+元草稿，那是新授权的操作，要用新编号。</p>
+<h1 id="前三篇分别解决了什么">前三篇分别解决了什么</h1>
+<p>前三篇各回答一个问题：<strong>工具目录让模型知道有什么；执行时鉴权决定能不能用；检查点帮助恢复任务；目标服务的回执才证明业务发生了什么。</strong>
+下一篇回到只读的 iOS
+查数任务，看看模型如何提出下一步，以及怎样知道该停。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#草稿已经保存ada-却没收到回复">草稿已经保存，示例助手
+却没收到回复</a></li><li class="level-1"><a href="#先分清谁发了什么">先分清谁发了什么</a></li><li class="level-1"><a href="#ada-怎样用原编号找回草稿">示例助手 怎样用原编号找回草稿</a></li><li class="level-1"><a href="#哪些编号应该变哪些不该变">哪些编号应该变，哪些不该变</a></li><li class="level-1"><a href="#想读代码请求怎样把原编号带给服务">想读代码：请求怎样把原编号带给服务</a></li><li class="level-1"><a href="#进阶为什么草稿和回执要一起保存">进阶：为什么草稿和回执要一起保存</a></li><li class="level-1"><a href="#可选练习">可选练习</a></li><li class="level-1"><a href="#前三篇分别解决了什么">前三篇分别解决了什么</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-02.html" rel="prev"><small>上一讲</small><span>第 02 篇｜上下文压缩后如何恢复任务</span></a><a href="lesson-04.html" rel="next"><small>下一讲</small><span>第 04 篇｜示例助手 什么时候该继续查，什么时候该停？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

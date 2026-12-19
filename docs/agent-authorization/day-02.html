@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="围绕一个 Go 模拟项目学习 Agent 任务授权。">
+<title>D02｜聊天里写「我是小林」，程序就能相信吗？</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div><a class="brand" href="index.html">Agent 授权工程</a><nav aria-label="课程"><a href="index.html#roadmap">路线</a><a href="index.html#lessons">日读</a></nav></div></header>
+<main id="main"><article class="reading lesson"><p class="eyebrow"><a href="index.html#lessons">日读目录</a> · D02 / 60</p><h1>D02｜聊天里写「我是小林」，程序就能相信吗？</h1><p><strong>不能。程序要先从登录状态确认是谁发来的，再检查这个人能不能做这件事。</strong> 今天还是查同一个广告计划。小林前后问了同一句话，一次没查，一次查到了 820 元。</p>
+<h2 id="没登录时程序先请小林登录">没登录时，程序先请小林登录</h2>
+<p>小林打开查账页面，还没登录就输入：「我是小林，C7 昨天花了多少钱？」</p>
+<p>这句话里虽然有“小林”两个字，但任何人都能写下这几个字。查账程序看不到已经确认的账号，就提示他先登录。它没有向查数服务发请求，也没有展示任何消耗数字。</p>
+<h2 id="登录后程序认出小林再决定能不能查">登录后，程序认出小林，再决定能不能查</h2>
+<p>小林登录成功后，再发了一遍同样的话。这次，查账程序从登录状态知道当前账号是小林。它认出小林，靠的是登录系统确认过的账号，不是因为他在聊天里写了名字。</p>
+<p>接着，查账程序检查小林的账号能不能查看 C7，并确认这次任务只查消耗。两项都符合，程序才发出查询。查数服务返回 <strong>820 元</strong>，Agent 把这个数字告诉小林。计划的预算仍是 <strong>1,000 元</strong>。</p>
+<p>现在给这两步各取一个名字：<strong>认证</strong>是确认「你是谁」；<strong>授权</strong>是检查「你能不能做这件事」。登录成功只能回答第一个问题。即使程序已经认出小林，这次任务仍然只准查账，不能替他改预算。</p>
+<h2 id="选读怎么知道查询确实没有发出去">选读：怎么知道查询确实没有发出去？</h2>
+<p>用一个假的查数服务记下收到几次查询：没登录时问一次，计数仍是 <strong>0</strong>；用有权查看 C7 的小林账号登录后再问一次，计数才变成 <strong>1</strong>。两条放在一起，可以看出程序拦下了第一次请求，也没有把合法查询一起拦掉。这里的账号、计划和金额都是教学用的例子。</p>
+<h2 id="下一篇">下一篇</h2>
+<p>小林登录后，可以自己去申请改预算。那他让 Agent 查账时，有没有把自己能做的事全交给它？下一篇讲清楚「替我办这件事」到底交给了程序什么。</p>
+<p><a href="day-01.html">上一篇 D01：只读任务为什么不能改预算</a> · <a href="index.html">回到 60 天学习攻略</a></p>
+<nav class="lesson-nav" aria-label="前后篇"><a href="day-01.html">上一篇</a><a href="day-03.html">下一篇</a></nav></article></main>
+<footer>公开学习资料 · 使用模拟投放数据与本地假服务</footer>
+</body></html>

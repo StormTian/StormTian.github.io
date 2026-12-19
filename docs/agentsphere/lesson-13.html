@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 13 篇｜比较两天的消耗，国家名单该用哪一天的？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-03.html">专题 02｜上下文与记忆</a></nav>
+<header class="reading-head"><p class="eyebrow">第 13 篇 / 共 34 篇</p><h1>第 13 篇｜比较两天的消耗，国家名单该用哪一天的？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-03.html">专题
+02｜上下文与记忆</a> · <a href="lesson-12.html">上一篇：第
+12 篇</a></p>
+<p><strong>专题 02｜上下文与记忆 · 第 13 篇 · 2026 年 11 月 28
+日</strong></p>
+<p>如果用户说「用昨天选出来的国家，比较这批国家两天的 iOS
+投放消耗」，示例助手
+就该<strong>选一次国家，两天都用这同一份名单</strong>。在下面的例子里，这样算涨了
+22 万元；每天各选一份名单会得到 32 万元，但回答的是另一个问题。</p>
+<p>上一篇说的是两天要用相同的办法算钱。这次算钱的办法不变，看看换一份国家名单，为什么也会换掉答案。仍用假想的
+示例助手 查数场景；下面的国家金额是为本篇单独编的，不沿用旧篇的分国明细。</p>
+<h1 id="查数服务先用昨天的数据选国家">查数服务先用昨天的数据选国家</h1>
+<p>11 月 28 日，用户请 示例助手 查数：「用昨天新增用户超过 200
+的国家，看看这批国家昨天比前天多花了多少。」昨天是 27 日，前天是 26
+日，两天都按北京时间划分。这里的「新增用户」是业务按事先约定的规则统计出来的人数；我们直接用已经算好的数字。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>地区</th>
+<th>26 日新增</th>
+<th>27 日新增</th>
+<th>26 日消耗（万元）</th>
+<th>27 日消耗（万元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>美国</td>
+<td>180</td>
+<td>230</td>
+<td>40</td>
+<td>62</td>
+</tr>
+<tr>
+<td>英国</td>
+<td>240</td>
+<td>190</td>
+<td>30</td>
+<td>34</td>
+</tr>
+<tr>
+<td>其他合计</td>
+<td>90</td>
+<td>100</td>
+<td>30</td>
+<td>32</td>
+</tr>
+</tbody>
+</table></div>
+<p>「其他合计」把剩余国家合成一行方便阅读。这些国家加起来也不到 200
+人，单个国家自然不会入选。实际查数时仍按国家分别判断，不把「其他」当成一个国家。</p>
+<p>模型从问题里读出两件不同的事：<strong>用 27 日的新增用户选国家，用 26
+日和 27 日的广告费做比较。</strong> 运行 示例助手
+的程序把这两件事都交给查数服务。查数服务是实际读取明细、筛选行和做加法的程序，不是写回复的模型。</p>
+<p>服务先看 27 日的新增人数。美国有 230 人，超过 200；英国有 190
+人，不入选。它得到一份只有美国的名单，接下来两天都用这份名单。</p>
+<h1 id="名单定下来再去两天的账上找这批国家">名单定下来，再去两天的账上找这批国家</h1>
+<p>服务拿着「美国」去查 26 日的广告费，得到 40 万元；再查 27 日，得到 62
+万元。相减之后，净增 <strong>22 万元</strong>。美国在 26 日只有 180
+个新增用户也没关系：用户要求它在昨天达到门槛，没有要求它两天都达到门槛。</p>
+<p>服务把实际使用的名单、选名单的日期、两期金额和报表编号交回 示例助手
+的程序。程序核对这确实是「按 27
+日选名单，两天沿用」，再交给模型写答案：「按 27 日新增超过 200
+人选出的国家只有美国。这批国家的消耗从 40 万元增至 62 万元，增加 22
+万元。」这里说的是这批国家花了多少，不是新增用户导致了花费上涨。</p>
+<h1 id="每天重选一遍会回答另一个问题">每天重选一遍，会回答另一个问题</h1>
+<p>如果服务拿 26 日的新增数据选一遍，再拿 27 日的新增数据另选一遍，26
+日只会选到英国，花了 30 万元；27 日只会选到美国，花了 62 万元。相减得
+<strong>32
+万元</strong>。减法没有错，但它比较的是两天各自达标的国家花了多少钱，不是同一批国家的变化。</p>
+<p>这种比较也有用。比如运营每天都想知道「当天达标市场总共花多少钱」，每天重选名单就合适。用户如果只说「对比新增超过
+200 的国家两天花费」，而系统没有约定默认方式，示例助手
+应问一句：「按昨天选一次名单，两天都用，还是每天分别选？」如果用户说要看所有国家，则无需按新增人数筛选；这份例子的全量变化是
+128 − 100 = 28 万元。</p>
+<p>还有一种容易被忽略的情况：名单选好了，查数服务却没拿到美国 26
+日的数据。这不等于美国那天没花钱。只有服务确认该日数据齐全且确实没有消耗，才可以记成
+0；数据缺了或当前不能查看，就先不要算差值。</p>
+<h1 id="实现选读程序先选名单后算消耗">实现选读：程序先选名单，后算消耗</h1>
+<p>下面是为本文写的 SQL 示例，不是 示例助手 源码。SQL
+是程序用来向数据库交代「查哪张表、按什么条件查」的一种语言。假设这张表已经用业务认可的方式按国家、日期统计好人数，或存的是可以直接加总的分段人数，而不是需要再次去重的用户明细。</p>
+<pre class="sql"><code>SELECT country
+FROM daily_new_users
+WHERE day = &#x27;2026-11-27&#x27;
+GROUP BY country
+HAVING sum(new_users) &gt; 200</code></pre>
+<p><code>WHERE</code> 先留下 27 日的记录；<code>GROUP BY</code>
+把同一国家的记录归到一起；<code>sum(new_users)</code>
+加出每个国家的新增总人数；<code>HAVING</code> 在加完以后，只留下超过 200
+人的国家。比如美国若有两个互不重叠的分段，分别 100 人和 130
+人，两段都没单独超过 200，但加起来是
+230，应该入选。这正是先加再筛与先筛再加的差别。<a href="https://clickhouse.com/docs/reference/statements/select/having" rel="noopener noreferrer">ClickHouse：HAVING</a></p>
+<p>这段只得到名单，还没有算钱。下一步用同一名单筛 26 日和 27
+日的消耗，再按日期求和。SQL 里的 <code>country IN (...)</code>
+意思是「只留下名单里有的国家」；也可以让服务先保存这份名单，再把它交给下一步查询。不论分一条查询还是两步，关键是<strong>两期消耗都引用同一份名单</strong>，不要在每一期重新套新增门槛。<a href="https://clickhouse.com/docs/reference/statements/in" rel="noopener noreferrer">ClickHouse：IN</a></p>
+<h1 id="进阶把选名单的依据留下来">进阶：把选名单的依据留下来</h1>
+<p>一张只写着「净增 22
+万」的报表，之后很难解释它为何与另一张不同。建议服务把选名单的日期、严格大于
+200
+的规则、实际入选的国家，以及选名单和计算消耗分别使用的数据版本随报表一并留下。重新打开旧报表时直接读取当时保存的结果；用户要求刷新时，才用新数据算一份，并明确这是新结果。只有日期，没有当时的数据或保存下来的报告，不能保证复现同一个数字。</p>
+<p>给 示例助手
+加回归测试时，用假查数服务就能分出几条路径：固定昨天名单得到美国和
++22；每日各选得到英国对美国和 +32；恰好 200
+不入选；固定名单里有一天缺数据，不输出差值。对固定名单这条路径，还要检查写答案的模型实际收到的名单与选用日期，而不是只检查最终文案是否碰巧出现「22」。</p>
+<p>这一篇让 示例助手
+能解释「比较的是哪批国家」。下一篇把注意力从报表转到资料：当共享说明和个人记忆都提到一个规则时，示例助手
+该用哪份来回答？</p>
+<h1 id="选做练习">选做练习</h1>
+<p>假设昨天英国的新增人数后来从 190 补到
+201，两天的广告费都没有改。用户要求按新数据重算，和直接打开旧报表，会看到什么？</p>
+<p><strong>答案：</strong>
+重算时，昨天美国和英国都达标，两天都用这份新名单，变化是 (62 + 34) − (40
++ 30) = <strong>26 万元</strong>。打开旧报表仍是 <strong>22
+万元</strong>，因为当时名单只有美国。变的是选进来的人群范围，不是广告费。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#查数服务先用昨天的数据选国家">查数服务先用昨天的数据选国家</a></li><li class="level-1"><a href="#名单定下来再去两天的账上找这批国家">名单定下来，再去两天的账上找这批国家</a></li><li class="level-1"><a href="#每天重选一遍会回答另一个问题">每天重选一遍，会回答另一个问题</a></li><li class="level-1"><a href="#实现选读程序先选名单后算消耗">实现选读：程序先选名单，后算消耗</a></li><li class="level-1"><a href="#进阶把选名单的依据留下来">进阶：把选名单的依据留下来</a></li><li class="level-1"><a href="#选做练习">选做练习</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-12.html" rel="prev"><small>上一讲</small><span>第 12 篇｜两张报表都没错，为什么不能直接相减？</span></a><a href="lesson-14.html" rel="next"><small>下一讲</small><span>第 14 篇｜个人笔记和团队规则不一样，示例助手 听谁的？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

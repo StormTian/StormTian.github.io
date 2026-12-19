@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 31 篇｜关掉新版后，怎么确认试用的人真的切回去了？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-06.html">专题 05｜发布与治理</a></nav>
+<header class="reading-head"><p class="eyebrow">第 31 篇 / 共 34 篇</p><h1>第 31 篇｜关掉新版后，怎么确认试用的人真的切回去了？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">AgentSphere
+总目录</a> · <a href="topic-06.html">专题
+05｜发布与治理</a> · <a href="lesson-30.html">上一篇：怎样验证试用者和普通用户用的是不同版本？</a></p>
+<p><strong>专题 05｜发布与治理 · 第 3 讲 · 2026 年 12 月 16
+日</strong></p>
+<p><strong>关掉新版后，让原来的试用者小林再问一次，核对 示例助手
+实际用的说明、比较日期和金额。</strong>
+上一篇里，小林试用新版，拿到的是「比上周同一天多花了 36
+万元」。切回旧版后，他这次应该拿到「比前天多花了 33
+万元」。后台显示「已关闭」，只能说明切回指令已发出。</p>
+<h1 id="切回之前先说清要回到哪里">切回之前，先说清要回到哪里</h1>
+<p>团队在试用中发现，「昨天多花了多少」原来是跟前天比。改成跟上周同一天比后，小林如果没看仔细，就容易把两个数字当成同一口径。团队决定暂停新版，先让小林用回原来的比较方式。把正在使用的版本切回此前已经验过的一版，就叫<strong>回滚</strong>。</p>
+<p>这次不用换程序包：旧说明 S1 和新说明 S2
+本来就能在同一份程序里选用。团队要切回的是「处理新请求时用
+S1」；原有查数权限不变，小林仍能查同一份报表。已经发给小林的 36
+万回答也不会被开关改写，它是当时按 S2 算出的历史记录。</p>
+<h1 id="用同一个人同一份数据再问一次">用同一个人、同一份数据，再问一次</h1>
+<p>团队固定测试报表：昨天 134 万元，前天 101 万元，上一周同一天 98
+万元。点完关闭，先让小林发一条<strong>新的</strong>「昨天多花了多少？」。这次问题和数据都没变，变的只有他应该使用的说明。</p>
+<ol>
+<li><strong>后台记录「试用关闭」</strong>。这是团队希望从现在起采用的规则。</li>
+<li><strong>示例助手 处理小林的新请求时选中
+S1</strong>。处理记录写下这次请求编号和实际选择。</li>
+<li><strong>查数按 S1 比较前天</strong>。用 134 减 101，答「比前天多花了
+33 万元」。如果程序直接取了以前算好的结果，就核对那份结果确实是按
+S1、前天和这份数据算的。</li>
+</ol>
+<p>小周可以再问一次，确认普通用户的结果没变。可只测小周不够：他切换前就是
+S1，答对 33 万并不能说明曾经走 S2 的小林也切回了。</p>
+<h1 id="仍收到-36-万时从哪一步找">仍收到 36 万时，从哪一步找</h1>
+<p>假设小林重新问过，看到的还是 36
+万。先看这次请求自己的处理记录，不拿上一条历史回复当作新证据。</p>
+<ul>
+<li><strong>实际选的还是 S2。</strong>
+接到请求的那份程序可能还没读到最新设置。开关保存成功和每份运行中的程序读到新值，是先后两件事。先查哪个处理程序还在按旧设置分流。</li>
+<li><strong>选中了 S1，交付的答案却来自 S2。</strong>
+可能是程序为了省时间，直接取出小林上次的答案，又没核对那份答案的比较规则。保留试用时留下的旧结果来复测；若先把它清掉，就看不出这条路径有没有问题。</li>
+</ul>
+<p>还有一种情况：程序选中了
+S1，但旧说明文件取不到。这时先报告无法确认切回，不能默默用 S2 报出 36
+万，也不能因为一时答不出来，就记成「回滚验证通过」。</p>
+<h1 id="验到哪一步就报告到哪一步">验到哪一步，就报告到哪一步</h1>
+<p>在这次虚构练习里，用一条请求编号串起「选了
+S1」「实际结果按前天算」「回复 33
+万元」，就能确认<strong>小林的这次新请求</strong>已经切回。若线上有多份程序接单，一次通过不能证明所有入口都已切回。先确认要覆盖哪些入口或用户，再把已验证和未验证的范围写清楚。</p>
+<p>也别把切换前已开始的任务算进新请求。一个旧任务可能已经取到了 S2
+的数据，关开关并不自动取消、改写或重跑它。这个例子只验证切换后接到的新请求；旧任务要不要继续，需要另定规则。</p>
+<h1 id="进阶把回滚验收写成可以重复的检查">进阶：把回滚验收写成可以重复的检查</h1>
+<p>下面是教学伪代码，不是 示例助手
+源码。关键是按同一次请求，把选择、结果来源和实际回答一起核对。</p>
+<pre class="text"><code>关闭小林的 S2 试用
+请求 = 小林重新问「昨天多花了多少？」
+记录 = 按请求编号查处理记录
+
+如果记录缺失：
+    标记为「未确认」
+否则如果实际选择为 S1，且答案确实按 S1 比较前天，
+       且回复说「比前天多花了 33 万元」：
+    确认这次请求切回
+否则：
+    保留记录，按选择、查数或已存答案的来源排查</code></pre>
+<p>可以先在假服务里验三次：正常切回应通过；故意让一份程序没读到新设置，不应通过；让程序选对
+S1 却交付上次的 S2
+答案，也不应通过。三次都查请求记录，别只看开关。若没有可靠记录，结论是未确认，不用补猜。</p>
+<p><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#deployment-status" rel="noopener noreferrer">Kubernetes
+的部署文档</a>也把期望状态和部署进度分开，但它看的主要是管理范围内的程序副本。这个例子程序包没换，因此即使部署状态正常，仍要用一次真实走过应用的测试请求，证明实际比较规则切回了。全文为教学推演，没有测试真实
+示例助手。</p>
+<h1 id="下一篇">下一篇</h1>
+<p>今天，示例助手
+的试用有了一个可以核对的退出路径：从关闭设置，到原试用者重新拿到旧规则的正确答案。下一篇把发布清单、验收记录、试用结果和切回结果放到一起，看看交接时怎样让接手人一眼知道现在跑哪版、谁验过、证据在哪。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#切回之前先说清要回到哪里">切回之前，先说清要回到哪里</a></li><li class="level-1"><a href="#用同一个人同一份数据再问一次">用同一个人、同一份数据，再问一次</a></li><li class="level-1"><a href="#仍收到-36-万时从哪一步找">仍收到 36 万时，从哪一步找</a></li><li class="level-1"><a href="#验到哪一步就报告到哪一步">验到哪一步，就报告到哪一步</a></li><li class="level-1"><a href="#进阶把回滚验收写成可以重复的检查">进阶：把回滚验收写成可以重复的检查</a></li><li class="level-1"><a href="#下一篇">下一篇</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-30.html" rel="prev"><small>上一讲</small><span>第 30 篇｜只给小林开新版，怎么证明小周还在用旧版？</span></a><a href="lesson-32.html" rel="next"><small>下一讲</small><span>第 32 篇｜预览链接没变，产品验收的还是原来那一版吗？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

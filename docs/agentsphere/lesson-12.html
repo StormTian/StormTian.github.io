@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 12 篇｜两张报表都没错，为什么不能直接相减？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-03.html">专题 02｜上下文与记忆</a></nav>
+<header class="reading-head"><p class="eyebrow">第 12 篇 / 共 34 篇</p><h1>第 12 篇｜两张报表都没错，为什么不能直接相减？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-03.html">专题
+02｜上下文与记忆</a> · <a href="lesson-11.html">上一篇：第
+11 篇</a></p>
+<p><strong>专题 02｜上下文与记忆 · 第 12 篇 · 2026 年 11 月 27
+日</strong></p>
+<p>昨天的报表写着 134 万元，对照日写着 100 万元。示例助手 不能直接说涨了 34
+万元：134 万元算进了平台赠送的广告额度，100
+万元没有。<strong>要算涨了多少，先确认两份报表都查对了范围，再用同一套规则算两天。</strong></p>
+<p>上一篇，示例助手
+已经能用编号找回算账时用的完整报表。这一篇接着看：报表找对了，里面的数字也都算对了，为什么还是不能一起用？下面都是教学用的
+iOS 投放数据。</p>
+<h1 id="查数服务按它拿到的规则算账">查数服务按它拿到的规则算账</h1>
+<p>11 月 27 日，用户问 示例助手：「昨天 iOS
+投放比前天多消耗了多少钱？所有国家都算。」这里的昨天是 11 月 26
+日，前天是 11 月 25
+日，都按北京时间从零点算到次日零点，金额用人民币。</p>
+<p>模型可以从这句话里提取三样东西：要看的数是「投放消耗」，范围是
+iOS、所有国家，要对照的是 25 日和 26 日。运行 示例助手
+的程序收到这些条件后，交给查数服务。查数服务就是实际从业务明细里取钱数、做加法的程序。至于赠送额度算不算消耗，由查数服务使用的规则决定，不由模型临时猜。</p>
+<p>25 日，用户实际付了 100 万元广告费，另外用了平台赠送的 1
+万元广告额度。26 日，实际付了 128 万元，另外用了赠送额度 6
+万元。假设业务在这两天之间换了计算办法，报表的列名仍然都叫「消耗」：</p>
+<ul>
+<li><p><strong>旧规则只算实际付的钱。</strong> 25 日存下来的旧报表写 100
+万元。</p></li>
+<li><p><strong>新规则把已经用掉的赠送额度也算进去。</strong> 26
+日的新报表写 134 万元，也就是 128 加 6。</p></li>
+</ul>
+<p>「<strong>口径</strong>」就是一个数字怎么算的。在这里，口径只差一件事：算不算赠送额度。100
+和 134 都可能算对，但 134 减
+100，把新表多算进来的一项也当成了上涨。报表没坏，错的是把两套规则算出的数拿来作比较。</p>
+<h1 id="ada-先核对查的是不是用户要的两份数据">示例助手
+先核对查的是不是用户要的两份数据</h1>
+<p>查数服务不要只回「100 万」「134
+万」。它应把实际查到的日期、平台、国家范围、币种、数据是否齐全和计算规则版本一起返回。规则版本就像给每一种算法起个编号：示例里只算实付的是
+<code>v1</code>，实付加赠送的是
+<code>v2</code>。编号应来自服务实际使用的那套规则，不能把请求里的编号照抄一遍就算确认。</p>
+<p>负责接收结果的 示例助手 程序拿每张表和原问题逐一核对：对照表必须是 25
+日，本期表必须是 26
+日；两张都要是北京时间、人民币、iOS、全量国家，且数据齐全。即使两张表都标着
+<code>v2</code>，如果它们只查了美国，也只能回答美国的变化，不能回答所有国家。两张表互相一致，跟两张表都符合用户要求，是两件事。</p>
+<p>程序接着检查计算规则。25 日是 <code>v1</code>，26 日是
+<code>v2</code>，因此不把它们作为一组可比较的数字交给模型。程序也不能靠报表编号来猜计算规则：编号能帮它找到当时那份表，规则版本才告诉它表里这个数怎么算出来的。</p>
+<h1 id="查数服务按同一套规则重算ada-才给差值">查数服务按同一套规则重算，示例助手
+才给差值</h1>
+<p>如果用户想看实付广告费，就让服务按旧规则取回两天的结果：25 日 100
+万元，26 日 128 万元，净增 <strong>28
+万元</strong>。如果用户想看实付加赠送额度，就用新规则算两天：25 日 101
+万元，26 日 134 万元，净增 <strong>33
+万元</strong>。两个差值都对，只是回答了不同的问题。把元换成万元只是换了显示单位；把赠送额度算进去才是换了规则。</p>
+<p>假如用户没指定算法，而业务已经明确「消耗」默认按新规则，示例助手
+可以按新规则重算，并在回答中写明「含已使用的赠送额度」。如果业务没有明确默认值，而
+28 和 33
+会影响用户后续判断，就问一句「你想看实际付的钱，还是也把平台赠送额度算进去？」不要默默从两个差值里挑一个。</p>
+<p>重算需要有权限，也需要拿得到旧明细。若旧系统只剩 25
+日实付总额，找不到那天用了多少赠送额度，示例助手
+不能把缺失值当成零。它可以说：「25
+日缺少赠送额度记录，目前算不出含赠送额度的涨幅。」如果两期实付另有完整记录，可以把实付的变化作为单独结果交代清楚。</p>
+<h1 id="源码选读计算规则从哪里来">源码选读：计算规则从哪里来</h1>
+<p><a href="https://github.com/dbt-labs/metricflow/blob/v0.214.0/metricflow/engine/metricflow_engine.py#L441-L484" rel="noopener noreferrer">MetricFlow
+v0.214.0 的初始化代码</a> 给了一个参考。MetricFlow
+是根据事先写好的指标定义来处理查询的开源工具。指标定义就是「消耗」「新增用户」这类数字的计算说明。下面这行位于
+<code>MetricFlowEngine.__init__</code>，也就是创建查询引擎时运行的函数：</p>
+<pre class="python"><code>self._semantic_manifest_lookup = semantic_manifest_lookup</code></pre>
+<p>右边传进来的是用来查指标定义的对象。左边把它存进查询引擎，供后续代码使用。同一段源码下面，创建默认的查询解析器时也传入了它。查询解析器负责把请求中的指标名称等条件读成程序能处理的形式。你不需要懂
+Python：这行代码做的是「把查询用的规则目录留在查询引擎里」，不是「从一段聊天里猜公式」。</p>
+<p>这段源码只说明规则从哪里进入查询。让服务回传<strong>实际使用的规则版本</strong>，再让
+示例助手 核对日期和范围后决定能不能比较，是上面这个示例的设计，不是
+MetricFlow 已经替 示例助手 实现的功能。</p>
+<h1 id="进阶把能不能相减写成可测试的条件">进阶：把「能不能相减」写成可测试的条件</h1>
+<p>可以先用一份假查数服务做验证，不用接真实数据。把程序的检查放在写答案的模型之前，失败时给出具体原因，例如「对照日查错了」，而不只是「报表无效」。失败时检查的是模型<strong>实际收到的输入</strong>：可以带上失败原因，不能把错误相减的结果放进去再指望模型不引用。</p>
+<ul>
+<li><p>两张全量报表都算实付：应通过，输出 28 万元。</p></li>
+<li><p>旧规则的 100 万元配新规则的 134 万元：应拦下，不输出 34
+万元。按新规则重算两天后，应输出 33 万元。</p></li>
+<li><p>两张表都是美国、任一张缺数据，或两天被放反：分别拒绝，并指出是范围、完整性还是日期的问题。</p></li>
+</ul>
+<p>如果用户经常比较两天，查数服务可以提供一次查两期的功能，让两期使用同一份规则，省掉来回拼两份报表。代价是要改查数服务，而且服务仍要告诉
+示例助手
+每期实际查了什么；两期一起跑，也可能一起查错范围。暂时不能改服务时，可以先保留现有两次查询，让
+示例助手 检查每份结果，只在必要且可行时重查。</p>
+<p>现在，示例助手
+不只知道去哪里找完整报表，也知道哪两份报表能拿来回答同一个问题。下一篇继续看另一种容易误读的数字：规则没换，但两天进报表的国家名单变了。</p>
+<h1 id="选做练习">选做练习</h1>
+<p>25 日和 26
+日的报表都按新规则计算，但两张都只查了美国。用户问的是所有国家，示例助手
+能直接给出涨幅吗？</p>
+<p><strong>答案：</strong>
+不能。两份美国报表可以用来算美国的变化，但不是用户要的全量。应先查全量；还查不到时，只能明确说明已有结果只覆盖美国。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#查数服务按它拿到的规则算账">查数服务按它拿到的规则算账</a></li><li class="level-1"><a href="#ada-先核对查的是不是用户要的两份数据">示例助手
+先核对查的是不是用户要的两份数据</a></li><li class="level-1"><a href="#查数服务按同一套规则重算ada-才给差值">查数服务按同一套规则重算，示例助手
+才给差值</a></li><li class="level-1"><a href="#源码选读计算规则从哪里来">源码选读：计算规则从哪里来</a></li><li class="level-1"><a href="#进阶把能不能相减写成可测试的条件">进阶：把「能不能相减」写成可测试的条件</a></li><li class="level-1"><a href="#选做练习">选做练习</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-11.html" rel="prev"><small>上一讲</small><span>第 11 篇｜报表有几千行，示例助手 应该给模型看什么？</span></a><a href="lesson-13.html" rel="next"><small>下一讲</small><span>第 13 篇｜比较两天的消耗，国家名单该用哪一天的？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

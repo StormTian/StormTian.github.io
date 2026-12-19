@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="围绕一个 Go 模拟项目学习 Agent 任务授权。">
+<title>D08｜助手说「查 C7」，查数工具实际收到什么？</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div><a class="brand" href="index.html">Agent 授权工程</a><nav aria-label="课程"><a href="index.html#roadmap">路线</a><a href="index.html#lessons">日读</a></nav></div></header>
+<main id="main"><article class="reading lesson"><p class="eyebrow"><a href="index.html#lessons">日读目录</a> · D08 / 60</p><h1>D08｜助手说「查 C7」，查数工具实际收到什么？</h1><p>小林问「C7 昨天花了多少？」助手不需要把整段聊天交给查数工具。<strong>它先提出一个明确动作，填好要查的计划和日期；程序确认这件事允许查，才把请求发出去。</strong> 这样，工具收到的是一张填好的单子，不用自己猜小林想做什么。</p>
+<h2 id="先把一句话变成一张单子">先把一句话变成一张单子</h2>
+<p>沿用上一讲。程序把这次查数记为任务 A。A 可以查 C7 的消耗，不能交调预算的申请。</p>
+<p>助手看到「C7 昨天花了多少」，提出：用「查消耗」工具，计划填 C7，日期填昨天。实际发送前，程序把「昨天」按报表规定的时区换成一个确定日期。比如在合成案例里，今天是北京时间 12 月 18 日，就填 2026 年 12 月 17 日。这样，哪怕请求跨到午夜才处理，工具也不会重新猜「昨天」指哪天。</p>
+<p>这张单子有两部分：<strong>工具名</strong>说要做什么，<strong>参数</strong>是它要用的数据，比如计划 C7 和日期。程序从自己保存的执行记录认出这是任务 A；不会因为助手又说了另一个任务号，就改变这张单子归属。</p>
+<h2 id="工具还没收到程序先做两项检查">工具还没收到，程序先做两项检查</h2>
+<p>第一项看单子能不能读。计划和日期都填了吗？日期是不是工具能用的格式？如果只有「查 C7」没填日期，程序会先补清楚，不让查数工具随便猜一天。</p>
+<p>第二项看这次能不能做。现在办的是 A，单子写着「查消耗、查 C7」，正好符合 A 的范围。两项检查都通过，程序才发出请求。查数工具只按单子查 C7 在 12 月 17 日的消耗，返回 <strong>820 元</strong>。助手拿到结果后，用小林听得懂的话回答。</p>
+<p>从头到尾有三个不同的动作：助手<strong>提出</strong>查 C7，程序<strong>送出</strong>查数请求，工具<strong>查到</strong> 820 元。日志里有第一条，不代表后两条已经发生。</p>
+<h2 id="同一份单子填得再好a-也不能代交">同一份单子填得再好，A 也不能代交</h2>
+<p>把单子换成「提交预算调整申请，C7，1,100 元」。工具名和金额都填对了。可如果程序从执行记录认出当前是 A，结果就是：<strong>单子格式正确，但不允许发送。</strong> 审批系统不会收到申请，查数任务仍可继续做它获准的查询。</p>
+<p>同一份单子从 B 发出则不同。B 是小林确认过的代交任务。程序核对确认记录允许提交这份申请后，才把它送给审批系统。对方收下，状态是「待审批」，预算仍是 <strong>1,000 元</strong>。B 允许代交，不等于允许改预算。</p>
+<p>如果 B 把金额填成「调高一点」，那是另外一种失败：该填数字的地方没有数字。程序不该把「填得不对」说成「小林没权限」，也不替小林猜一个金额。</p>
+<h2 id="选读工具到底收到什么">选读：工具到底收到什么？</h2>
+<p><strong>MCP</strong> 可以理解为客户端和工具服务约定的一种通信方式。<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#calling-tools">官方工具规范（2026-07-28）</a>把调用名写在 <code>params.name</code>，参数写在 <code>params.arguments</code>。下一段是按该结构编的教学请求，不是系统日志，也不是规范原例。它在本教程里由程序检查通过之后才发出。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;jsonrpc&quot;</span><span class="fu">:</span> <span class="st">&quot;2.0&quot;</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">8</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;method&quot;</span><span class="fu">:</span> <span class="st">&quot;tools/call&quot;</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;params&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;query_spend&quot;</span><span class="fu">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;arguments&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;campaign&quot;</span><span class="fu">:</span> <span class="st">&quot;C7&quot;</span><span class="fu">,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;date&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-17&quot;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>method</code> 表示「调用工具」；<code>name</code> 指定查消耗；<code>arguments</code> 给出查询条件。<code>id</code> 帮客户端认出哪条回复对应哪次请求，它<strong>不是</strong>任务号，也不是授权。这里展示的是调用正文；真实服务如何确认来访身份、以及是否允许读取的规则，不能由这段 JSON 自己证明。</p>
+<p>想把故事变成一个验收，用假服务分别记「查数」「提交申请」「写预算」三个次数。单独送一次 A 的查数，预期查一次并返回 820；从 A 提出有效调价申请，预期三个次数都不增加；从 B 提出同一申请，预期只增加一次提交；给 B 一个无效金额，预期不提交。四种情况下都没有预算写入。这是预期结果，不是 Go、MCP 或真实系统的测试报告。</p>
+<p>下一篇接着看：请求确实送到了工具服务，它怎么知道打来的是谁，以及这个凭证究竟给谁用？</p>
+<p><a href="day-07.html">上一篇 D07：同一个助手同时办两件事，这一步算哪一件？</a> · <a href="index.html">回到 60 天学习攻略</a></p>
+<nav class="lesson-nav" aria-label="前后篇"><a href="day-07.html">上一篇</a><a href="index.html#lessons">回目录</a></nav></article></main>
+<footer>公开学习资料 · 使用模拟投放数据与本地假服务</footer>
+</body></html>

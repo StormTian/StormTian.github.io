@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 17 篇｜Skill 写着用建草稿工具，示例助手 就能建吗？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-04.html">专题 03｜工具、Skill 与安全边界</a></nav>
+<header class="reading-head"><p class="eyebrow">第 17 篇 / 共 34 篇</p><h1>第 17 篇｜Skill 写着用建草稿工具，示例助手 就能建吗？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-04.html">专题
+03｜工具、Skill 与安全边界</a> · <a href="lesson-16.html">上一篇：第
+16 篇</a></p>
+<p><strong>专题 03｜工具、Skill 与安全边界 · 第 2 讲 · 2026 年 12 月 2
+日</strong></p>
+<p>Skill 写着「用建草稿工具」，示例助手
+也不能因此替用户建草稿。<strong>操作说明教 示例助手
+怎么做；能不能做，还是由程序按这个人、这个动作和这个账户来检查。</strong></p>
+<p>上一讲，小周能看测试账户 A 的报表，但不能在 A
+建草稿。这次他还是说：「把报表里的变化写进 A
+的待审核草稿，先别发布。」唯一新增的东西是一份团队操作说明。下面重跑这个虚构例子，不沿用上次已经创建的草稿。</p>
+<h1 id="ada-先翻开操作说明">示例助手 先翻开操作说明</h1>
+<p>团队把反复使用的做法写在一份文件里：「读报表里的合计，写一段简短说明；用户明确要求建草稿时，再尝试建一份待审核草稿。」这种可以在任务需要时交给模型看的操作说明，就是这里说的
+<strong>Skill</strong>。它像交给新同事的一页工作手册：告诉你先查什么、怎么写、用哪个按钮，但手册上印着按钮名字，并不会改变你的账号权限。</p>
+<p>模型拿到说明后，先提议读取报表 <code>R-15</code>。示例助手
+的程序用小周已经登录的身份检查。他能读 A
+的报表，于是查数服务返回结果：11 月 25 日 101 万元，26 日 134 万元，增加
+33
+万元。这份报表把已用掉的赠送额度算在消耗里，光靠这份报表看不出为什么涨。模型用这些数字写好一段说明，没有添加原因或预算建议。</p>
+<h1 id="小周能拿到说明但拿不到草稿编号">小周能拿到说明，但拿不到草稿编号</h1>
+<p>模型接下来想把说明放进 A
+的草稿。这一步需要建草稿工具，也就是投放系统提供的一个现成操作。示例助手
+的程序再次查小周的权限：他可以读这份报表，但不能在 A
+创建草稿。程序在发请求之前就停下，投放系统一次建草稿请求也没有收到。</p>
+<p>这时 示例助手 仍能完成已经被允许的部分，把文字直接交给小周：「消耗从 101
+万元升到 134 万元，增加 33 万元。这份报表不足以解释上涨原因。你没有在 A
+创建草稿的权限，本次没有建草稿。」如果工作约定规定正文不能另行交付，就只说明哪一步没完成。在这个例子里，小周既有报表阅读权限，任务也允许把说明发回给他。</p>
+<p>如果由小林登录、给出同样的指令，示例助手
+读的还是同一份操作说明。区别是程序查到小林可以在 A
+建草稿，于是投放系统收到一次请求，保存一份待审核草稿并返回编号。小林把目标改成
+B 时，程序又要按 B 检查；他没有 B
+的权限，这次不会创建。<strong>换一份说明不会改变三种结果，换一个人或账户才可能改变。</strong></p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>🧩</p>
+<p><strong>先读说明：</strong>
+知道要先读报表，再写说明，最后才可能建草稿。</p>
+<p><strong>再查每一步：</strong> 能读 A 的报表，不代表能在 A
+建草稿；能在 A 建，也不代表能在 B 建。</p>
+<p><strong>按实际结果答复：</strong>
+被拒就说明没建；收到业务系统返回的草稿编号，才说建成了。</p>
+</div>
+<h1 id="说明只列了建草稿工具读报表还能用吗">说明只列了建草稿工具，读报表还能用吗</h1>
+<p>团队为了省事，在说明顶部加了一格，填了建草稿工具名。有的框架把这格叫
+<code>allowed-tools</code>。看到这个名字，很容易把它当成一份「只有这些工具可以用」的名单。如果
+示例助手
+的程序真的只留下名单里的工具，小周或小林就可能连第一步都做不了：他们原本能读报表，启用这份说明后，模型反而找不到读报表的工具。</p>
+<p>在本文的设计里，把这格当成说明附带的信息，不拿它改用户权限，也不拿它偷偷删除本来可用、而任务又需要的工具。<strong>工具展示给模型看，和程序允许一次实际调用，是两条判断。</strong>
+为了让模型容易选对，可以少展示不相关的工具，但要确认当前任务必要的前置工具还在。就算模型还是提出了没有授权的调用，执行前的检查也要拦住。</p>
+<p>这不是给所有框架规定同一种行为。框架如果明确把这格当成工具范围，就要把本流程需要的读报表操作也写进去，或者把流程分成清楚的读、写两段；即便如此，实际权限仍要单独检查。如果某个框架可以靠这格省掉一次操作弹窗，那也只是这一步不再询问，不能据此认定投放系统同意对
+A 写入。</p>
+<h1 id="实现选读看-deerflow-的测试怎么区分这两件事">实现选读：看
+DeerFlow 的测试怎么区分这两件事</h1>
+<p><a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/backend/tests/test_skill_tool_authority.py#L198-L301" rel="noopener noreferrer">DeerFlow
+v2.2.0 的测试文件 <code>test_skill_tool_authority.py</code></a>
+用的是解析文件和写文件，不是投放。把「解析报表文件」对应到本篇的读报表，把「写文件」对应到建草稿，就能跟上它的两项检查。</p>
+<p>第一项测试叫
+<code>test_active_skill_allowed_tools_does_not_remove_authorized_tools</code>。启用
+Skill
+后，测试让模拟模型提出解析文件的请求，并检查已经获准的解析工具仍然能被调用。下面两行是该测试的原文摘录：</p>
+<pre class="python"><code>assert _PARSE_CALLS == [&quot;report.pdf&quot;]
+assert _WRITE_CALLS == []</code></pre>
+<p><code>assert</code>
+是测试里的「必须满足，否则这次测试失败」。第一行检查解析函数收到恰好一个文件名，说明读操作真的执行了。第二行检查写入调用记录是空的，说明这条只读路径没有意外动到写操作。光凭这两行还不能证明写入请求会被拒，因为这个测试没有要求它写。</p>
+<p>第二项测试
+<code>test_allowed_tools_metadata_cannot_grant_rbac_denied_tool</code>
+补上这个区别：Skill 写着可用
+<code>write_file</code>，模拟模型也确实提出写入；但规则不让访客写。测试检查写函数调用次数仍为零，并检查程序返回了拒绝。这里用的是测试中的假工具，不是投放服务的线上验证。它值得借鉴的是<strong>把“该留下的读工具仍在”和“该拦住的写请求没发出”分成两个测试</strong>，不是照抄某个字段名。</p>
+<h1 id="给-ada-加两条小回归测试">给 示例助手 加两条小回归测试</h1>
+<p>先用同一份模拟报表、同一个人，只切换「启用说明」这个条件。小周在启用前后都应该读到同样的
+33 万元；开启后即使模型明确提出建
+A，投放服务收到的写请求仍须为零。这样能区分「模型碰巧没提议写」和「模型提议了，但程序拦住了」。</p>
+<p>再让小林各跑一遍 A 和 B。A
+应该收到一次建草稿请求，返回一份待审核草稿；B
+应该收到零次。测试直接看业务系统接到的请求与保存的数据，不靠最后一句聊天回复判断。做这些测试不需要重写整个工具目录，先把检查放在实际调用的入口，再用这三种结果守住它。</p>
+<p>今天加上的能力是：示例助手
+可以按团队的说明办事，又不会因为读了说明而多拿权限或少掉必要的读工具。下一篇接着看：团队改了说明后，怎样确认
+示例助手 上次读到的是哪一版？</p>
+<p><strong>选做题。</strong> 小周只需要 示例助手
+把报表写成聊天里的文字，Skill 顶部只列了建草稿工具。示例助手
+要求小周先开通建草稿权限才肯读报表，这样对吗？<strong>不对。</strong>
+这次用户没要求建草稿；读报表足够，只检查读报表所需的权限。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#ada-先翻开操作说明">示例助手 先翻开操作说明</a></li><li class="level-1"><a href="#小周能拿到说明但拿不到草稿编号">小周能拿到说明，但拿不到草稿编号</a></li><li class="level-1"><a href="#说明只列了建草稿工具读报表还能用吗">说明只列了建草稿工具，读报表还能用吗</a></li><li class="level-1"><a href="#实现选读看-deerflow-的测试怎么区分这两件事">实现选读：看
+DeerFlow 的测试怎么区分这两件事</a></li><li class="level-1"><a href="#给-ada-加两条小回归测试">给 示例助手 加两条小回归测试</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-16.html" rel="prev"><small>上一讲</small><span>第 16 篇｜示例助手 知道怎么建草稿，这次就能建吗？</span></a><a href="lesson-18.html" rel="next"><small>下一讲</small><span>第 18 篇｜团队改了 Skill，示例助手 上次读的是哪一版？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

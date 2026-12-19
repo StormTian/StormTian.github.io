@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="三家模型 API、KV Cache 工程和实验讲稿"><title>先把 KV cache 讲清楚 · KV Cache 工程拆解</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html">KV CACHE <span>工程拆解</span></a><a href="index.html#lab">前缀演练</a></header><div class="layout"><aside><nav aria-label="课程目录"><a href="01-basics.html" aria-current="page"><small>01</small> 先把 KV cache 讲清楚</a><a href="02-providers.html"><small>02</small> OpenAI / Anthropic / Google</a><a href="03-algorithms.html"><small>03</small> 四层实现怎么选</a><a href="04-agent-design.html"><small>04</small> 权限、产物与成本</a><a href="05-lab.html"><small>05</small> 实验与 25 分钟讲稿</a></nav></aside><main id="main"><article><p class="kicker">讲解手册 / 第 01 章</p><h1 id="一次推理怎么省掉前缀计算">一次推理怎么省掉前缀计算？</h1>
+<p><strong>结论：缓存的是模型读过前缀之后留下的中间状态，不是上一次答案。共同前缀只是上限，真正能复用多少，还要看它以前是否写入、仍然可用、又是否能被此次请求找到。</strong></p>
+<h2 id="先看这两次请求">先看这两次请求</h2>
+<p>假设一套客服助手每次都要读同一份 8,000 token 的手册。第一次问退款，第二次问保修。把固定说明和手册放在前面，两次都先读同样的上下文。如果第一次缓存成功，第二次有机会跳过这 8,000 token 对应的部分预填充计算，再接着读新问题。若两次把不同的时间戳放在手册前，虽然手册一字未改，它已不处在共同前缀中。用相同 JSON 字符串不是目标：真正参与比较的是服务渲染的模型输入，含角色边界、工具、图片处理、隐藏内容及影响输入的设置。</p>
+<pre class="text"><code>A： [稳定角色][稳定工具][手册 v3] [退款？]
+B： [稳定角色][稳定工具][手册 v3] [保修？]
+     └────── 理论最长公共前缀 ──────┘
+C： [稳定角色][改版工具][手册 v3] [保修？]
+     └─实际相同部分更早结束；不能从手册接着拼起来</code></pre>
+<h2 id="qkv-分别干什么">Q、K、V 分别干什么？</h2>
+<p>在常见的因果 Transformer 里，每层把当前位置的表示投影为 Q、K、V。可以先把 Q 理解为「我要找什么」，K 理解为「拿什么和我比较」，V 理解为「取回什么信息」。因果遮罩让前面的 token 看不到后来追加的 token，因此同模型、同前文、同位置等条件下，前缀各层的 K/V 状态可以继续用。新的 token 仍需要计算自己的 Q/K/V，并且注意力仍可能读取过去的 K/V。KV 命中省的是重算，不是绕过上下文窗口，也不是保证解码每秒 token 变多。输出仍需生成；采样也不会因为用了缓存就变成确定性。</p>
+<ul>
+<li><strong>Prefill，预填充：</strong> 把输入读一遍，得到各层 KV；通常影响首 token 时间 TTFT。</li>
+<li><strong>Decode，解码：</strong> 逐步生成并追加新的 KV；长上下文仍可能受读取 KV 的带宽和显存压力限制。</li>
+<li><strong>单次 KV cache：</strong> 同一次生成不必反复计算已经读过的内容。</li>
+<li><strong>跨请求 prefix cache：</strong> 后续请求找到可用的旧前缀 KV，才复用；命中通常可在 usage 里看到，不能凭延迟反推算法。</li>
+<li><strong>结果缓存 / 会话 / 产物：</strong> 回答文本、聊天历史、业务附件各有存储与权限，不等于 KV。</li>
+</ul>
+<h2 id="用四步说清最长">用四步说清「最长」</h2>
+<ol type="1">
+<li>先比较渲染后的输入，从第一页往后找第一个不同位置，得到理论共同前缀长度 L。</li>
+<li>在 L 之内找合格的缓存边界：可能是消息、内容块、定长页，或一个命名对象的末尾。</li>
+<li>排除没写过、过期、不可访问、落在别处或格式不兼容的缓存。示例：L 为 6,100，之前只写入 4,096 与 8,192 两处，那么最多拿到 4,096；连 4,096 也失效，就从头算。</li>
+<li>命中后仅对需要的尾部做预填充。具体引擎可能重算最后一个 token 以取得 logits，或者因为匹配粒度、调度、计费口径而少报或少复用。</li>
+</ol>
+<p><strong>「缓存头」有三个容易混的意思：</strong> 本站主讲输入前缀如何排，不是 HTTP Header；OpenAI 的 key、Claude 的断点、Gemini 的缓存名称是请求字段。模型里的 KV head 则是张量维度：MHA 的 KV head 通常等于查询 head；GQA 让多组查询共享较少 KV head；MQA 共用一个 KV head。少 KV head 可降低状态尺寸，但模型架构不能靠客户端开关互换。</p>
+<h3 id="差不多要占多少内存">差不多要占多少内存？</h3>
+<p>普通密集 attention 的近似式：<strong>每 token 字节数 ≈ 2 × 层数 × 每层 KV head 数 × head dimension × dtype 字节数</strong>。例：32 层、8 个 KV head、128 维、FP16/BF16 各 2 B，等于 128 KiB/token；32,768 token 约 4 GiB，只算一份 KV。分片/复制、分页碎片、量化尺度、滑窗、混合递归状态、batch 并发都可改变实际值。若从远端搬这 4 GiB，25 Gbit/s 理想线速下单程也要约 1.37 秒，不含排队、协议、序列化。先算搬运成本，再想要不要做跨机共享。</p>
+<p><a href="https://arxiv.org/abs/2309.06180">PagedAttention 论文</a> · <a href="https://arxiv.org/abs/2305.13245">GQA 论文</a></p>
+</article><nav class="adjacent" aria-label="相邻章节"><a href="index.html">返回目录</a><a href="02-providers.html">下一章：OpenAI / Anthropic / Google</a></nav><footer>私人讲解笔记 · 2026-12-17 核验 · 教学示例不代表厂商实现</footer></main></div></body></html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 20 篇｜示例助手 能运行命令，它能碰哪些文件？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-04.html">专题 03｜工具、Skill 与安全边界</a></nav>
+<header class="reading-head"><p class="eyebrow">第 20 篇 / 共 34 篇</p><h1>第 20 篇｜示例助手 能运行命令，它能碰哪些文件？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-04.html">专题
+03｜工具、Skill 与安全边界</a> · <a href="lesson-19.html">上一篇：第
+19 篇</a></p>
+<p><strong>专题 03｜工具、Skill 与安全边界 · 第 5 讲 · 2026 年 12 月 5
+日</strong></p>
+<p>小林让 示例助手 给一份待审核草稿做附件。<strong>运行命令时，示例助手
+只需要读这次用到的报表摘录，把附件写到另一个目录。哪些文件能读、哪些地方能写，由启动命令的程序提前设好。</strong></p>
+<p>上一讲里，小林有权在测试账户 A 建草稿，投放服务也能认出是 示例助手
+在替他办事。今天先不急着建。我们在同一个虚构例子里往前补一步：把报表
+R-15 的「消耗从 101 万元增到 134 万元，增加 33
+万元」整理成一个小附件。只做待审核草稿，不发布、不改预算。</p>
+<h1 id="先把需要的那一小份报表交给命令">先把需要的那一小份报表交给命令</h1>
+<p>小林对 示例助手 说：「把 R-15 的消耗变化做成一份附件，放进 A
+的待审核草稿。」模型看懂了这句话，提议用一个排版程序，把数字整理成一份可阅读的文本。这里说的<strong>命令</strong>，就是让电脑启动这个排版程序，并告诉它从哪读、往哪写。模型可以提出这一步，真正启动程序的是
+示例助手 外层负责执行任务的程序，下面就叫它<strong>宿主程序</strong>。</p>
+<p>宿主程序先确认小林现在能读
+R-15，再从报表服务拿到这次需要的内容：报表编号、两天的消耗、差额，以及按什么规则算。它把这些内容另存为一份摘录，取名
+<code>/input/r15.txt</code>。完整报表还留在报表服务里，不跟着这份摘录一起交给排版程序。小林这次只需要说明增加了
+33 万元，不需要把每条广告记录都做成附件。</p>
+<p>宿主程序再准备一个空目录
+<code>/output</code>。目录就像电脑里的文件夹。它允许排版程序读取输入那份摘录，但不能改；同时允许它在输出目录里新建文件。测试账户
+B
+的报表没参与这次任务，宿主程序就不把它交进去。上篇用于联系投放服务的凭证也留在命令之外，仍由连接投放服务的程序保管。</p>
+<div class="note">
+<div class="title">
+<p>提示</p>
+</div>
+<p>📁</p>
+<p><strong>输入：</strong>
+<code>/input/r15.txt</code>，能读，不能改。</p>
+<p><strong>输出：</strong> <code>/output</code>，可以在这里写入
+<code>draft-note.md</code>。</p>
+<p><strong>没交进去：</strong>
+其他账户的报表、完整原表、投放服务的凭证。</p>
+</div>
+<h1 id="排版程序做完宿主程序才去建草稿">排版程序做完，宿主程序才去建草稿</h1>
+<p>宿主程序在一处受限制的环境里运行排版程序。这种环境常叫<strong>沙箱</strong>：它仍然能运行程序，也有运行所需的基础文件，但宿主程序可以限制它能接触哪些任务资料。这里单讲文件边界，不假设沙箱也替我们管好了网络、内存或运行时间。</p>
+<p>排版程序读到的是 R-15 的摘录。它把内容整理到
+<code>/output/draft-note.md</code>，其中一行是「消耗从 101 万元增加到
+134 万元，净增 33
+万元」。写完后，排版程序报告自己已经结束。宿主程序还要去看约定的文件是不是真的生成了：例如，文件要在本次任务的输出目录里，是大小在限额内的普通文本，能按约定格式读出
+R-15
+和金额。命令报告成功，但文件不见了或者内容对不上，宿主程序就把这次附件生成记为失败，先不建草稿。</p>
+<p>检查通过后，宿主程序才把这份附件交给投放服务的连接程序，沿用第 19
+篇的身份和权限检查。投放服务确认小林当前可以在 A
+建草稿，才存下待审核草稿并返回编号。<strong>附件写好了、草稿建好了、内容正式发布，是三个不同的结果。</strong>
+如果投放服务还没确认保存，示例助手
+最多只能说「附件已生成」，不能说草稿已建。整个例子也没有要求正式发布。</p>
+<h1 id="从哪个目录开始不决定能读哪些文件">从哪个目录开始，不决定能读哪些文件</h1>
+<p>假设宿主程序让排版程序一启动就站在
+<code>/output</code>。这样它只写文件名
+<code>draft-note.md</code>，文件就会出现在这个目录。这个起点叫<strong>工作目录</strong>。但它只是省掉了文件名开头的一段路。如果排版程序也能看到
+<code>/input/r15.txt</code>，它仍然可以用完整位置读到这份摘录。把起点设在
+<code>/output</code> 并不会把 <code>/input</code> 藏起来。</p>
+<p>反过来，如果宿主程序误把团队共享报表的整个目录都交给了沙箱，哪怕设成只读，沙箱也可能读到不该交给这次任务的资料。排版程序并不需要有恶意：它可能被写成「挑一份最新报表」，碰巧选中了账户
+B 的报表，随后真的把 B 的数字写进了 A
+的附件。只读保护了这些报表不被命令修改，却没挡住读取和误用。这个例子里更合适的做法是只交
+R-15 摘录，B 的报表根本不出现在这个任务的文件区。</p>
+<p>这里还有一个细节：<strong>只读保护的是从这个位置写入的能力，不等于把文件永久定住。</strong>
+如果有人在沙箱外更新了同一份共享资料，读它的程序不一定还能看到运行开始时的内容。若这次草稿要能事后核对，宿主程序可以为任务准备一份独立摘录，记下报表编号和口径，并在排版期间不再替换它。这样重查附件时，有同一份输入可对照。</p>
+<h1 id="进阶选读真正设置读写的是挂载">进阶选读：真正设置读写的是挂载</h1>
+<p>在容器里运行命令时，<strong>容器</strong>可以理解成这段程序看到的一套运行环境。宿主程序可以把一份外部目录接到容器里的某个位置，让容器里的程序按这个位置访问它，这叫<strong>挂载</strong>。准备挂载时，程序分别指定接进来的是哪份目录、容器里从哪里读到、这个入口能不能写。工作目录则要到启动命令时另行决定。</p>
+<p><a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/docker/provisioner/app.py#L765-L791" rel="noopener noreferrer">DeerFlow
+v2.2.0 固定源码：<code>docker/provisioner/app.py</code> 的
+<code>_build_volume_mounts</code></a> 有个短例子。下面摘的是默认公共
+Skill 目录的挂载配置；Skill 是给助手读的操作说明。它不是 示例助手 的 R-15
+目录：</p>
+<pre class="python"><code>k8s_client.V1VolumeMount(
+    name=&quot;skills-public&quot;,
+    mount_path=posixpath.join(skills_root, &quot;public&quot;),
+    read_only=True,
+),</code></pre>
+<p>第一项选的是名为 <code>skills-public</code>
+的已定义存储；第二项把它接到容器里 Skill 根目录下的 <code>public</code>
+位置；第三项让这个入口只读。紧接在下方，同一个函数还把用户数据接到
+<code>/mnt/user-data</code>，并允许写入。配置有单独的分支和覆盖规则，所以这段代码说明的是：<strong>同一个运行环境可以给不同目录设置不同的读写方式。</strong>
+它不证明 DeerFlow 默认把所有任务输入设成只读，也不证明 示例助手
+已经实现了本篇的安排。</p>
+<p>回到小林的需求，如果所有附件都只是把几个数字套进固定文字，我会先写一个只收报表编号和三个金额的排版函数，不给模型一个能运行任意命令的工具。等任务确实需要多种转换器，才值得维护沙箱、输入输出目录和文件检查。引入沙箱仍有意义，但应该由任务需要决定，不是每次生成文件都先跑一条通用命令。</p>
+<h1 id="用四个结果核对这条链">用四个结果核对这条链</h1>
+<p>做测试时可以用虚构报表和一个假投放服务，不接真实账户。宿主程序给本次任务一份
+A 的 R-15 摘录，另在任务之外留一个能辨认的 B
+测试文件。跑完之后分别检查四件事：</p>
+<ol>
+<li><p><strong>输入能读、不能被改。</strong> 排版程序确实读到 101 和
+134；测试程序通过同一个只读入口尝试修改一份可丢弃的输入副本时被拒，原摘录内容保持不变。</p></li>
+<li><p><strong>附件写在约定的位置。</strong> 宿主程序找得到本次的
+<code>draft-note.md</code>，里面有 R-15 和「净增 33
+万元」。模拟命令结束却没留下该文件时，流程不能假装成功。</p></li>
+<li><p><strong>B 的测试文件不在本次可读目录里。</strong>
+检查任务提供的文件清单和沙箱内的任务目录。不能只看最终附件没出现 B
+的文字，因为那可能只是程序没有碰巧读到。</p></li>
+<li><p><strong>业务结果另查。</strong> 正常路径下，假投放服务里多一条 A
+的待审核草稿，没有发布记录；模拟附件缺失时，投放服务没有收到建草稿的请求。</p></li>
+</ol>
+<p>今天 示例助手
+多了一步：在受限的文件环境里做好附件，检查过后才交给业务系统。下一步是区分「小林允许我们建待审核草稿」和「谁批准了正式发布」，到真正要改投放结果之前再停下来等决定。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#先把需要的那一小份报表交给命令">先把需要的那一小份报表交给命令</a></li><li class="level-1"><a href="#排版程序做完宿主程序才去建草稿">排版程序做完，宿主程序才去建草稿</a></li><li class="level-1"><a href="#从哪个目录开始不决定能读哪些文件">从哪个目录开始，不决定能读哪些文件</a></li><li class="level-1"><a href="#进阶选读真正设置读写的是挂载">进阶选读：真正设置读写的是挂载</a></li><li class="level-1"><a href="#用四个结果核对这条链">用四个结果核对这条链</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-19.html" rel="prev"><small>上一讲</small><span>第 19 篇｜投放服务怎么知道 示例助手 是替小林建草稿？</span></a><a href="lesson-21.html" rel="next"><small>下一讲</small><span>第 21 篇｜草稿有人点了同意，示例助手 现在能发布吗？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

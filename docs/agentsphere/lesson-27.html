@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10121a"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第 27 篇｜换了一台机器，报表要从头算吗？ · AgentSphere 工程日读总目录</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<body class="lesson-page"><a class="skip" href="#ui-content">跳到主要内容</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="index.html" aria-label="Agent 工程课首页"><span class="brand-icon" aria-hidden="true">A</span><span class="brand-word">示例助手 <span>课程</span></span></a>
+<button type="button" class="search-trigger" id="ui-search-open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+</div></header>
+<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel">
+<div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close" aria-label="关闭搜索">关闭</button></div>
+<label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
+<p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
+</div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-05.html">专题 04｜长任务运行时</a></nav>
+<header class="reading-head"><p class="eyebrow">第 27 篇 / 共 34 篇</p><h1>第 27 篇｜换了一台机器，报表要从头算吗？</h1></header>
+<div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
+· <a href="topic-05.html">专题
+04｜长任务运行时</a> · <a href="lesson-26.html">上一篇：第
+26 篇</a></p>
+<p><strong>专题 04｜长任务运行时 · 第 5 讲 · 2026 年 12 月 12
+日</strong></p>
+<p><strong>不一定。新机器只接着用已经保存、而且核对得上的结果。</strong>
+在今天的例子里，11 月 25 日的小计已经存好，新机器可以直接用；26
+日的小计只留在旧机器上，要用原来的数据再算一次。</p>
+<p>上一篇讲的是“谁可以交最后的报表”。这篇往前看一步：新来的执行程序乙在交卷之前，到底能从哪里继续？下面仍是虚构的
+示例助手 查数任务 Q-26。</p>
+<h1 id="甲算了两天但只存好了一天">甲算了两天，但只存好了一天</h1>
+<p>小林问 示例助手：“11 月 26 日的 iOS 广告消耗，比 25
+日多了多少？两天都包含已用掉的赠送额度。”查数服务把两天的日期、计算规则，以及本次使用的那一版数据记在任务
+Q-26 里。</p>
+<p>程序甲先算出 25 日花了 <strong>101
+万元</strong>。它把这个小计存到新旧机器都能读取的地方，再在任务记录里写下：这是
+Q-26 的 25 日结果，用的是本次固定的那份数据，文件在这里。</p>
+<p>甲随后算出 26 日是 <strong>134
+万元</strong>，先写在自己机器的临时文件夹里。进度页面可能已经显示“2/2”，但甲还没来得及把第二个小计存到乙能读的地方。这时甲失联，乙在另一台机器接手。<strong>页面上的“算完”说的是甲做到了哪里，不是乙手里有什么。</strong></p>
+<h1 id="乙能打开哪一份就从哪一步接">乙能打开哪一份，就从哪一步接</h1>
+<p>乙先打开 Q-26 的任务记录，照原样取回日期、计算规则和数据版本。它找到
+25 日的记录，打开小计文件，确认这是用原来的数据算出的 101
+万元。于是这一天不用再算。</p>
+<p>轮到 26
+日，乙找不到一份已保存、可核对的小计。即使页面写着“2/2”，乙手上也没有一个数字能用。它就用
+Q-26 记下的同一版数据，只重算 26 日，得到 134
+万元。这一次，乙把小计也存到另一台机器能读的位置。</p>
+<p>最后，乙把两个小计相减，得到 <strong>134 − 101 = 33
+万元</strong>。查数服务仍按上一篇的规则，只接受当前有资格交付的乙提交的完整报表。接着算和选谁的结果，是两道不同的检查；也不能因为乙算完了，就说甲已经停下。</p>
+<h1 id="原来的数据也打不开就不能硬凑答案">原来的数据也打不开，就不能硬凑答案</h1>
+<p>如果原来的数据版本已经删掉，乙虽然能读到 25 日的 101
+万元，却没法按同一份输入重算 26 日。这时应当告诉小林：“25
+日的小计还在，但原数据已不可用，暂时不能给出两天的差额。”</p>
+<p>不能拿今天重新导出的一份 26 日数据和旧的 101
+万元直接相减。新导出里可能补进了迟到的记录，数字就属于另一份报表。若要用新版数据回答，应明确重新计算两天，而不是悄悄把新旧结果拼在一起。</p>
+<h1 id="进阶先存下结果再记哪一步可以跳过">进阶：先存下结果，再记哪一步可以跳过</h1>
+<p>像“25
+日算好了，这份文件可用，条件是这些”这样，给接手程序留下的保存记录，可以叫<strong>检查点</strong>。检查点不需要复制整台机器。对这份报表，能用的是三件东西：原始输入的引用、已经保存的小计、以及把两者对应起来的记录。临时日志和进度条可以帮助排查，但不替代小计。</p>
+<p>这里可以用一个简单的保存顺序。先把小计写成一份内容不会被后来执行覆盖的文件，确认写成功，再登记可复用的文件和输入。设想甲刚写好文件、还没登记就失联：乙宁可重算这一天，也不去临时文件堆里挑一个同名文件。文件名相同，不说明日期、取数口径或原始数据相同。这个取舍会多算一点，却省掉了“猜这份中间结果能不能信”。</p>
+<p>也不必什么都存。某一步几毫秒就能重做，通常不值得为了它保存大片中间数据。这个案例按“每一天”留小计，是因为两天独立计算，丢掉一天时可以只重做那一天。实际设计里要问：重算贵不贵，保存和核对贵不贵，以及原输入要保留多久才能支持恢复。</p>
+<p>以 Kubernetes v1.35 为例，Pod 是调度程序时使用的一组运行单元。它的
+<code>emptyDir</code> 是这一个 Pod 的临时文件夹：同一个 Pod
+里的容器崩溃重启，文件通常还在；Pod
+从所在节点移除后，这份数据会被删除。<strong>不能拿“程序重启后还在”去证明“换一个
+Pod 还能读到”。</strong> 这只是对照，不代表 示例助手 已使用这种存储。<a href="https://v1-35.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir" rel="noopener noreferrer">Kubernetes
+v1.35：emptyDir</a></p>
+<h1 id="选读怎样验收只重算了一半">选读：怎样验收只重算了一半</h1>
+<p>用两份小数据模拟这个过程：先保存 25 日的小计和记录，让旧程序在 26
+日只留下“算完”进度，然后用一个看不到旧临时文件夹的新程序接手。除了检查最终差额是
+33 万元，再数一下两天各重算几次：<strong>25 日是 0 次，26 日是 1
+次。</strong> 只看最终答案，分不出“只补缺的一天”和“从头全算”。</p>
+<p>再试一次让原始输入不可用：期待的结果不是另一个数字，而是明确告知无法续算。这两项一起验收，才能证明程序既接得上已有成果，也不会在缺证据时交出错误答案。</p>
+<p>这篇补上了换机续算这一块。下一篇把等审批、查进度、停止、接手和交付放到同一条时间线上，看一套任务记录怎样把它们串起来。</p>
+</article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#甲算了两天但只存好了一天">甲算了两天，但只存好了一天</a></li><li class="level-1"><a href="#乙能打开哪一份就从哪一步接">乙能打开哪一份，就从哪一步接</a></li><li class="level-1"><a href="#原来的数据也打不开就不能硬凑答案">原来的数据也打不开，就不能硬凑答案</a></li><li class="level-1"><a href="#进阶先存下结果再记哪一步可以跳过">进阶：先存下结果，再记哪一步可以跳过</a></li><li class="level-1"><a href="#选读怎样验收只重算了一半">选读：怎样验收只重算了一半</a></li></ol></nav></details></aside></div>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-26.html" rel="prev"><small>上一讲</small><span>第 26 篇｜同一份报表算了两次，示例助手 该收哪一份？</span></a><a href="lesson-28.html" rel="next"><small>下一讲</small><span>第 28 篇｜示例助手 跑到一半停了，接手时先看哪几条记录？</span></a></nav></main>
+<footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
+</body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="围绕一个 Go 模拟项目学习 Agent 任务授权。">
+<title>D04｜同一个聊天里，审批通过的是哪件事？</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div><a class="brand" href="index.html">Agent 授权工程</a><nav aria-label="课程"><a href="index.html#roadmap">路线</a><a href="index.html#lessons">日读</a></nav></div></header>
+<main id="main"><article class="reading lesson"><p class="eyebrow"><a href="index.html#lessons">日读目录</a> · D04 / 60</p><h1>D04｜同一个聊天里，审批通过的是哪件事？</h1><p><strong>通过的是任务 B，不是刚聊完的任务 A。</strong> 小林在同一个聊天里既查了消耗，又申请了改预算。助手不能看哪条消息最新来判断，而要看审批通知对应哪张申请。</p>
+<h2 id="小林在同一个聊天里交代了两件事">小林在同一个聊天里交代了两件事</h2>
+<p>小林先请助手把广告计划 C7 的预算从 1,000 元调到 1,100 元。助手提交申请，在任务 B 的卡片上记下「待审批」。现在还没改预算。</p>
+<p>等审批的时候，小林又问：「C7 昨天花了多少钱？」助手新开一张任务 A 的卡片，把查到的 820 元发给小林。任务 A 到这里就完成了，任务 B 还在等。</p>
+<h2 id="审批通知到了该更新哪张卡">审批通知到了，该更新哪张卡？</h2>
+<p>过了一会儿，审批系统送来一条通知：任务 B 对应的申请已批准。此时聊天里最新的一条回复是「昨天花了 820 元」。</p>
+<p>如果助手只看最后几条聊天，可能会把通知接到查数上。更稳妥的做法是：提交申请时，程序就记下「这张申请属于 B」。收到审批系统确认的结果后，程序找到 B，只把 B 更新为「审批通过」。</p>
+<p>你可以把这两个编号理解成两张取件单。同一个人可以拿两张单，但一张单上的进度不能记到另一张上。<strong>聊天放在一起，任务要分开记录。</strong></p>
+<h2 id="怎么知道程序没弄混">怎么知道程序没弄混？</h2>
+<p>看这三处，不只看助手怎么回复：</p>
+<ul>
+<li><p><strong>任务 A</strong>：显示「查数完成」，结果仍是 820 元。</p></li>
+<li><p><strong>任务 B</strong>：从「待审批」变成「审批通过」，还没执行改预算。</p></li>
+<li><p><strong>模拟预算页面</strong>：仍是 1,000 元。审批通过和预算真的改了，是两件事。</p></li>
+</ul>
+<p>这是用模拟数据讲的例子。任务号只能帮程序找到那张卡，不能证明有人批准过。就算聊天里出现一句「B 同意了」，也不能当成审批系统送来的结果。</p>
+<h2 id="下一篇">下一篇</h2>
+<p>小林请助手代交申请。那张单上应该写「小林提交」，还是「助手提交」？为什么有时两个名字都要记？</p>
+<p><a href="day-03.html">上一篇 D03：问「如果改预算」，要真的改吗？</a> · <a href="index.html">回到 60 天学习攻略</a></p>
+<nav class="lesson-nav" aria-label="前后篇"><a href="day-03.html">上一篇</a><a href="day-05.html">下一篇</a></nav></article></main>
+<footer>公开学习资料 · 使用模拟投放数据与本地假服务</footer>
+</body></html>
