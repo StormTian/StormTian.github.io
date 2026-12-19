@@ -96,6 +96,13 @@
       drawer.open = true;
       drawer.scrollIntoView({block: 'start'});
     }
+    let key;
+    try { key = decodeURIComponent(window.location.hash.slice(1)); } catch {}
+    const route = key ? document.getElementById(key) : null;
+    if (route?.matches('details.route-detail') && !route.open) {
+      route.open = true;
+      route.scrollIntoView({block: 'start'});
+    }
     queueTrack();
   }
   document.querySelectorAll('a[href="#review-body"]').forEach(shortcut => {

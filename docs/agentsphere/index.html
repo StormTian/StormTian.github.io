@@ -16,7 +16,7 @@
 </div></dialog><main id="ui-content" class="shell">
 <section class="hero"><div class="hero-content"><p class="eyebrow hero-tag">AGENT COURSE NOTES</p>
 <h1>AgentSphere 工程日读总目录</h1><p class="hero-copy">按专题浏览课程，或直接搜索标题与正文。</p>
-<div class="hero-actions"><a class="primary" href="lesson-01.html">从第 01 篇开始</a><a class="secondary" href="#ui-intro">课程导读</a></div>
+<div class="hero-actions"><a class="primary" href="lesson-01.html">从第 01 篇开始</a><a class="secondary" href="#ui-intro">课程导读</a><a class="secondary" href="#专题目录">专题路线</a></div>
 </div><div class="hero-index" aria-label="6 个专题，共 34 篇"><span class="hero-mono">COURSE INDEX</span>
 <div><strong>06</strong><span>个专题</span></div><div><strong>34</strong><span>篇内容</span></div>
 </div></section>
@@ -45,74 +45,7 @@ Agent，逐步理解能恢复、受控制、可评估、可持续改进的生产
 ↓ 评估与反馈把运行结果变成下一版改进</p>
 <p>这是学习顺序，不是串行部署图。权限、持久化、遥测和评估会横跨整条执行链。</p>
 </div>
-<h1 id="专题目录">专题目录</h1>
-<ul>
-<li><p><strong>已完成</strong> · <a href="topic-01.html">专题
-00｜把一个 Agent
-跑起来</a>：从工具加载、任务恢复到副作用重试，建立基本边界。</p></li>
-<li><p><strong>已完成</strong> · <a href="topic-02.html">专题
-01｜执行内核</a>：沿一条只读请求理解停止条件、工具交接、工作流、规划与子
-Agent 验收。</p></li>
-<li><p><strong>已完成</strong> · <a href="topic-03.html">专题
-02｜上下文与记忆</a>：从一次模型输入开始，区分原始证据、持久运行状态和跨会话记忆。</p></li>
-<li><p><strong>已完成</strong> · <a href="topic-04.html">专题
-03｜工具、Skill 与安全边界</a>：让 示例助手
-知道什么能做、对谁能做，以及什么时候必须停下来。</p></li>
-<li><p><strong>已完成</strong> · <a href="topic-05.html">专题
-04｜长任务运行时</a>：等审核、查数或执行程序重启后，从保存的进度继续。</p></li>
-<li><p><strong>连载中</strong> · <a href="topic-06.html">专题
-05｜发布与治理</a>：用实际版本和验收证据控制发布，再逐步试用和回滚。</p></li>
-<li><p><strong>待连载</strong> · 专题 06｜评估与持续进化</p></li>
-</ul>
-<h1 id="六个专题逐步搭起系统">六个专题逐步搭起系统</h1>
-<h2 id="专题-01-执行内核">专题 01 执行内核</h2>
-<p><strong>先回答谁在决定下一步。</strong> 从一次模型调用走到 Agent
-Loop，区分模型决策、工具执行和状态更新，再比较 Workflow、Planner
-Executor 与 Multi Agent 何时值得引入。</p>
-<p>递进问题：最小循环如何退出 → 模型与工具如何通过事件交接 → 子 Agent
-的职责和失败由谁兜底。</p>
-<p><strong>专题成果：</strong> 能画出这条 示例助手
-请求的调用链，指出每一步的控制者、输入输出和终止条件。这是后面划分上下文、权限和恢复边界的基础。</p>
-<h2 id="专题-02-上下文与记忆">专题 02 上下文与记忆</h2>
-<p><strong>接着回答每一步应该看见什么。</strong>
-已有执行链之后，才能判断哪些信息要进入当前模型输入，哪些留在原始记录，哪些值得跨会话记住。</p>
-<p>递进问题：上下文预算与证据组装 → 大结果外置、压缩和保真 →
-会话记忆、共享知识与检索边界。</p>
-<p><strong>专题成果：</strong>
-为同一任务形成一份上下文清单，分清原始证据、模型视图、持久运行态和跨会话知识；恢复时不靠摘要猜执行进度。</p>
-<h2 id="专题-03-工具-skill-与安全边界">专题 03 工具 Skill
-与安全边界</h2>
-<p><strong>然后回答模型说要做，系统是否允许做。</strong>
-接着执行内核专题的调用接口和上下文专题的信息装配，展开工具发现、MCP
-调用、Skill 内容以及身份授权之间的关系。</p>
-<p>递进问题：工具目录与按需加载 → Skill 版本及证据追溯 →
-执行时鉴权、委托身份、凭证和 Sandbox 隔离。</p>
-<p><strong>专题成果：</strong>
-能沿一次假想“生成草稿”请求指出发现、加载、授权、执行和审计各在哪发生，解释为何工具可见性不能代替权限判断。</p>
-<h2 id="专题-04-长任务运行时">专题 04 长任务运行时</h2>
-<p><strong>动作边界清楚之后，再回答中断了如何继续。</strong>
-承接起跑课的检查点与幂等，把 Session、Turn、Event、Workspace、Worker
-的生命周期分开。</p>
-<p>递进问题：持久化与恢复点 → 超时、取消和跨 Worker 接续 →
-重试、幂等、并发认领及资源清理。</p>
-<p><strong>专题成果：</strong>
-为同一任务画出故障时间线：进程在哪一刻没了，哪些证据还在，谁能接手，哪些动作可以重做，哪些必须先核验业务结果。</p>
-<h2 id="专题-05-发布与治理">专题 05 发布与治理</h2>
-<p><strong>单条链可靠之后，再回答如何给多个业务使用。</strong>
-将已有内核、上下文策略、工具与运行时组合成可版本化、可追溯的发布单元。</p>
-<p>递进问题：Agent Artifact 和依赖版本 → Owner、租户与策略边界 → 发布
-Gate、灰度回滚、成本以及 Managed 与 BYO 接入。</p>
-<p><strong>专题成果：</strong> 说清一次回答来自哪版模型、Prompt、Skill
-和工具配置；能画出控制面负责什么、运行时执行什么，避免把所有框架锁成一种写法。</p>
-<h2 id="专题-06-评估与持续进化">专题 06 评估与持续进化</h2>
-<p><strong>最后把能运行变成能证明在变好。</strong>
-前面各专题已随手建立断言和观测点，这一专题把它们串成完整闭环，而不是到最后才加测试。</p>
-<p>递进问题：数据集与任务成功标准 → Trace 和失败归因 →
-版本对比、回归门禁、线上抽样与 Bad Case 回流。</p>
-<p><strong>专题成果：</strong> 用同一个 示例助手 案例串起 Build → Evaluate →
-Gate → Release → Run → Observe →
-Evolve，能解释一次改动为什么值得上线，以及失败后怎样修正。</p>
-<h1 id="怎样沿着系列读">怎样沿着系列读</h1>
+<h3 id="专题目录" class="route-title">专题路线</h3><p id="六个专题逐步搭起系统">不必一次读完。先挑想解决的问题，再从该专题第一篇开始。每个专题都列出优先读哪几篇、读完能做什么。</p><ol class="route-grid"><li class="route-card"><p class="eyebrow">专题 00 · 已完成</p><h3>把一个 Agent 跑起来</h3><p>第一次看 Agent，先分清工具、聊天记录和实际执行。</p><div class="route-links"><a href="topic-01.html#专题衔接">看这组怎么读</a><a href="lesson-01.html">第 01 篇</a></div></li><li class="route-card"><p class="eyebrow">专题 01 · 已完成</p><h3 id="专题-01-执行内核">执行内核</h3><p>一个查数请求发出去以后，谁决定继续、谁负责停？</p><div class="route-links"><a href="topic-02.html#阅读路线">看这组怎么读</a><a href="lesson-04.html">第 04 篇</a></div></li><li class="route-card"><p class="eyebrow">专题 02 · 已完成</p><h3 id="专题-02-上下文与记忆">上下文与记忆</h3><p>助手能保存很多信息，但这一轮不该全部交给模型。</p><div class="route-links"><a href="topic-03.html#阅读路线">看这组怎么读</a><a href="lesson-09.html">第 09 篇</a></div></li><li class="route-card"><p class="eyebrow">专题 03 · 已完成</p><h3 id="专题-03-工具-skill-与安全边界">工具、Skill 与安全边界</h3><p>助手知道怎么建草稿，不等于这一次有权去建。</p><div class="route-links"><a href="topic-04.html#阅读路线">看这组怎么读</a><a href="lesson-16.html">第 16 篇</a></div></li><li class="route-card"><p class="eyebrow">专题 04 · 已完成</p><h3 id="专题-04-长任务运行时">长任务运行时</h3><p>任务还没办完，程序突然停了，接手的人该看什么？</p><div class="route-links"><a href="topic-05.html#阅读路线">看这组怎么读</a><a href="lesson-23.html">第 23 篇</a></div></li><li class="route-card"><p class="eyebrow">专题 05 · 连载中</p><h3 id="专题-05-发布与治理">发布与治理</h3><p>发布页面写着成功，能不能证明试用者真的拿到了新版？</p><div class="route-links"><a href="topic-06.html#阅读路线">看这组怎么读</a><a href="lesson-29.html">第 29 篇</a></div></li><li class="route-card"><p class="eyebrow">专题 06 · 待连载</p><h3 id="专题-06-评估与持续进化">评估与持续进化</h3><p>怎样用同一组任务证明新版本更好，而不只是感觉更顺？</p></li></ol><h1 id="怎样沿着系列读">怎样沿着系列读</h1>
 <p><strong>专题下每天一篇：</strong>
 从起跑专题往后推进。每篇开头标明所属专题、承接哪一个已讲问题、这次新增哪个系统部件；结尾留下下一篇要解决的边界。专题页集中列出每日文章，日期只用来定位，不新增周报层。已有文章保持原链接，不重复建页。</p>
 <p><strong>专题完成后收束：</strong>

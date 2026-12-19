@@ -136,3 +136,42 @@
   .review-progress-line { flex-wrap: wrap; gap: .23rem .55rem; }
   .review-advance { margin-inline-start: 0; }
 }
+
+/* Routes and optional reading use the same surfaces as lesson reviews. */
+.route-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem;
+  list-style: none; margin: .9rem 0; padding: 0;
+}
+.study-prose .route-grid { padding: 0; }
+.route-grid > li { margin: 0; }
+.route-card {
+  display: flex; flex-direction: column; gap: .35rem;
+  min-width: 0; padding: .95rem; background: var(--surface);
+  border: 1px solid var(--line); border-radius: .55rem; overflow-wrap: anywhere;
+}
+:is(.study-index,.study-prose) .route-card :is(h3,p) { margin: 0; }
+:is(.study-index,.study-prose) .route-card p { line-height: 1.6; font-size: .91rem; }
+:is(.study-index,.study-prose) .route-card .eyebrow {
+  color: var(--accent); font-size: .78rem; font-weight: 720;
+}
+.route-links {
+  display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .87rem;
+  padding-top: .35rem; margin-top: auto;
+}
+.route-links a { display: inline-flex; align-items: center; min-height: 2rem; }
+.study-index .route-title { margin-top: 2rem; }
+.study-prose .route-steps { list-style: none; margin: 1rem 0; padding: 0; }
+.route-steps li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem;
+  padding: .58rem .8rem; border: 1px solid var(--line-soft);
+  border-radius: .42rem; background: var(--surface);
+}
+.route-steps a { font-weight: 720; white-space: nowrap; }
+.study-prose .route-question { font-weight: 700; color: var(--title); }
+.study-prose .route-check { padding: .7rem .85rem; background: var(--accent-dark); border-radius: .42rem; }
+.route-detail.lesson-review { margin: .65rem 0; }
+.study-prose .route-detail .review-body > :first-child { margin-top: .3rem; }
+.portal-routes { margin-top: 1.8rem; }
+@media(max-width:37rem) {
+  .route-grid { grid-template-columns: minmax(0, 1fr); }
+}

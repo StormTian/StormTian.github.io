@@ -32,7 +32,7 @@ def validated_review(data):
     return data
 
 def style(prefix):
-    return ''.join(f'<link rel="stylesheet" href="{prefix}study-web/{f}.css?v=unified-1">' for f in ("base","study"))
+    return ''.join(f'<link rel="stylesheet" href="{prefix}study-web/{f}.css?v=routes-1">' for f in ("base","study"))
 
 def shell(title, body, *, site=None, page_type="lesson", search="", source_script="", action="", extra_head=""):
     prefix = "../" if site else ""
@@ -41,7 +41,7 @@ def shell(title, body, *, site=None, page_type="lesson", search="", source_scrip
     series_link = f'<a href="index.html">{SERIES[site][1]}</a>' if site and page_type=="lesson" else ""
     body_class = "lesson-page " + ("study-directory" if page_type!="lesson" else "study-reading")
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f8f3"><meta name="referrer" content="no-referrer">{extra_head}<title>{e(title)}</title>{style(prefix)}
-{source_script}<script src="{prefix}study-web/study.js?v=unified-1" defer></script></head><body class="{body_class}">
+{source_script}<script src="{prefix}study-web/study.js?v=routes-1" defer></script></head><body class="{body_class}">
 <a class="skip" href="#ui-content">跳到正文</a><header class="mast"><div><a class="brand" href="index.html">{e(brand)}</a><nav aria-label="站点导航">{global_link}{series_link}{action}</nav></div></header>
 {search}{body}
 <footer>Agent 工程学习站 · 公开学习资料</footer></body></html>'''
@@ -146,6 +146,7 @@ def index_page(p,src,site):
     assert body,p
     if site=="agentsphere":
         body=body.replace('AGENT COURSE NOTES','Agent 工程课程',1)
+        body=body.replace('<article class="prose">','<article class="prose study-prose">',1)
     return shell(title,f'<main class="study-index" id="ui-content"><span id="main" class="sr-only"></span>{body}</main>',site=site,page_type="index",**search_ui(src,site,True))
 
 def portal(counts):
@@ -156,7 +157,7 @@ def portal(counts):
         ("kv-cache/","专题攻略","KV Cache 工程攻略","注意力原理、三家 API、前缀复用和服务取舍。","专题参考"),
     ]
     links=''.join(f'<a class="portal-card" href="{path}"><small>{kind} · {count}</small><strong>{title}</strong><span>{description}</span></a>' for path,kind,title,description,count in cards)
-    body=f'''<main class="study-index" id="ui-content"><section class="hero"><div><p class="eyebrow">工作总站 · 学习资源</p><h1>Agent 工程学习站</h1><p class="lead">按方向找到你的讲义、课后回顾和技术专题。站内练习使用模拟案例。</p></div></section><section aria-labelledby="catalog"><h2 id="catalog">课程总目录</h2><div class="portal-grid">{links}</div></section></main>'''
+    body=f'''<main class="study-index" id="ui-content"><section class="hero"><div><p class="eyebrow">工作总站 · 学习资源</p><h1>Agent 工程学习站</h1><p class="lead">按方向找到你的讲义、课后回顾和技术专题。站内练习使用模拟案例。</p></div></section><section aria-labelledby="catalog"><h2 id="catalog">课程总目录</h2><div class="portal-grid">{links}</div></section><section class="portal-routes" aria-labelledby="portal-routes"><h2 id="portal-routes">按路线学习</h2><div class="route-links"><a href="agentsphere/#专题目录">AgentSphere 专题路线</a><a href="agent-authorization/#roadmap">授权工程 60 天路线</a><a href="agent-authorization/#源头与进阶阅读">授权工程参考资料</a></div></section></main>'''
     return shell("Agent 工程学习站｜工作总站",body,page_type="index")
 
 def apply_layout(out, editorial, dynamic=None):
@@ -179,7 +180,7 @@ def apply_layout(out, editorial, dynamic=None):
             src=f.read_text(encoding="utf-8")
             if site=="agent-authorization" and f.stem=="day-01":
                 new=src.replace('<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="practice/review.css?v=study-1">',style("../"))
-                new=new.replace('src="practice/review.js?v=study-1"','src="../study-web/study.js?v=unified-1"')
+                new=new.replace('src="practice/review.js?v=study-1"','src="../study-web/study.js?v=routes-1"')
                 new=new.replace('<nav aria-label="课程">','<nav aria-label="课程"><a href="../">总目录</a>')
                 assert "study-web" in new
             elif f.stem in {"index","updates"}:
