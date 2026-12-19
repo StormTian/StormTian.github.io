@@ -36,3 +36,11 @@
 .review-question[data-state="correct"] .review-result { color: #8aefc3; }
 .review-question[data-state="incorrect"] .review-result { color: #ffe2a4; }
 .review-question .review-analysis { margin: 0; padding: .65rem .8rem; border-radius: .5rem; background: #1c2928; }
+.review-context { padding-block: .45rem 0; }
+.lesson-review .review-context h3 { margin: .55rem 0; font-size: 1.05rem; line-height: 1.45; }
+.review-context p { margin: .55rem 0; }
+.review-wrap { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #2c3c3b; }
+.lesson-review .review-reference > summary { display: list-item; list-style: revert; padding: .45rem 0; color: #8aefc3; font-weight: 650; }
+.lesson-review .review-reference > summary::-webkit-details-marker { display: revert; }
+.lesson-review .review-reference > summary:hover { background: transparent; text-decoration: underline; }
+.review-reference p { margin-top: .15rem; padding-left: .75rem; border-left: 2px solid #506562; }

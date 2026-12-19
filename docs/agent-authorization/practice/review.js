@@ -32,3 +32,9 @@ document.querySelectorAll('[data-lesson-review] [data-review-question]').forEach
     choices[0].focus();
   });
 });
+
+// Bookmarks to the old player now point at the review inside D01.
+if (window.location.hash === '#review-body') {
+  const drawer = document.getElementById('after-class-review');
+  if (drawer && !drawer.open) drawer.open = true;
+}
