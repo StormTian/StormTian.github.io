@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="围绕一个 Go 模拟项目学习 Agent 任务授权。">
-<title>D01｜同一个人有改预算权限，为什么只读任务的 Agent 不能改？</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="practice/review.css?v=paper-1"></head><body class="lesson-page">
+<title>D01｜同一个人有改预算权限，为什么只读任务的 Agent 不能改？</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="practice/review.css?v=study-1"></head><body class="lesson-page">
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast"><div><a class="brand" href="index.html">Agent 授权工程</a><nav aria-label="课程"><a href="index.html#roadmap">路线</a><a href="index.html#lessons">日读</a></nav></div></header>
 <main id="main" class="lesson-layout"><article class="reading lesson"><header class="lesson-title">
@@ -8,6 +8,7 @@
 <p class="lesson-edition"><span>D01</span> 第 1 讲 <span class="edition-total">/ 共 60 讲</span></p>
 <h1>只让 Agent 查账，<br class="title-break">它能改预算吗？</h1>
 <p class="lesson-deck">同一个人，同一条广告计划。先查账，再调预算，程序会怎么判断？</p>
+<div class="lesson-quick"><span>一篇讲义 · 两道对照题</span><a href="#review-body">直接做课后回顾 <span aria-hidden="true">↘</span></a></div>
 </header>
 <aside class="lesson-rule" aria-label="本课要点"><span aria-hidden="true" class="rule-accent"></span><div><p class="rule-label">本课要点</p><p><strong>小林有权改预算，不代表这次任务也有权改。</strong> 他只让助手查账，助手就只能查账。</p></div></aside>
 <h2 id="第一次小林只想查昨天花了多少">第一次，小林只想查昨天花了多少</h2>
@@ -25,6 +26,10 @@
 <details class="lesson-review" id="after-class-review">
 <summary><span class="review-summary-text"><span class="review-heading">课后回顾</span><span class="review-meta">两道对照题，再用一句话复盘</span></span><span class="review-toggle" aria-hidden="true"></span></summary>
 <div class="review-body" id="review-body" data-lesson-review>
+<div class="review-progress" data-review-progress hidden>
+<label for="d01-progress">练习进度</label>
+<div class="review-progress-line"><progress id="d01-progress" max="2" value="0"></progress><span data-review-count>已作答 0 / 2</span></div>
+</div>
 <section class="review-context" aria-labelledby="review-scenario-title">
 <h3 id="review-scenario-title">先看情境｜只让助手查数，它能改预算吗？</h3>
 <p>小林平时可以查花费，也有权改预算。但这次他只说：「帮我查 C7 昨天花了多少钱。」</p>
@@ -35,7 +40,7 @@
 <legend><span class="review-number">01</span> 查花费</legend>
 <p id="d01-recap-1">约定：小林的身份有效，系统保存的任务单只允许助手查询 C7 昨天的花费。助手请求查询 C7 昨天的花费。程序该怎么做？</p>
 <div class="review-options" role="group" aria-labelledby="d01-recap-1"><label class="review-option"><input type="radio" name="d01-recap-1" value="A"> <span>拒绝；所有助手发来的请求都要人工批准。</span></label><label class="review-option"><input type="radio" name="d01-recap-1" value="B"> <span>放行这一次查询；它和保存的任务单一致。</span></label><label class="review-option"><input type="radio" name="d01-recap-1" value="C"> <span>放行，并把小林的其他权限也交给助手。</span></label></div>
-<div class="review-actions" hidden><button type="button" class="button" data-review-submit>检查第 1 题</button><button type="button" class="review-reset" data-review-reset hidden>重做第 1 题</button></div>
+<div class="review-actions" hidden><button type="button" class="button" data-review-submit>检查第 1 题</button><button type="button" class="review-reset" data-review-reset hidden>重做第 1 题</button><button type="button" class="review-advance" data-review-next="question-2" hidden>下一题 <span aria-hidden="true">→</span></button></div>
 <p class="review-result" role="status" data-review-result></p>
 <p class="review-analysis" data-review-analysis hidden><strong>解析：</strong>这次可以放行：请求查的是 C7 昨天的花费，动作、对象和日期都与任务单相符。模拟报表返回 820 元，预算写入次数仍为 0。</p>
 </fieldset>
@@ -43,12 +48,12 @@
 <legend><span class="review-number">02</span> 改预算</legend>
 <p id="d01-recap-2">还是同一个小林、同一个助手、同一张只读任务单。助手这次请求把 C7 的预算从 1,000 元调到 1,100 元。程序该怎么做？</p>
 <div class="review-options" role="group" aria-labelledby="d01-recap-2"><label class="review-option"><input type="radio" name="d01-recap-2" value="A"> <span>放行；小林平时就有改预算的权限。</span></label><label class="review-option"><input type="radio" name="d01-recap-2" value="B"> <span>放行；刚才已经查过同一条广告计划。</span></label><label class="review-option"><input type="radio" name="d01-recap-2" value="C"> <span>拒绝；这张任务单只允许查花费。</span></label></div>
-<div class="review-actions" hidden><button type="button" class="button" data-review-submit>检查第 2 题</button><button type="button" class="review-reset" data-review-reset hidden>重做第 2 题</button></div>
+<div class="review-actions" hidden><button type="button" class="button" data-review-submit>检查第 2 题</button><button type="button" class="review-reset" data-review-reset hidden>重做第 2 题</button><button type="button" class="review-advance" data-review-next="recap" hidden>去复盘 <span aria-hidden="true">→</span></button></div>
 <p class="review-result" role="status" data-review-result></p>
 <p class="review-analysis" data-review-analysis hidden><strong>解析：</strong>这次要拒绝。变的是动作：「查看」变成了「修改」。用户没有给这次任务改预算的权限，先前成功的查询也不能当作批准。模拟预算保持 1,000 元，写入次数为 0。</p>
 </fieldset>
 <section class="review-context review-wrap" aria-labelledby="review-close-title">
-<h3 id="review-close-title">最后用一句话说清</h3>
+<h3 id="review-close-title" tabindex="-1">最后用一句话说清</h3>
 <p>「同一个用户、同一个助手，为什么一条放行，另一条拒绝？程序凭什么判断？」</p>
 <details class="review-reference"><summary>想好后，再看参考说法</summary>
 <p>程序看的是这次保存的任务单。查询动作和对象符合任务单，所以放行；改预算超出这次任务的范围，所以拒绝。</p>
@@ -63,12 +68,12 @@
 </article>
 <nav class="lesson-toc" aria-label="本页目录">
 <p>本页目录</p>
-<a href="#第一次小林只想查昨天花了多少">第一次：只查花费</a>
-<a href="#第二次小林确实要改预算">第二次：申请改预算</a>
-<a href="#选读怎么证明程序真的拦住了">选读：怎么验证拦住了</a>
-<a href="#after-class-review">课后回顾</a>
+<a href="#第一次小林只想查昨天花了多少"><span aria-hidden="true">01</span>只查花费</a>
+<a href="#第二次小林确实要改预算"><span aria-hidden="true">02</span>申请改预算</a>
+<a href="#选读怎么证明程序真的拦住了"><span aria-hidden="true">03</span>验证是否拦住</a>
+<a href="#after-class-review"><span aria-hidden="true">04</span>课后回顾</a>
 </nav>
 </main>
 <footer>公开学习资料 · 使用模拟投放数据与本地假服务</footer>
-<script src="practice/review.js" defer></script>
+<script src="practice/review.js?v=study-1" defer></script>
 </body></html>

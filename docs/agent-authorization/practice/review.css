@@ -98,3 +98,41 @@
   .lesson-end { display: grid; }
   .lesson-next { width: fit-content; }
 }
+
+/* Reading navigation and study controls share the same light palette. */
+.lesson-quick {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .9rem;
+  margin-top: .85rem; font-size: .84rem; color: var(--muted);
+}
+.lesson-quick a {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .45rem;
+  background: var(--accent-dark); border-radius: .36rem;
+  text-decoration: none; font-weight: 680;
+}
+.lesson-quick a:hover { background: #daeae1; text-decoration: underline; }
+.lesson-toc { padding-left: .72rem; gap: .23rem; }
+.lesson-toc > p { margin-left: .65rem; margin-bottom: .45rem; }
+.lesson-toc a { display: flex; align-items: baseline; gap: .54rem; padding: .38rem .65rem; border-radius: .38rem; }
+.lesson-toc a > span { font: 650 .72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; opacity: .85; }
+.lesson-toc a[aria-current="location"] { color: var(--accent); background: var(--accent-dark); font-weight: 700; }
+.lesson-toc a[aria-current="location"]::after { content: ''; margin-inline-start: auto; width: .33rem; height: .33rem; border-radius: 50%; background: currentColor; align-self: center; }
+.lesson-review { box-shadow: 0 8px 28px #1633240d; }
+.lesson-review > summary { padding-block: 1.12rem; }
+.review-summary-text { gap: .16rem; }
+.review-progress { padding: .62rem .85rem .74rem; margin: 0 0 1.1rem; border: 1px solid var(--line-soft); border-radius: .46rem; background: #f2f6f2; }
+.review-progress > label { margin: 0 0 .2rem; color: var(--title); font-size: .8rem; font-weight: 700; }
+.review-progress-line { display: flex; align-items: center; gap: .7rem; }
+.review-progress progress { display: block; flex: 1; min-width: 3rem; height: .42rem; appearance: none; border: 0; border-radius: 1rem; overflow: hidden; accent-color: var(--accent); background: #d7e3db; }
+.review-progress progress::-webkit-progress-bar { background: #d7e3db; }
+.review-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 1rem; }
+.review-progress progress::-moz-progress-bar { background: var(--accent); }
+.review-progress-line span { font-size: .8rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.review-advance { margin-inline-start: auto; border: 1px solid #a8c5b8; background: var(--accent-dark); color: var(--accent); border-radius: .37rem; padding: .38rem .67rem; font-weight: 680; }
+.review-advance:hover { border-color: var(--accent); }
+.review-analysis { border-left: 2px solid var(--line); }
+.review-question[data-state="correct"] .review-analysis { border-left-color: #52836f; }
+.review-question[data-state="incorrect"] .review-analysis { border-left-color: #a9844c; background: #faf6ec; }
+@media(max-width:30rem) {
+  .review-progress-line { flex-wrap: wrap; gap: .23rem .55rem; }
+  .review-advance { margin-inline-start: 0; }
+}
