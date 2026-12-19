@@ -1,5 +1,10 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="三家模型 API、KV Cache 工程和实验讲稿"><title>OpenAI / Anthropic / Google · KV Cache 工程拆解</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html">KV CACHE <span>工程拆解</span></a><a href="index.html#lab">前缀演练</a></header><div class="layout"><aside><nav aria-label="课程目录"><a href="01-basics.html"><small>01</small> 先把 KV cache 讲清楚</a><a href="02-providers.html" aria-current="page"><small>02</small> OpenAI / Anthropic / Google</a><a href="03-algorithms.html"><small>03</small> 四层实现怎么选</a><a href="04-agent-design.html"><small>04</small> 权限、产物与成本</a><a href="05-lab.html"><small>05</small> 实验与 25 分钟讲稿</a></nav></aside><main id="main"><article><p class="kicker">讲解手册 / 第 02 章</p><h1 id="三家-api缓存头怎么排边界怎么找状态在哪">三家 API：缓存头怎么排、边界怎么找、状态在哪</h1>
-<p>核验日期：2026-12-17。以下只谈商业 API，<strong>不把 ChatGPT、Claude 或 Gemini 消费端，也不把同一模型的其他云托管方式当同一个合约</strong>。模型名、门槛、计费和数据政策以上线时官方文档为准。</p>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f8f3"><meta name="referrer" content="no-referrer"><meta name="description" content="从原理、厂商 API 到部署取舍的 KV Cache 专题"><title>OpenAI / Anthropic / Google · KV Cache 工程拆解</title>
+<link rel="stylesheet" href="../study-web/base.css?v=routes-1"><link rel="stylesheet" href="../study-web/study.css?v=routes-1"><link rel="stylesheet" href="style.css?v=kv-route-1"><script defer src="../study-web/study.js?v=routes-1"></script></head>
+<body class="lesson-page kv-page study-reading">
+<a class="skip" href="#main">跳到正文</a><header class="mast"><div><a class="brand" href="index.html">KV Cache 工程攻略</a><nav aria-label="站点导航"><a href="../">总目录</a><a href="index.html#toc">学习路线</a><a href="index.html#lab">前缀演练</a></nav></div></header>
+<main class="lesson-layout" id="main"><article class="reading lesson"><header class="lesson-title"><p class="lesson-breadcrumb"><a href="index.html#toc">KV Cache 专题</a><span aria-hidden="true">/</span> 第 02 章</p><p class="lesson-edition"><span>第 02 章</span> 共 5 章</p><h1 id="三家-api缓存头怎么排边界怎么找状态在哪">三家 API：缓存头怎么排、边界怎么找、状态在哪</h1><div class="lesson-quick"><a href="index.html#references">查参考资料</a></div></header>
+<div class="study-prose"><p>核验日期：2026-12-17。以下只谈商业 API，<strong>不把 ChatGPT、Claude 或 Gemini 消费端，也不把同一模型的其他云托管方式当同一个合约</strong>。模型名、门槛、计费和数据政策以上线时官方文档为准。</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -70,5 +75,5 @@ Gemini GenerateContent / 明确支持显式缓存的模型
   create CachedContent: {model, contents: 稳定资料, systemInstruction, tools, ttl}
   generate: {cachedContent: 返回的名称, contents: 本次问题}
   若为仅隐式型号，则去掉资源步骤，把共享材料排在新问题之前。</code></pre>
-<p>上线先看 <strong>请求里谁决定缓存位置，usage 报的是什么</strong>。相同的 API 字段名不能跨家照搬；这些例子都要先满足目标模型、区域、长度和身份权限。</p>
-</article><nav class="adjacent" aria-label="相邻章节"><a href="01-basics.html">上一章：先把 KV cache 讲清楚</a><a href="03-algorithms.html">下一章：四层实现怎么选</a></nav><footer>私人讲解笔记 · 2026-12-17 核验 · 教学示例不代表厂商实现</footer></main></div></body></html>
+<p>上线先看 <strong>请求里谁决定缓存位置，usage 报的是什么</strong>。相同的 API 字段名不能跨家照搬；这些例子都要先满足目标模型、区域、长度和身份权限。</p></div><nav class="lesson-end" aria-label="相邻章节"><a class="lesson-back" href="index.html#toc">返回学习路线</a><a class="lesson-next" href="01-basics.html" rel="prev">上一章</a><a class="lesson-next" href="03-algorithms.html" rel="next">下一章</a></nav></article><nav class="lesson-toc" aria-label="本页目录"><p>本页目录</p><a href="#openai先分清-gpt-5.6-之后和之前"><span aria-hidden="true">01</span>OpenAI｜先分清 GPT-5.6 之后和之前</a><a href="#anthropic关键是以前在哪个位置写过"><span aria-hidden="true">02</span>Anthropic｜关键是「以前在哪个位置写过」</a><a href="#google先区分-developer-api-与-google-cloud"><span aria-hidden="true">03</span>Google｜先区分 Developer API 与 Google Cloud</a><a href="#一张图照着组请求字段骨架不是可直接发送的-json"><span aria-hidden="true">04</span>一张图照着组请求（字段骨架，不是可直接发送的 JSON）</a></nav></main>
+<footer>Agent 工程学习站 · 公开学习资料 · 演练不代表厂商实现</footer></body></html>

@@ -1,5 +1,10 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="三家模型 API、KV Cache 工程和实验讲稿"><title>实验与 25 分钟讲稿 · KV Cache 工程拆解</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html">KV CACHE <span>工程拆解</span></a><a href="index.html#lab">前缀演练</a></header><div class="layout"><aside><nav aria-label="课程目录"><a href="01-basics.html"><small>01</small> 先把 KV cache 讲清楚</a><a href="02-providers.html"><small>02</small> OpenAI / Anthropic / Google</a><a href="03-algorithms.html"><small>03</small> 四层实现怎么选</a><a href="04-agent-design.html"><small>04</small> 权限、产物与成本</a><a href="05-lab.html" aria-current="page"><small>05</small> 实验与 25 分钟讲稿</a></nav></aside><main id="main"><article><p class="kicker">讲解手册 / 第 05 章</p><h1 id="怎么验证怎么讲给别人">怎么验证，怎么讲给别人</h1>
-<h2 id="一个下午做完的对照实验">一个下午做完的对照实验</h2>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f8f3"><meta name="referrer" content="no-referrer"><meta name="description" content="从原理、厂商 API 到部署取舍的 KV Cache 专题"><title>实验与 25 分钟讲稿 · KV Cache 工程拆解</title>
+<link rel="stylesheet" href="../study-web/base.css?v=routes-1"><link rel="stylesheet" href="../study-web/study.css?v=routes-1"><link rel="stylesheet" href="style.css?v=kv-route-1"><script defer src="../study-web/study.js?v=routes-1"></script></head>
+<body class="lesson-page kv-page study-reading">
+<a class="skip" href="#main">跳到正文</a><header class="mast"><div><a class="brand" href="index.html">KV Cache 工程攻略</a><nav aria-label="站点导航"><a href="../">总目录</a><a href="index.html#toc">学习路线</a><a href="index.html#lab">前缀演练</a></nav></div></header>
+<main class="lesson-layout" id="main"><article class="reading lesson"><header class="lesson-title"><p class="lesson-breadcrumb"><a href="index.html#toc">KV Cache 专题</a><span aria-hidden="true">/</span> 第 05 章</p><p class="lesson-edition"><span>第 05 章</span> 共 5 章</p><h1 id="怎么验证怎么讲给别人">怎么验证，怎么讲给别人</h1><div class="lesson-quick"><a href="index.html#lab">做前缀演练</a></div></header>
+<div class="study-prose"><h2 id="一个下午做完的对照实验">一个下午做完的对照实验</h2>
 <p><strong>准备：</strong> 只用合成文本，不用公司日志或私有资料。固定 API 面、完整模型 ID、地域/项目、SDK、工具 schema、输入渲染、输出上限和请求节奏。生成超过实际型号门槛的稳定前缀；若端点支持，使用官方 usage/计数而不是字符数估算。每组用新实验盐或全新合成资料独立冷启动，不要加到本该共享的前缀中反复变；控制组跑一遍证明测量接通。记录设备/worker、请求 ID、前缀和模板版本、读取/创建/普通 token 计量、TTFT p50/p95、总耗时、输出 tokens、错误率。当官方不是同一计费口径时，不横向直接拼数。站点下方是教学模拟，<strong>没有调用三家 API</strong>。</p>
 <table>
 <colgroup>
@@ -68,5 +73,5 @@
 <li><strong>看见 cache hit 就说明用了 GPU 里那份 KV 吗？</strong> 不等于。API 一些指标是计费或可计量的复用；需另测物理成本和延迟，服务端私有实现不可从一个数逆推。</li>
 <li><strong>跨服务能搬 KV 吗？</strong> 无通用互操作契约；模型权重、tokenizer、位置编码、精度、分片、kernel 布局均需兼容。JSON 消息可重放，张量不能假定可移植。</li>
 <li><strong>先选哪条工程路线？</strong> 单 worker block cache + 可观察性优先；跨机加亲和和成本估算；冷热分层最后上。只有测到超长前缀的重复率和冷恢复延迟，才值得做共享 KV 池。</li>
-</ul>
-</article><nav class="adjacent" aria-label="相邻章节"><a href="04-agent-design.html">上一章：权限、产物与成本</a><a href="index.html#lab">回到前缀演练</a></nav><footer>私人讲解笔记 · 2026-12-17 核验 · 教学示例不代表厂商实现</footer></main></div></body></html>
+</ul></div><nav class="lesson-end" aria-label="相邻章节"><a class="lesson-back" href="index.html#toc">返回学习路线</a><a class="lesson-next" href="04-agent-design.html" rel="prev">上一章</a></nav></article><nav class="lesson-toc" aria-label="本页目录"><p>本页目录</p><a href="#一个下午做完的对照实验"><span aria-hidden="true">01</span>一个下午做完的对照实验</a><a href="#分钟讲稿"><span aria-hidden="true">02</span>25 分钟讲稿</a><a href="#台下可能会问"><span aria-hidden="true">03</span>台下可能会问</a></nav></main>
+<footer>Agent 工程学习站 · 公开学习资料 · 演练不代表厂商实现</footer></body></html>
