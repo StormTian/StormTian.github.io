@@ -1,23 +1,24 @@
 /* D01 visual pilot. Site defaults remain in site.css for the other lessons. */
 .lesson-page {
-  color-scheme: dark;
-  --paper: #14171d;
-  --surface: #1a1e26;
-  --surface-up: #212630;
-  --line: #353d4a;
-  --line-soft: #2a303b;
-  --title: #f3f5fa;
-  --text: #d5dce7;
-  --muted: #a8b4c6;
-  --accent: #a2dfc9;
-  --accent-dark: #20342f;
-  --amber: #f8d69b;
+  color-scheme: light;
+  --paper: #f8f8f3;
+  --surface: #ffffff;
+  --surface-up: #edf3ef;
+  --line: #ccd7d0;
+  --line-soft: #dce3dd;
+  --title: #1b2922;
+  --text: #34483f;
+  --muted: #53685c;
+  --accent: #17654f;
+  --accent-dark: #e6f1eb;
+  --amber: #785015;
   color: var(--text);
   background: var(--paper);
 }
 .lesson-page a { color: var(--accent); }
 .lesson-page :is(a,button,summary,input):focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
-.lesson-page .mast { border-color: var(--line-soft); background: #171b22; }
+.lesson-page .mast { border-color: var(--line-soft); background: #fdfdf9; }
+.lesson-page .skip:focus { background: var(--surface); color: var(--accent); }
 .lesson-page .mast > div { max-width: 72rem; min-height: 3.65rem; }
 .lesson-page .mast .brand { color: var(--title); }
 .lesson-page .mast nav a { color: var(--muted); font-size: .88rem; }
@@ -28,7 +29,7 @@
 .lesson-breadcrumb a { color: var(--muted); }
 .lesson-title { padding-bottom: 1.7rem; }
 .lesson-edition { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: 0 0 .85rem; font-size: .85rem; color: var(--text); }
-.lesson-edition > span:first-child { font: 700 .79rem/1.25 ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid #456358; border-radius: .35rem; padding: .24rem .46rem; background: var(--accent-dark); color: var(--accent); }
+.lesson-edition > span:first-child { font: 700 .79rem/1.25 ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid #b4d1c4; border-radius: .35rem; padding: .24rem .46rem; background: var(--accent-dark); color: var(--accent); }
 .edition-total { color: var(--muted); }
 .lesson-page .lesson h1 { margin: 0 0 .85rem; font-size: clamp(2.05rem, 3.75vw, 3.25rem); line-height: 1.17; font-weight: 760; letter-spacing: -.035em; color: var(--title); }
 .lesson-deck { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.68; max-width: 38rem; text-wrap: pretty; }
@@ -70,12 +71,12 @@
 .review-question p { margin: .65rem 0 .75rem; }
 .review-options { display: grid; gap: .42rem; }
 .review-option { display: flex; align-items: baseline; gap: .67rem; min-height: 2.7rem; margin: 0; padding: .46rem .7rem; border: 1px solid var(--line); border-radius: .41rem; cursor: pointer; }
-.review-option:hover, .review-option:has(input:checked) { border-color: #74b39e; background: var(--accent-dark); }
+.review-option:hover, .review-option:has(input:checked) { border-color: #52836f; background: var(--accent-dark); }
 .review-option input { accent-color: var(--accent); flex: none; inline-size: 1rem; block-size: 1rem; margin: .1rem 0 0; padding: 0; }
 .review-actions:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-top: .72rem; }
 .review-actions button { font: inherit; font-size: .88rem; cursor: pointer; }
-.review-actions .button { background: var(--accent); color: #13271f; border-color: var(--accent); border-radius: .38rem; font-weight: 700; padding: .38rem .7rem; }
-.review-actions .button:hover { background: #c2eedf; }
+.review-actions .button { background: var(--accent); color: #ffffff; border-color: var(--accent); border-radius: .38rem; font-weight: 700; padding: .38rem .7rem; }
+.review-actions .button:hover { background: #12513f; }
 .review-reset { background: none; border: 0; padding: .35rem; color: var(--muted); text-decoration: underline; text-underline-offset: .22em; }
 .review-question .review-result:empty { margin: 0; }
 .review-question .review-result:not(:empty) { margin: .65rem 0 .35rem; font-weight: 720; }
