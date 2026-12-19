@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
 import datetime,json,re,shutil,sys
+from study_web import apply_layout, validated_review
 
 src=Path(sys.argv[1]); entries=Path(sys.argv[2]); out=Path(sys.argv[3])
 sites={"agentsphere":"AgentSphere 技术日读","agent-authorization":"Agent 授权工程","agent-dev-picks":"Agent 开发精选","kv-cache":"KV Cache 工程攻略"}
@@ -111,13 +112,18 @@ def update_picks(dest,items):
 
 assert not out.exists(),out
 shutil.copytree(src,out)
+reviews = {}
 for site,name in sites.items():
  dest=out/site
  items=[]
  for f in sorted((entries/site).glob("*.json")):
   item=json.loads(f.read_text())
-  assert set(item)=={"slug","title","date","summary","html"}
-  assert all(isinstance(v,str) and v.strip() for v in item.values())
+  core={"slug","title","date","summary","html"}
+  assert set(item) in (core,core|{"review"})
+  assert all(isinstance(item[k],str) and item[k].strip() for k in core)
+  if "review" in item:
+   assert site!="kv-cache"
+   reviews.setdefault(site,{})[item["slug"]]=validated_review(item["review"])
   assert datetime.date.fromisoformat(item["date"]).isoformat()==item["date"]
   assert len(item["title"])<=120 and len(item["summary"])<=350 and len(item["html"])<=65000
   fname=file_for(site,item)
@@ -135,3 +141,6 @@ for site,name in sites.items():
   continue
  idx=dest/"index.html"; old=idx.read_text(); assert old.count("</main>")==1
  idx.write_text(old.replace("</main>",'<section class="public-updates" style="padding:1rem"><h2>后续更新</h2><ol>'+listing+'</ol></section></main>'),encoding="utf-8")
+
+if (out/"study-web"/"study.css").is_file():
+ apply_layout(out, entries, reviews)
