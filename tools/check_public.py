@@ -8,7 +8,7 @@ import re,sys
 ROOT=Path(sys.argv[1] if len(sys.argv)>1 else "docs").resolve(strict=True)
 HOSTS=set("""agentskills.io ai.google.dev arxiv.org aws.amazon.com clickhouse.com cs2680.seas.harvard.edu developers.openai.com docs.cloud.google.com docs.gitlab.com docs.langchain.com docs.python.org docs.stripe.com docs.temporal.io docs.vllm.ai github.com istio.io kubernetes.io modelcontextprotocol.io openfeature.dev platform.claude.com raw.githubusercontent.com self-supervised.cs.jhu.edu v1-35.docs.kubernetes.io www.anthropic.com www.lmsys.org www.rfc-editor.org""".split())
 PRIVATE=re.compile(r"chatgpt\.com/(?:space|c/|share|library)|\.chatgpt\.site|\b(?:libfile_|sentinel_|appgprj_|appgdep_|page_[a-f0-9]{16})|(?:library-file|project-file|visualize):|/Users/|/workspace/|github_pat_[A-Za-z0-9_]{15,}|gh[pousr]_[A-Za-z0-9]{15,}|\bsk-[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:X-Amz-Signature|X-Goog-Signature)=",re.I)
-PROJECTS={'kv-cache','agentsphere','agent-authorization','agent-dev-picks'}
+PROJECTS={'kv-cache','agentsphere','agent-authorization','agent-dev-picks','agent-weekly','cognitive-nightly'}
 PAGES={}
 class Page(HTMLParser):
  def __init__(self):

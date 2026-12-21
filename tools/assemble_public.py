@@ -6,7 +6,7 @@ import datetime,json,re,shutil,sys
 from study_web import apply_layout, validated_review
 
 src=Path(sys.argv[1]); entries=Path(sys.argv[2]); out=Path(sys.argv[3])
-sites={"agentsphere":"AgentSphere 技术日读","agent-authorization":"Agent 授权工程","agent-dev-picks":"Agent 开发精选","kv-cache":"KV Cache 工程攻略"}
+sites={"agentsphere":"AgentSphere 技术日读","agent-authorization":"Agent 授权工程","agent-dev-picks":"Agent 开发精选","kv-cache":"KV Cache 工程攻略","agent-weekly":"开源 Agent 产品与运行时演进周报","cognitive-nightly":"认知边界夜读"}
 tags={"p","strong","em","h2","h3","h4","ul","ol","li","a","code","pre","blockquote","hr","br","dl","dt","dd","table","thead","tbody","tr","th","td"}
 class Article(HTMLParser):
  def handle_starttag(self,tag,attrs):
@@ -18,6 +18,8 @@ def file_for(site,item):
   assert re.fullmatch(r"lesson-[0-9]{2,}",slug)
   n=int(slug.removeprefix("lesson-"))
   assert n>=1 and slug==f"lesson-{n:02}",slug
+ if site=="cognitive-nightly":assert slug in {"zpd-reading-guide","zpd-"+item["date"]},slug
+ if site=="agent-weekly":assert slug=="weekly-"+item["date"],slug
  if site=="agent-authorization":assert re.fullmatch(r"day-(?:0[1-9]|[1-5]\d|60)",slug)
  assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",slug) and slug not in {"index","updates"},slug
  return slug+".html"
@@ -110,6 +112,22 @@ def update_picks(dest,items):
   return changepattern(data,r'(<ul class="entries">)(.*?)(</ul>)',merge)
  update(dest/"index.html",homepage)
 
+def archive_cards(items):
+ ordered=sorted(items,key=lambda t:t[0]["date"],reverse=True)
+ return "".join(f'<li><article><h3><a href="{fn}">{escape(i["title"])}</a></h3><p>{escape(i["summary"])}</p><p class="meta"><time datetime="{i["date"]}">{i["date"]}</time></p></article></li>' for i,fn in ordered)
+
+def update_weekly(dest,items):
+ cards=archive_cards(items)
+ update(dest/"index.html",lambda data:replace_once(data,'<ul class="entries"></ul>',f'<ul class="entries">{cards}</ul>'))
+
+def update_nightly(dest,items):
+ guides=[(i,fn) for i,fn in items if i["slug"]=="zpd-reading-guide"]
+ editions=[(i,fn) for i,fn in items if i["slug"]!="zpd-reading-guide"]
+ def homepage(data):
+  data=replace_once(data,'<ul class="entries" id="nightly-guide-entries"></ul>',f'<ul class="entries" id="nightly-guide-entries">{archive_cards(guides)}</ul>')
+  return replace_once(data,'<ul class="entries" id="nightly-editions"></ul>',f'<ul class="entries" id="nightly-editions">{archive_cards(editions)}</ul>')
+ update(dest/"index.html",homepage)
+
 assert not out.exists(),out
 shutil.copytree(src,out)
 reviews = {}
@@ -136,6 +154,12 @@ for site,name in sites.items():
  sorted_items=sorted(items,key=lambda t:(t[0]["date"],t[1]),reverse=True)
  listing="".join(f'<li><a href="{fn}">{escape(i["title"])}</a> · {i["date"]}<p>{escape(i["summary"])}</p></li>' for i,fn in sorted_items)
  (dest/"updates.html").write_text(page(name+"｜更新索引",f'<nav><a href="index.html">回到专题</a></nav><h1>更新索引</h1><ol>{listing}</ol>'),encoding="utf-8")
+ if site=="cognitive-nightly":
+  update_nightly(dest,items)
+  continue
+ if site=="agent-weekly":
+  update_weekly(dest,items)
+  continue
  if site in {"agentsphere","agent-authorization","agent-dev-picks"}:
   {"agentsphere":update_agentsphere,"agent-authorization":update_authorization,"agent-dev-picks":update_picks}[site](dest,items)
   continue
@@ -144,3 +168,9 @@ for site,name in sites.items():
 
 if (out/"study-web"/"study.css").is_file():
  apply_layout(out, entries, reviews)
+
+# Preserve old shared guide links without adding the guide to Picks' article list or count.
+if (out/"cognitive-nightly"/"zpd-reading-guide.html").is_file():
+ (out/"agent-dev-picks"/"zpd-reading-guide.html").write_text(
+  page("认知边界夜读 · 已迁移",'<h1>认知边界夜读已移至独立栏目</h1><p><a href="../cognitive-nightly/zpd-reading-guide.html">打开认知边界夜读导读</a></p>'),
+  encoding="utf-8")

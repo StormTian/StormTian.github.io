@@ -8,6 +8,8 @@ SERIES = {
     "agentsphere": ("AgentSphere 技术日读", "课程目录"),
     "agent-authorization": ("Agent 授权工程", "日读目录"),
     "agent-dev-picks": ("Agent 开发精选", "文章目录"),
+    "agent-weekly": ("开源 Agent 产品与运行时演进周报", "周报目录"),
+    "cognitive-nightly": ("认知边界夜读", "夜读目录"),
 }
 
 def match(pattern, src, default=None):
@@ -124,6 +126,8 @@ def shell_lesson(p, src, site, neighbors, reviewed=None):
     aside=f'<nav class="lesson-toc" aria-label="本页目录"><p>本页目录</p>{toc}</nav>' if toc else ''
     n=p.stem.rsplit("-",1)[-1]
     badge=("D"+n if site=="agent-authorization" else "第 "+n+" 篇") if n.isdigit() and not is_topic else ("专题导读" if is_topic else "中文导读")
+    if site=="agent-weekly" and p.stem.startswith("weekly-"): badge=p.stem.removeprefix("weekly-")
+    if site=="cognitive-nightly" and p.stem.startswith("zpd-"): badge=p.stem.removeprefix("zpd-") if p.stem!="zpd-reading-guide" else "系列导读"
     short=re.sub(r'^(?:第\s*\d+\s*篇|D\d+)\s*[｜|]\s*',"",title)
     qlink='<a href="#review-body">直接做课后回顾 <span aria-hidden="true">↘</span></a>' if reviewed else ''
     old_ids=section_ids(src)
@@ -154,6 +158,8 @@ def portal(counts):
         ("agentsphere/","系统日读", "AgentSphere 技术日读","运行时、上下文、发布、评估，按主题逐篇推进。",f"{counts['agentsphere']} 篇"),
         ("agent-authorization/","专项课程","Agent 授权工程","跟一个 Go 模拟项目，理解任务授权、审批与撤权。",f"{counts['agent-authorization']} / 60 篇"),
         ("agent-dev-picks/","不定期精选","Agent 开发精选","公开课、工程复盘和代码阅读的中文导学。",f"{counts['agent-dev-picks']} 篇"),
+        ("agent-weekly/","每周追踪","开源 Agent 产品与运行时演进周报","正式发布、运行机制与迁移取舍，另列预发布观察。",f"{counts['agent-weekly']} 期"),
+        ("cognitive-nightly/","每日夜读","认知边界夜读","从熟悉的案例出发，读一篇原文，再换个场景自己判断。",f"{counts['cognitive-nightly']} 篇"),
         ("kv-cache/","专题攻略","KV Cache 工程攻略","注意力原理、三家 API、前缀复用和服务取舍。","专题参考"),
     ]
     links=''.join(f'<a class="portal-card" href="{path}"><small>{kind} · {count}</small><strong>{title}</strong><span>{description}</span></a>' for path,kind,title,description,count in cards)
@@ -170,8 +176,8 @@ def apply_layout(out, editorial, dynamic=None):
     for site in SERIES:
         dest=out/site
         pages=sorted(dest.glob("*.html"))
-        article_pages=[f for f in pages if f.stem not in {"index","updates"} and not f.stem.startswith("topic-")]
-        if site!="agent-dev-picks":
+        article_pages=[f for f in pages if f.stem not in {"index","updates"} and not f.stem.startswith("topic-") and not (site=="cognitive-nightly" and f.stem=="zpd-reading-guide")]
+        if site not in {"agent-dev-picks","agent-weekly","cognitive-nightly"}:
             article_pages.sort(key=lambda f:int(f.stem.split("-")[-1]))
         names=[f.name for f in article_pages]
         counts[site]=len(article_pages)
