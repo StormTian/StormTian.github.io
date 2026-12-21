@@ -1,0 +1,19 @@
+{
+  "slug": "day-11",
+  "title": "D11｜任务号对上了，为什么还不能查账？",
+  "date": "2026-12-21",
+  "summary": "用同一位助手和同一个任务号，检查程序为什么还要核对动作和对象。",
+  "html": "<p>小林让助手查 C7 在 12 月 17 日花了多少钱。报表服务认得助手，但还是先核对三项：<strong>哪件任务、做什么、查哪一个对象。</strong> 三项都对上，才去读账本。</p>\n<h2>第一次：三项都对上，账本读 1 次</h2>\n<p>助手提交的是任务 A，要查 C7 的消耗。程序找到事先保存的记录：任务 A，可以查数，范围是 C7。教学例子把日期固定在 12 月 17 日，这次不改日期。</p>\n<p>三项都匹配。报表服务读了 <strong>1 次</strong>账本，返回 <strong>820 元</strong>。这一步只读消耗，预算仍是 <strong>1,000 元</strong>。</p>\n<h2>第二次：没有记录，账本读 0 次</h2>\n<p>同一个助手交来同一张查账单。这次程序找不到对应的授权记录，直接拒绝。账本读了 <strong>0 次</strong>，也没有改预算。</p>\n<p>再换一个条件：记录还在，任务号仍是 A，但单子要查 C8。程序也应拒绝。<strong>任务号告诉程序去哪里找许可，不代表拿到许可。</strong></p>\n<h2>选读：把三项检查写成 Go 函数</h2>\n<p><code>saved</code> 是服务事先保存、已经按调用者查到的那条授权记录，找不到时是 <code>nil</code>。<code>request</code> 是这次收到的请求。函数返回 <code>true</code>，调用方才去读账本。</p>\n<pre><code>type Record struct {\n    Task, Action, Object string\n}\n\nfunc allowed(saved *Record, request Record) bool {\n    if saved == nil {\n        return false\n    }\n    return saved.Task == request.Task &amp;&amp;\n        saved.Action == request.Action &amp;&amp;\n        saved.Object == request.Object\n}</code></pre>\n<p><code>==</code> 比较两项是否相同；<code>&amp;&amp;</code> 表示两边都要为真。任何一项不匹配，函数都返回 <code>false</code>。这是本课的最小规则，不处理真实身份、授权有效期或可查日期范围。</p>",
+  "review": {
+    "q": "保存的记录允许任务 A 查 C7。仍是同一个已认证的助手，但这次请求查 C8。账本会读几次？",
+    "options": [
+      "读 1 次。任务号和动作都相同。",
+      "读 0 次。记录只允许查 C7。",
+      "先读 1 次，发现对象不符后不返回内容。"
+    ],
+    "answer": 1,
+    "analysis": "程序在读账本之前比对对象。C7 和 C8 不同，所以账本读 0 次；事后隐藏结果不能替代检查。",
+    "transfer": "把对象改回 C7，但动作改成「改预算」。这次请求应该通过吗？",
+    "reference": "不通过。授权记录只允许查数，程序不能把请求转给预算写入服务。"
+  }
+}
