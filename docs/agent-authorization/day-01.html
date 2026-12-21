@@ -7,13 +7,13 @@
 <p class="lesson-breadcrumb"><a href="index.html#lessons">日读目录</a><span aria-hidden="true">/</span> 身份与任务授权</p>
 <p class="lesson-edition"><span>D01</span> 第 1 讲 <span class="edition-total">/ 共 60 讲</span></p>
 <h1>只让 Agent 查账，<br class="title-break">它能改预算吗？</h1>
-<p class="lesson-deck">同一个人，同一条广告计划。先查账，再调预算，程序会怎么判断？</p>
+<p class="lesson-deck">同一个人对同一条广告计划提出两项要求：先查账，再调预算。程序分别检查每项任务的授权。</p>
 <div class="lesson-quick"><span>一篇讲义 · 两道对照题</span><a href="#review-body">直接做课后回顾 <span aria-hidden="true">↘</span></a></div>
 </header>
-<aside class="lesson-rule" aria-label="本课要点"><span aria-hidden="true" class="rule-accent"></span><div><p class="rule-label">本课要点</p><p><strong>小林有权改预算，不代表这次任务也有权改。</strong> 他只让助手查账，助手就只能查账。</p></div></aside>
+<aside class="lesson-rule" aria-label="本课要点"><span aria-hidden="true" class="rule-accent"></span><div><p class="rule-label">本课要点</p><p><strong>小林有权改预算，不代表这次任务也有权改。</strong> 小林只委托查账时，助手不能改预算。</p></div></aside>
 <h2 id="第一次小林只想查昨天花了多少">第一次，小林只想查昨天花了多少</h2>
 <p>小林打开「查消耗」，选中广告计划 C7，问：「昨天花了多少钱？」</p>
-<p>小林提交后，程序先给这次任务记下一条规则：<strong>可以查 C7 花了多少钱，不能改预算。</strong> 程序从「查消耗」这个入口就知道这次要做什么，不用等模型自己判断有哪些权限。</p>
+<p>小林提交后，程序先给这次任务记下一条规则：<strong>可以查 C7 花了多少钱，不能改预算。</strong> 程序根据「查消耗」入口确定这次任务的权限，不交给模型判断。</p>
 <p>模型提出「去查 C7 昨天的消耗」。程序看了任务规则，允许查询。查数服务返回 820 元，Agent 就把这个数字告诉小林。C7 的预算还是 1,000 元。820 元是已经花掉的钱，1,000 元是原本设定的预算。</p>
 <p>假设模型又提议：「把预算调到 1,100 元吧。」这时，程序再看同一条任务规则：这次只准查账。它把提议拦下来，不给负责改预算的服务发请求。</p>
 <h2 id="第二次小林确实要改预算">第二次，小林确实要改预算</h2>

@@ -11,10 +11,9 @@
     const submitted = questions.filter(question => question.dataset.state);
     if (!progress || !count) return;
     progress.value = submitted.length;
-    count.textContent = '已作答 ' + submitted.length + ' / ' + questions.length;
-    if (submitted.length === questions.length) {
-      count.textContent += ' · 答对 ' + submitted.filter(q => q.dataset.state === 'correct').length + ' 题';
-    }
+    count.textContent = submitted.length === questions.length
+      ? `已答 ${submitted.length} / ${questions.length} 题，答对 ${submitted.filter(q => q.dataset.state === 'correct').length} 题`
+      : `已答 ${submitted.length} / ${questions.length} 题`;
     questions.forEach((question, index) => {
       const next = question.querySelector('[data-review-next]');
       if (!next) return;
@@ -45,7 +44,7 @@
     submit.addEventListener('click', () => {
       const chosen = choices.find(input => input.checked);
       if (!chosen) {
-        feedback.textContent = '先选一个答案。';
+        feedback.textContent = '还未选择答案。选一个选项后再检查。';
         choices[0].focus();
         return;
       }

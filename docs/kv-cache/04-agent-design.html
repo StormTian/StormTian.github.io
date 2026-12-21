@@ -4,7 +4,7 @@
 <body class="lesson-page kv-page study-reading">
 <a class="skip" href="#main">跳到正文</a><header class="mast"><div><a class="brand" href="index.html">KV Cache 工程攻略</a><nav aria-label="站点导航"><a href="../">总目录</a><a href="index.html#toc">学习路线</a><a href="index.html#lab">前缀演练</a></nav></div></header>
 <main class="lesson-layout" id="main"><article class="reading lesson"><header class="lesson-title"><p class="lesson-breadcrumb"><a href="index.html#toc">KV Cache 专题</a><span aria-hidden="true">/</span> 第 04 章</p><p class="lesson-edition"><span>第 04 章</span> 共 5 章</p><h1 id="agent-的产物与权限放哪里">Agent 的产物与权限放哪里？</h1><div class="lesson-quick"><a href="index.html#references">查参考资料</a></div></header>
-<div class="study-prose"><p>一条请求最好先授权、再组装、最后才查缓存。<strong>KV 是派生数据，业务权限仍由业务系统判断。</strong> 这个界限对飞书里的工作助手特别重要：同一个群、同一个模型项目、同一服务账号，都不能代替当前操作者对原文档的权限。</p>
+<div class="study-prose"><p>建议按顺序处理请求：先检查权限，再组装模型输入，最后查缓存。<strong>KV 是派生数据，业务权限仍由业务系统判断。</strong> 飞书工作助手不能用同一群聊、模型项目或服务账号，代替对当前操作者的原文档访问权限检查。</p>
 <h2 id="一个能落地的分层">一个能落地的分层</h2>
 <table>
 <colgroup>
@@ -59,7 +59,7 @@
 <li>小林被撤权。下一请求<strong>在组装前</strong>剔除旧报表及引用，不再让旧缓存成为输入；若历史摘要/已读记录里也有敏感内容，同样按授权过滤或重建。对命名缓存停用旧句柄并按能力删除；隐式缓存没有可依赖的逐条删除时，阻断应用复用、隔离新域并按保留政策处理。TTL 不是撤权；删除一处缓存也不能撤回已交付输出或同步删除其他副本。</li>
 <li>B 用户换了权限或模型。不要把原来的授权令牌给 B，也不要复制 A 的历史产物。可共享的是同一权限集合内的公共前缀，不是所有 KV。对高敏任务若服务不能证明隔离/留存符合要求，就缩减输入、走私有隔离或关闭相应缓存/持久层（仅按产品支持）。</li>
 </ol>
-<p><strong>建议的排布：</strong> 公共可见的固定指令和平台工具（仅当工具定义本身可披露）→ 同权限域共享且版本化的资料 → 当前获准的会话与工具结果 → 当次变量与问题。若厂商渲染工具在前、禁止分组或模型对位置有要求，使用适配器按真实规则构造。<strong>不要为了命中把权限策略从真正的执行检查里挪走。</strong> 新增工具可先用固定可见 schema + 服务端 allowlist，代价是空闲工具占用 token，能力暴露面增大；带敏感 schema 的工具仍要按权限做不同集合。若历史太大，对比保留热前缀与一次性重新摘要的成本和答复正确率。</p>
+<p><strong>建议的排布：</strong> 公共可见的固定指令和平台工具（仅当工具定义本身可披露）→ 同权限域共享且版本化的资料 → 当前获准的会话与工具结果 → 当次变量与问题。若厂商渲染工具在前、禁止分组或模型对位置有要求，使用适配器按真实规则构造。<strong>即使希望提高缓存命中率，也要在执行时检查权限。</strong> 新增工具可先用固定可见 schema + 服务端 allowlist，代价是空闲工具占用 token，能力暴露面增大；带敏感 schema 的工具仍要按权限做不同集合。若历史太大，对比保留热前缀与一次性重新摘要的成本和答复正确率。</p>
 <h3 id="路由留存和缓存作用域开会时必须问的五句">路由、留存和缓存作用域，开会时必须问的五句</h3>
 <ul>
 <li>谁验证当前身份与权限？模型、缓存服务和网关的哪一层只是拿到结论？</li>
@@ -69,5 +69,5 @@
 <li>新模型权重、量化布局、工具 schema、文档版本或权限 epoch 改动后，如何确认不会读回旧状态？</li>
 </ul>
 <h2 id="成本不要只看缓存省-90">成本不要只看「缓存省 90%」</h2>
-<p>设相同前缀普通输入单价为 P，第一次写 W×P，其后每次命中 R×P；N 次完全复用时，前缀账单为 <strong>P × (W + (N−1)R)</strong>，未缓存是 N×P。不含不同后缀、输出、存储计时、试错和折扣。例：W=1.25、R=0.10，第二次就省钱；若 W=2.5、R=0.10，两次总 2.6，三次总 2.7 才低于全冷 3。若每次都有概率 miss，且 miss 重新按 W 写，如把独立的命中率记 h，后续每次期望 W(1−h)+Rh，小于 1 才有稳态收益；这是假设简化，不适用于只在首次收费或另付存储的机制。计费命中、物理命中、首 token 是否变快要分别认证。</p></div><nav class="lesson-end" aria-label="相邻章节"><a class="lesson-back" href="index.html#toc">返回学习路线</a><a class="lesson-next" href="03-algorithms.html" rel="prev">上一章</a><a class="lesson-next" href="05-lab.html" rel="next">下一章</a></nav></article><nav class="lesson-toc" aria-label="本页目录"><p>本页目录</p><a href="#一个能落地的分层"><span aria-hidden="true">01</span>一个能落地的分层</a><a href="#实际例子同一份投放手册两个飞书用户"><span aria-hidden="true">02</span>实际例子：同一份投放手册、两个飞书用户</a><a href="#路由留存和缓存作用域开会时必须问的五句"><span aria-hidden="true">03</span>路由、留存和缓存作用域，开会时必须问的五句</a><a href="#成本不要只看缓存省-90"><span aria-hidden="true">04</span>成本不要只看「缓存省 90%」</a></nav></main>
+<p>设相同前缀普通输入单价为 P，第一次写 W×P，其后每次命中 R×P；N 次完全复用时，前缀账单为 <strong>P × (W + (N−1)R)</strong>，未缓存是 N×P。不含不同后缀、输出、存储计时、试错和折扣。例：W=1.25、R=0.10，第二次就省钱；若 W=2.5、R=0.10，两次总 2.6，三次总 2.7 才低于全冷 3。若每次都有概率 miss，且 miss 重新按 W 写，如把独立的命中率记 h，后续每次期望 W(1−h)+Rh，小于 1 才有稳态收益；这是假设简化，不适用于只在首次收费或另付存储的机制。分别核验计费命中、实际复用 KV 和首 token 延迟。</p></div><nav class="lesson-end" aria-label="相邻章节"><a class="lesson-back" href="index.html#toc">返回学习路线</a><a class="lesson-next" href="03-algorithms.html" rel="prev">上一章</a><a class="lesson-next" href="05-lab.html" rel="next">下一章</a></nav></article><nav class="lesson-toc" aria-label="本页目录"><p>本页目录</p><a href="#一个能落地的分层"><span aria-hidden="true">01</span>一个能落地的分层</a><a href="#实际例子同一份投放手册两个飞书用户"><span aria-hidden="true">02</span>实际例子：同一份投放手册、两个飞书用户</a><a href="#路由留存和缓存作用域开会时必须问的五句"><span aria-hidden="true">03</span>路由、留存和缓存作用域，开会时必须问的五句</a><a href="#成本不要只看缓存省-90"><span aria-hidden="true">04</span>成本不要只看「缓存省 90%」</a></nav></main>
 <footer>Agent 工程学习站 · 公开学习资料 · 演练不代表厂商实现</footer></body></html>

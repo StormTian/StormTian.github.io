@@ -14,15 +14,14 @@
 <label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
 <p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
 </div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-05.html">专题 04｜长任务运行时</a></nav>
-<header class="reading-head"><p class="eyebrow">第 26 篇 / 共 34 篇</p><h1>第 26 篇｜同一份报表算了两次，示例助手 该收哪一份？</h1></header>
+<header class="reading-head"><p class="eyebrow">第 26 篇 / 共 34 篇</p><h1>第 26 篇｜同一份报表算了两次，示例助手该收哪一份？</h1></header>
 <div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
 · <a href="topic-05.html">专题
 04｜长任务运行时</a> · <a href="lesson-25.html">上一篇：第
 25 篇</a></p>
 <p><strong>专题 04｜长任务运行时 · 第 4 讲 · 2026 年 12 月 11
 日</strong></p>
-<p><strong>示例助手
-只交付查数服务认可的那一份报表。旧程序就算先交结果，也不能替已经接手的新程序完成任务。</strong></p>
+<p><strong>示例助手只交付经查数服务确认的报表。即使旧程序先提交结果，也不能替已接手的新程序完成任务。</strong></p>
 <p>上一篇讲旧计算什么时候真的停下。这一篇讲另一件事：同一份报表意外被算了两次，系统怎样只收下该收的那份。全文是教学示例。</p>
 <h1 id="小林只提交了一次">小林只提交了一次</h1>
 <p>小林又问 示例助手：“11 月 26 日的 iOS 广告消耗，比 25
@@ -43,8 +42,7 @@ E1，报表已经算好。”数字对，日期也对。但查数服务打开 Q-
 曾返回，不把它当成最终结果。小林还会看到“正在重新计算”，不会收到两条最终答案。</p>
 <p>后来，乙也把结果送了回来。查数服务确认这是当前的
 E2，并核对报表已经保存、两天的日期和计算口径都符合原请求，再把 Q-26
-标成完成，指向最终报表 <strong>R-26</strong>。示例助手
-读取那份报表，告诉小林“从 101 万元升到 134 万元，增加了 33
+标成完成，指向最终报表 <strong>R-26</strong>。示例助手读取那份报表，告诉小林“从 101 万元升到 134 万元，增加了 33
 万元”。两次计算不改变这个结论，也没有多交付一份报表。</p>
 <div class="note">
 <div class="title">
@@ -82,15 +80,14 @@ E2 交付。这样做是为了防止程序先读到 E2
 
   仅当任务仍在等这个执行号交付时：
       一起写下“已完成”和报表引用</code></pre>
-<p>报表引用告诉 示例助手
-去哪里读取已经验收的那一份。最后一步的条件要在真正写入的那一刻判断。如果登记还会触发消息发送，发送本身是另外一步：可把“待发送”记在同一次保存里，随后再按稳定的消息编号处理重复。保存一份最终报表，并不能证明网络上的通知恰好发了一次。</p>
+<p>报表引用告诉示例助手去哪里读取已经验收的那一份。最后一步的条件要在真正写入的那一刻判断。如果登记还会触发消息发送，发送本身是另外一步：可把“待发送”记在同一次保存里，随后再按稳定的消息编号处理重复。保存一份最终报表，并不能证明网络上的通知恰好发了一次。</p>
 <h1 id="进阶为什么要假设程序可能启动两次">进阶：为什么要假设程序可能启动两次</h1>
 <p>Kubernetes 可以把一项后台工作交给一个叫 Job 的对象来管理。<a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/#handling-pod-and-container-failures" rel="noopener noreferrer">官方
 Job
 文档</a>明确提醒：即使设置一次只跑一个、完成一个就够、程序退出后不在同一个
 Pod
 里重启，同一程序仍可能被启动两次。这个事实解释了为什么交付处还要做检查；它不表示
-Kubernetes 会帮 示例助手 判断该交哪份报表。</p>
+Kubernetes 会帮示例助手判断该交哪份报表。</p>
 <p>还有比今天例子更难的一种情况：系统把同一张开工单误交给了两台机器，两边都拿着一模一样的执行号。这时只检查
 E2
 还不够。要么在开始时给每个实际执行程序分配不同编号，要么让接收结果的服务额外核对“现在哪一个程序持有交付资格”，而不能相信程序自己写在消息里的名字。这里的目标一直一样：只有系统认定的那次实际执行能改变最终结果。</p>
@@ -102,6 +99,6 @@ E2
 完成之后才写自己的候选，核对 R-26 的内容和引用都没有变化。</p>
 <p>这些测试验证的是<strong>收下了谁的结果</strong>，不证明旧程序已停或资源已释放。要测后一件事，仍要看实际执行端的结束证据。下一讲继续看乙搬到另一台机器后能从哪一步接上：哪些材料要跟任务一起保存，哪些只留在甲机器上就会丢？</p>
 </article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#小林只提交了一次">小林只提交了一次</a></li><li class="level-1"><a href="#甲先算完为什么不能先到先收">甲先算完，为什么不能先到先收</a></li><li class="level-1"><a href="#两种容易混淆的重复">两种容易混淆的重复</a></li><li class="level-1"><a href="#进阶报表先写在各自的地方">进阶：报表先写在各自的地方</a></li><li class="level-1"><a href="#进阶为什么要假设程序可能启动两次">进阶：为什么要假设程序可能启动两次</a></li><li class="level-1"><a href="#用四次小测试验收交接">用四次小测试验收交接</a></li></ol></nav></details></aside></div>
-<nav class="prev-next" aria-label="相邻课程"><a href="lesson-25.html" rel="prev"><small>上一讲</small><span>第 25 篇｜小林点了停止，示例助手 什么时候能开始下一单？</span></a><a href="lesson-27.html" rel="next"><small>下一讲</small><span>第 27 篇｜换了一台机器，报表要从头算吗？</span></a></nav></main>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-25.html" rel="prev"><small>上一讲</small><span>第 25 篇｜小林点了停止，示例助手什么时候能开始下一单？</span></a><a href="lesson-27.html" rel="next"><small>下一讲</small><span>第 27 篇｜换了一台机器，报表要从头算吗？</span></a></nav></main>
 <footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
 </body></html>

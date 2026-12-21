@@ -64,7 +64,7 @@ def link_lessons(dest,slug,items):
   prev,next=published.get(n-1),published.get(n+1)
   links=[nav_link(f,d) for f,d in [(prev,"prev"),(next,"next")] if f]
   if n in new:
-   update(dest/published[n], lambda data: replace_once(data,'</main>', '<nav aria-label="前后篇">'+ " · ".join(links+['<a href="index.html">回目录</a>']) +'</nav></main>'))
+   update(dest/published[n], lambda data: replace_once(data,'</main>', '<nav aria-label="前后篇">'+ " · ".join(links+['<a href="index.html">返回目录</a>']) +'</nav></main>'))
    continue
   style="lesson-nav" if slug=="day" else "prev-next"
   def extend(match):
@@ -147,13 +147,13 @@ for site,name in sites.items():
   fname=file_for(site,item)
   assert fname==f.stem+".html" and not (dest/fname).exists(),fname
   Article().feed(item["html"])
-  html=f'<nav><a href="index.html">回到专题</a> · <a href="updates.html">更新索引</a></nav><p class="date">{escape(item["date"])}</p><h1>{escape(item["title"])}</h1><p>{escape(item["summary"])}</p>'+item["html"]
+  html=f'<nav><a href="index.html">返回专题</a> · <a href="updates.html">更新索引</a></nav><p class="date">{escape(item["date"])}</p><h1>{escape(item["title"])}</h1><p>{escape(item["summary"])}</p>'+item["html"]
   (dest/fname).write_text(page(item["title"],html),encoding="utf-8")
   items.append((item,fname))
  if not items:continue
  sorted_items=sorted(items,key=lambda t:(t[0]["date"],t[1]),reverse=True)
  listing="".join(f'<li><a href="{fn}">{escape(i["title"])}</a> · {i["date"]}<p>{escape(i["summary"])}</p></li>' for i,fn in sorted_items)
- (dest/"updates.html").write_text(page(name+"｜更新索引",f'<nav><a href="index.html">回到专题</a></nav><h1>更新索引</h1><ol>{listing}</ol>'),encoding="utf-8")
+ (dest/"updates.html").write_text(page(name+"｜更新索引",f'<nav><a href="index.html">返回专题</a></nav><h1>更新索引</h1><ol>{listing}</ol>'),encoding="utf-8")
  if site=="cognitive-nightly":
   update_nightly(dest,items)
   continue
@@ -172,5 +172,5 @@ if (out/"study-web"/"study.css").is_file():
 # Preserve old shared guide links without adding the guide to Picks' article list or count.
 if (out/"cognitive-nightly"/"zpd-reading-guide.html").is_file():
  (out/"agent-dev-picks"/"zpd-reading-guide.html").write_text(
-  page("认知边界夜读 · 已迁移",'<h1>认知边界夜读已移至独立栏目</h1><p><a href="../cognitive-nightly/zpd-reading-guide.html">打开认知边界夜读导读</a></p>'),
+  page("认知边界夜读 · 已迁移",'<h1>认知边界夜读已移到独立栏目</h1><p><a href="../cognitive-nightly/zpd-reading-guide.html">打开认知边界夜读导读</a></p>'),
   encoding="utf-8")

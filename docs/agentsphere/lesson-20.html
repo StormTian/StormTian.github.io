@@ -14,23 +14,20 @@
 <label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="例如：计划、iOS、证据" autocomplete="off">
 <p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol>
 </div></dialog><main id="ui-content" class="shell simple"><nav class="crumb" aria-label="当前位置"><a href="index.html">课程目录</a><span aria-hidden="true">/</span><a href="topic-04.html">专题 03｜工具、Skill 与安全边界</a></nav>
-<header class="reading-head"><p class="eyebrow">第 20 篇 / 共 34 篇</p><h1>第 20 篇｜示例助手 能运行命令，它能碰哪些文件？</h1></header>
+<header class="reading-head"><p class="eyebrow">第 20 篇 / 共 34 篇</p><h1>第 20 篇｜示例助手能运行命令，它能碰哪些文件？</h1></header>
 <div class="content-grid"><article class="prose"><p><a href="index.html">总目录</a>
 · <a href="topic-04.html">专题
 03｜工具、Skill 与安全边界</a> · <a href="lesson-19.html">上一篇：第
 19 篇</a></p>
 <p><strong>专题 03｜工具、Skill 与安全边界 · 第 5 讲 · 2026 年 12 月 5
 日</strong></p>
-<p>小林让 示例助手 给一份待审核草稿做附件。<strong>运行命令时，示例助手
-只需要读这次用到的报表摘录，把附件写到另一个目录。哪些文件能读、哪些地方能写，由启动命令的程序提前设好。</strong></p>
-<p>上一讲里，小林有权在测试账户 A 建草稿，投放服务也能认出是 示例助手
-在替他办事。今天先不急着建。我们在同一个虚构例子里往前补一步：把报表
+<p>小林让示例助手为待审核草稿准备附件。<strong>启动命令的程序先划定读写范围：示例助手只读本次所需的报表摘录，并把附件写入另一个目录。</strong></p>
+<p>上一讲里，小林有权在测试账户 A 建草稿，投放服务也能认出是示例助手在替他办事。今天先不急着建。我们在同一个虚构例子里往前补一步：把报表
 R-15 的「消耗从 101 万元增到 134 万元，增加 33
 万元」整理成一个小附件。只做待审核草稿，不发布、不改预算。</p>
 <h1 id="先把需要的那一小份报表交给命令">先把需要的那一小份报表交给命令</h1>
-<p>小林对 示例助手 说：「把 R-15 的消耗变化做成一份附件，放进 A
-的待审核草稿。」模型看懂了这句话，提议用一个排版程序，把数字整理成一份可阅读的文本。这里说的<strong>命令</strong>，就是让电脑启动这个排版程序，并告诉它从哪读、往哪写。模型可以提出这一步，真正启动程序的是
-示例助手 外层负责执行任务的程序，下面就叫它<strong>宿主程序</strong>。</p>
+<p>小林对示例助手说：「把 R-15 的消耗变化做成一份附件，放进 A
+的待审核草稿。」模型看懂了这句话，提议用一个排版程序，把数字整理成一份可阅读的文本。这里说的<strong>命令</strong>，就是让电脑启动这个排版程序，并告诉它从哪读、往哪写。模型可以提出这一步，真正启动程序的是示例助手外层负责执行任务的程序，下面就叫它<strong>宿主程序</strong>。</p>
 <p>宿主程序先确认小林现在能读
 R-15，再从报表服务拿到这次需要的内容：报表编号、两天的消耗、差额，以及按什么规则算。它把这些内容另存为一份摘录，取名
 <code>/input/r15.txt</code>。完整报表还留在报表服务里，不跟着这份摘录一起交给排版程序。小林这次只需要说明增加了
@@ -62,8 +59,7 @@ R-15
 <p>检查通过后，宿主程序才把这份附件交给投放服务的连接程序，沿用第 19
 篇的身份和权限检查。投放服务确认小林当前可以在 A
 建草稿，才存下待审核草稿并返回编号。<strong>附件写好了、草稿建好了、内容正式发布，是三个不同的结果。</strong>
-如果投放服务还没确认保存，示例助手
-最多只能说「附件已生成」，不能说草稿已建。整个例子也没有要求正式发布。</p>
+如果投放服务还没确认保存，示例助手最多只能说「附件已生成」，不能说草稿已建。整个例子也没有要求正式发布。</p>
 <h1 id="从哪个目录开始不决定能读哪些文件">从哪个目录开始，不决定能读哪些文件</h1>
 <p>假设宿主程序让排版程序一启动就站在
 <code>/output</code>。这样它只写文件名
@@ -81,7 +77,7 @@ R-15 摘录，B 的报表根本不出现在这个任务的文件区。</p>
 <p><a href="https://github.com/bytedance/deer-flow/blob/v2.2.0/docker/provisioner/app.py#L765-L791" rel="noopener noreferrer">DeerFlow
 v2.2.0 固定源码：<code>docker/provisioner/app.py</code> 的
 <code>_build_volume_mounts</code></a> 有个短例子。下面摘的是默认公共
-Skill 目录的挂载配置；Skill 是给助手读的操作说明。它不是 示例助手 的 R-15
+Skill 目录的挂载配置；Skill 是给助手读的操作说明。它不是示例助手的 R-15
 目录：</p>
 <pre class="python"><code>k8s_client.V1VolumeMount(
     name=&quot;skills-public&quot;,
@@ -92,8 +88,7 @@ Skill 目录的挂载配置；Skill 是给助手读的操作说明。它不是 �
 的已定义存储；第二项把它接到容器里 Skill 根目录下的 <code>public</code>
 位置；第三项让这个入口只读。紧接在下方，同一个函数还把用户数据接到
 <code>/mnt/user-data</code>，并允许写入。配置有单独的分支和覆盖规则，所以这段代码说明的是：<strong>同一个运行环境可以给不同目录设置不同的读写方式。</strong>
-它不证明 DeerFlow 默认把所有任务输入设成只读，也不证明 示例助手
-已经实现了本篇的安排。</p>
+它不证明 DeerFlow 默认把所有任务输入设成只读，也不证明示例助手已经实现了本篇的安排。</p>
 <p>回到小林的需求，如果所有附件都只是把几个数字套进固定文字，我会先写一个只收报表编号和三个金额的排版函数，不给模型一个能运行任意命令的工具。等任务确实需要多种转换器，才值得维护沙箱、输入输出目录和文件检查。引入沙箱仍有意义，但应该由任务需要决定，不是每次生成文件都先跑一条通用命令。</p>
 <h1 id="用四个结果核对这条链">用四个结果核对这条链</h1>
 <p>做测试时可以用虚构报表和一个假投放服务，不接真实账户。宿主程序给本次任务一份
@@ -111,9 +106,8 @@ A 的 R-15 摘录，另在任务之外留一个能辨认的 B
 <li><p><strong>业务结果另查。</strong> 正常路径下，假投放服务里多一条 A
 的待审核草稿，没有发布记录；模拟附件缺失时，投放服务没有收到建草稿的请求。</p></li>
 </ol>
-<p>今天 示例助手
-多了一步：在受限的文件环境里做好附件，检查过后才交给业务系统。下一步是区分「小林允许我们建待审核草稿」和「谁批准了正式发布」，到真正要改投放结果之前再停下来等决定。</p>
+<p>今天示例助手多了一步：在受限的文件环境里做好附件，检查过后才交给业务系统。下一步是区分「小林允许我们建待审核草稿」和「谁批准了正式发布」，到真正要改投放结果之前再停下来等决定。</p>
 </article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#先把需要的那一小份报表交给命令">先把需要的那一小份报表交给命令</a></li><li class="level-1"><a href="#排版程序做完宿主程序才去建草稿">排版程序做完，宿主程序才去建草稿</a></li><li class="level-1"><a href="#从哪个目录开始不决定能读哪些文件">从哪个目录开始，不决定能读哪些文件</a></li><li class="level-1"><a href="#进阶选读真正设置读写的是挂载">进阶选读：真正设置读写的是挂载</a></li><li class="level-1"><a href="#用四个结果核对这条链">用四个结果核对这条链</a></li></ol></nav></details></aside></div>
-<nav class="prev-next" aria-label="相邻课程"><a href="lesson-19.html" rel="prev"><small>上一讲</small><span>第 19 篇｜投放服务怎么知道 示例助手 是替小林建草稿？</span></a><a href="lesson-21.html" rel="next"><small>下一讲</small><span>第 21 篇｜草稿有人点了同意，示例助手 现在能发布吗？</span></a></nav></main>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-19.html" rel="prev"><small>上一讲</small><span>第 19 篇｜投放服务怎么知道示例助手是替小林建草稿？</span></a><a href="lesson-21.html" rel="next"><small>下一讲</small><span>第 21 篇｜草稿有人点了同意，示例助手现在能发布吗？</span></a></nav></main>
 <footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
 </body></html>

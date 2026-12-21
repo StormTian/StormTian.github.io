@@ -44,7 +44,7 @@ def shell(title, body, *, site=None, page_type="lesson", search="", source_scrip
     body_class = "lesson-page " + ("study-directory" if page_type!="lesson" else "study-reading")
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f8f3"><meta name="referrer" content="no-referrer">{extra_head}<title>{e(title)}</title>{style(prefix)}
 {source_script}<script src="{prefix}study-web/study.js?v=routes-1" defer></script></head><body class="{body_class}">
-<a class="skip" href="#ui-content">跳到正文</a><header class="mast"><div><a class="brand" href="index.html">{e(brand)}</a><nav aria-label="站点导航">{global_link}{series_link}{action}</nav></div></header>
+<a class="skip" href="#ui-content">跳转到正文</a><header class="mast"><div><a class="brand" href="index.html">{e(brand)}</a><nav aria-label="站点导航">{global_link}{series_link}{action}</nav></div></header>
 {search}{body}
 <footer>Agent 工程学习站 · 公开学习资料</footer></body></html>'''
 
@@ -54,8 +54,8 @@ def search_ui(src, site, directory):
         scripts = '<script src="search-index.js" defer></script><script src="site.js" defer></script>'
         dialog = match(r'(<dialog id="ui-search".*?</dialog>)',src,"")
         if not dialog:
-            dialog = ('<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel"><div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close">关闭</button></div><label class="sr-only" for="ui-query">搜索标题与正文</label><input type="search" id="ui-query" placeholder="搜索标题与正文"><p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol></div></dialog>')
-        action = '<button type="button" class="search-trigger" id="ui-search-open">搜课程 <kbd>/</kbd></button>'
+            dialog = ('<dialog id="ui-search" aria-labelledby="ui-search-title"><div class="search-panel"><div class="search-head"><h2 id="ui-search-title">搜索课程</h2><button type="button" id="ui-search-close">关闭</button></div><label class="sr-only" for="ui-query">搜索标题或正文</label><input type="search" id="ui-query" placeholder="搜索标题或正文"><p id="ui-search-status" role="status"></p><ol id="ui-search-results" class="search-results"></ol></div></dialog>')
+        action = '<button type="button" class="search-trigger" id="ui-search-open">搜索课程 <kbd>/</kbd></button>'
     if site=="agent-authorization" and directory and 'id="search"' in src:
         scripts = '<script src="search.js" defer></script><script src="site.js" defer></script>'
     return dict(search=dialog, source_script=scripts, action=action)
@@ -85,15 +85,15 @@ def section_ids(body):
 def review_html(r):
     r=validated_review(r)
     opts=''.join(f'<label class="review-option"><input type="radio" name="study-q-1" value="{i}"><span>{e(o)}</span></label>' for i,o in enumerate(r["options"]))
-    return f'''<details class="lesson-review" id="after-class-review"><summary><span class="review-summary-text"><span class="review-heading">课后回顾</span><span class="review-meta">一道判断题 · 一道迁移题</span></span><span class="review-toggle" aria-hidden="true"></span></summary>
-<div class="review-body" id="review-body" data-lesson-review><div class="review-progress" data-review-progress hidden><label for="study-progress">判断题进度</label><div class="review-progress-line"><progress id="study-progress" max="1" value="0"></progress><span data-review-count>已作答 0 / 1</span></div></div>
-<noscript><p>如要在本页判分，请启用 JavaScript。</p></noscript>
-<fieldset class="review-question" data-review-question data-answer="{r['answer']}"><legend><span class="review-number">01</span> 做判断</legend>
+    return f'''<details class="lesson-review" id="after-class-review"><summary><span class="review-summary-text"><span class="review-heading">课后回顾</span><span class="review-meta">1 道判断题，1 道应用题</span></span><span class="review-toggle" aria-hidden="true"></span></summary>
+<div class="review-body" id="review-body" data-lesson-review><div class="review-progress" data-review-progress hidden><label for="study-progress">判断题进度</label><div class="review-progress-line"><progress id="study-progress" max="1" value="0"></progress><span data-review-count>已答 0 / 1 题</span></div></div>
+<noscript><p>无法在此页检查答案。启用 JavaScript 后重试。</p></noscript>
+<fieldset class="review-question" data-review-question data-answer="{r['answer']}"><legend><span class="review-number">01</span> 判断题</legend>
 <p id="study-question">{e(r['q'])}</p><div role="group" aria-labelledby="study-question" class="review-options">{opts}</div>
-<div class="review-actions" hidden><button type="button" class="button" data-review-submit>检查答案</button><button type="button" class="review-reset" data-review-reset hidden>重做</button><button type="button" class="review-advance" data-review-next="recap" hidden>做迁移题 <span aria-hidden="true">→</span></button></div>
+<div class="review-actions" hidden><button type="button" class="button" data-review-submit>检查答案</button><button type="button" class="review-reset" data-review-reset hidden>重做</button><button type="button" class="review-advance" data-review-next="recap" hidden>查看应用题 <span aria-hidden="true">→</span></button></div>
 <p class="review-result" role="status" data-review-result></p><p class="review-analysis" data-review-analysis hidden><strong>解析：</strong>{e(r['analysis'])}</p></fieldset>
-<section class="review-context review-wrap" aria-labelledby="review-close-title"><h3 id="review-close-title" tabindex="-1">换个场景想一想</h3><p>{e(r['transfer'])}</p>
-<details class="review-reference"><summary>想好后，再看参考说法</summary><p>{e(r['reference'])}</p></details></section></div></details>'''
+<section class="review-context review-wrap" aria-labelledby="review-close-title"><h3 id="review-close-title" tabindex="-1">应用题</h3><p>{e(r['transfer'])}</p>
+<details class="review-reference"><summary>查看参考答案</summary><p>{e(r['reference'])}</p></details></section></div></details>'''
 
 def shell_lesson(p, src, site, neighbors, reviewed=None):
     title=plain(match(r'<h1[^>]*>(.*?)</h1>',src))
@@ -129,7 +129,7 @@ def shell_lesson(p, src, site, neighbors, reviewed=None):
     if site=="agent-weekly" and p.stem.startswith("weekly-"): badge=p.stem.removeprefix("weekly-")
     if site=="cognitive-nightly" and p.stem.startswith("zpd-"): badge=p.stem.removeprefix("zpd-") if p.stem!="zpd-reading-guide" else "系列导读"
     short=re.sub(r'^(?:第\s*\d+\s*篇|D\d+)\s*[｜|]\s*',"",title)
-    qlink='<a href="#review-body">直接做课后回顾 <span aria-hidden="true">↘</span></a>' if reviewed else ''
+    qlink='<a href="#review-body">开始课后回顾 <span aria-hidden="true">↘</span></a>' if reviewed else ''
     old_ids=section_ids(src)
     retained=section_ids(article)|{"ui-content","main","ui-search","ui-search-title","ui-search-open","ui-search-close","ui-query","ui-search-status","ui-search-results"}
     # Preserve legacy anchors that sat outside the original prose or heading.
@@ -155,15 +155,15 @@ def index_page(p,src,site):
 
 def portal(counts):
     cards=[
-        ("agentsphere/","系统日读", "AgentSphere 技术日读","运行时、上下文、发布、评估，按主题逐篇推进。",f"{counts['agentsphere']} 篇"),
-        ("agent-authorization/","专项课程","Agent 授权工程","跟一个 Go 模拟项目，理解任务授权、审批与撤权。",f"{counts['agent-authorization']} / 60 篇"),
+        ("agentsphere/","系统日读", "AgentSphere 技术日读","按主题学习运行时、上下文、发布和评估。",f"{counts['agentsphere']} 篇"),
+        ("agent-authorization/","专项课程","Agent 授权工程","用一个 Go 模拟项目学习任务授权、审批和撤权。",f"{counts['agent-authorization']} / 60 篇"),
         ("agent-dev-picks/","不定期精选","Agent 开发精选","公开课、工程复盘和代码阅读的中文导学。",f"{counts['agent-dev-picks']} 篇"),
-        ("agent-weekly/","每周追踪","开源 Agent 产品与运行时演进周报","正式发布、运行机制与迁移取舍，另列预发布观察。",f"{counts['agent-weekly']} 期"),
-        ("cognitive-nightly/","每日夜读","认知边界夜读","从熟悉的案例出发，读一篇原文，再换个场景自己判断。",f"{counts['cognitive-nightly']} 篇"),
+        ("agent-weekly/","每周追踪","开源 Agent 产品与运行时演进周报","跟踪正式发布，分析运行机制和迁移取舍。预发布另列。",f"{counts['agent-weekly']} 期"),
+        ("cognitive-nightly/","每日夜读","认知边界夜读","每晚读一篇原文，再用一个新案例检验理解。",f"{counts['cognitive-nightly']} 篇"),
         ("kv-cache/","专题攻略","KV Cache 工程攻略","注意力原理、三家 API、前缀复用和服务取舍。","专题参考"),
     ]
     links=''.join(f'<a class="portal-card" href="{path}"><small>{kind} · {count}</small><strong>{title}</strong><span>{description}</span></a>' for path,kind,title,description,count in cards)
-    body=f'''<main class="study-index" id="ui-content"><section class="hero"><div><p class="eyebrow">工作总站 · 学习资源</p><h1>Agent 工程学习站</h1><p class="lead">按方向找到你的讲义、课后回顾和技术专题。站内练习使用模拟案例。</p></div></section><section aria-labelledby="catalog"><h2 id="catalog">课程总目录</h2><div class="portal-grid">{links}</div></section><section class="portal-routes" aria-labelledby="portal-routes"><h2 id="portal-routes">按路线学习</h2><div class="route-links"><a href="agentsphere/#专题目录">AgentSphere 专题路线</a><a href="agent-authorization/#roadmap">授权工程 60 天路线</a><a href="agent-authorization/#源头与进阶阅读">授权工程参考资料</a></div></section></main>'''
+    body=f'''<main class="study-index" id="ui-content"><section class="hero"><div><p class="eyebrow">公开学习资料</p><h1>Agent 工程学习站</h1><p class="lead">按主题查找讲义和专题。站内练习使用模拟案例。</p></div></section><section aria-labelledby="catalog"><h2 id="catalog">课程总目录</h2><div class="portal-grid">{links}</div></section><section class="portal-routes" aria-labelledby="portal-routes"><h2 id="portal-routes">按路线学习</h2><div class="route-links"><a href="agentsphere/#专题目录">AgentSphere 专题路线</a><a href="agent-authorization/#roadmap">授权工程 60 天路线</a><a href="agent-authorization/#源头与进阶阅读">授权工程参考资料</a></div></section></main>'''
     return shell("Agent 工程学习站｜工作总站",body,page_type="index")
 
 def apply_layout(out, editorial, dynamic=None):

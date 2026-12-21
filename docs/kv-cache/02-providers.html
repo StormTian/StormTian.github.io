@@ -4,7 +4,7 @@
 <body class="lesson-page kv-page study-reading">
 <a class="skip" href="#main">跳到正文</a><header class="mast"><div><a class="brand" href="index.html">KV Cache 工程攻略</a><nav aria-label="站点导航"><a href="../">总目录</a><a href="index.html#toc">学习路线</a><a href="index.html#lab">前缀演练</a></nav></div></header>
 <main class="lesson-layout" id="main"><article class="reading lesson"><header class="lesson-title"><p class="lesson-breadcrumb"><a href="index.html#toc">KV Cache 专题</a><span aria-hidden="true">/</span> 第 02 章</p><p class="lesson-edition"><span>第 02 章</span> 共 5 章</p><h1 id="三家-api缓存头怎么排边界怎么找状态在哪">三家 API：缓存头怎么排、边界怎么找、状态在哪</h1><div class="lesson-quick"><a href="index.html#references">查参考资料</a></div></header>
-<div class="study-prose"><p>核验日期：2026-12-17。以下只谈商业 API，<strong>不把 ChatGPT、Claude 或 Gemini 消费端，也不把同一模型的其他云托管方式当同一个合约</strong>。模型名、门槛、计费和数据政策以上线时官方文档为准。</p>
+<div class="study-prose"><p>核验日期：2026-12-17。本章只比较商业 API。<strong>ChatGPT、Claude 和 Gemini 的消费端，以及同一模型的其他云托管方式，可能适用不同规则。</strong> 上线前，按官方文档核对模型名称、缓存门槛、计费和数据政策。</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -44,9 +44,9 @@
 <h2 id="openai先分清-gpt-5.6-之后和之前">OpenAI｜先分清 GPT-5.6 之后和之前</h2>
 <p><a href="https://developers.openai.com/api/docs/guides/prompt-caching">Prompt caching 指南</a> · <a href="https://developers.openai.com/api/docs/guides/your-data">API 数据控制</a></p>
 <p><strong>怎么排。</strong> 指南对模型渲染上下文的示意是：服务方隐藏内容 → tools → developer → 对话上下文。保持工具列表、顺序和 schema；把稳定说明放进首组 developer 消息的 input，把当次问题和时间戳后置。<strong>从 GPT-6.2 开始</strong>，顶层 instructions 放在 input 后且按未缓存输入计费；需要反复利用的说明放 developer 输入，而不是因为字段叫 instructions 就默认缓存。图片预处理和压缩、结构化输出、推理配置、历史压缩都可能改变可复用边界；完整 JSON 的键顺序不是模型序列。</p>
-<p><strong>公开算法。</strong> 文档公开了两个不同的查找阶段。先按模型、负载、机器容量和初始 token 的 hash 等选择机器；然后从较长的合格边界向短处找该机上仍有效的精确前缀。这两个 hash/查找点不能混为一谈。GPT-5.6+ 的隐式模式默认锚最新合格消息末尾（用户消息、连续工具返回组最后一条、初始连续 developer 组最后一条）；可显式把标记放在稳定 input_text 的末尾。每请求最多四个写入槽；隐式占一槽。显式-only 可避免把波动尾部写入。GPT-5.5/Pro 的隐式断点是每 2,048 token，其他更早模型的间距因型号而异；早期 usage 向下取整到 128 是<strong>报告口径，不是 GPU 页大小</strong>。GPT-5.6+ 要求 1,024 个可见输入 token。未公开：生产索引所用数据结构、hash 具体函数、KV 页尺寸、驱逐与内部副本协议。</p>
+<p><strong>公开算法。</strong> 文档区分两个阶段：先根据模型、负载、机器容量及初始 token 的哈希等信息选择机器，再在该机器上从较长的合格边界向较短的边界查找仍有效的精确前缀。路由与前缀查找是两项操作。GPT-5.6+ 的隐式模式默认锚最新合格消息末尾（用户消息、连续工具返回组最后一条、初始连续 developer 组最后一条）；可显式把标记放在稳定 input_text 的末尾。每请求最多四个写入槽；隐式占一槽。显式-only 可避免把波动尾部写入。GPT-5.5/Pro 的隐式断点是每 2,048 token，其他更早模型的间距因型号而异；早期 usage 向下取整到 128 是<strong>报告口径，不是 GPU 页大小</strong>。GPT-5.6+ 要求 1,024 个可见输入 token。未公开：生产索引所用数据结构、hash 具体函数、KV 页尺寸、驱逐与内部副本协议。</p>
 <p><strong>存放与隔离。</strong> 官方描述状态在单机，可能有 GPU 本地存储上的加密 K/V 张量，而非可下载的聊天文本；不跨组织和区域处理边界复用。GPT-5.6 前稳定 prompt_cache_key 可提高路由亲和性，不是机器绑定；新版它不必用于优化路由，可用来分开客户缓存统计和复用。它不是业务身份凭证，不要传明文用户资料。较早代的 prompt_cache_retention 与新版 Responses 的 prompt_cache_options.ttl 分开看。新版 30m / 12h 是最低计费覆盖约定，不承诺每次真复用张量或降低延迟；ZDR 要按组织和模型核验，不用旧指南概括新型号。</p>
-<p><strong>怎么用。</strong> 长文档一次性反复问：可用显式断点，盯首轮写入和下一轮读取；聊天逐轮增加：先试隐式，不用强行把所有历史缓存下来。先核验 API 路径和 SDK 参数，别把 Responses 的新字段直接复制到 Chat Completions。</p>
+<p><strong>怎么用。</strong> 同一份长文档需要反复查询时，可用显式断点，观察首轮是否写入、下一轮是否读取。对话历史逐轮追加时，可先试隐式缓存，不必缓存整段历史。先核对 API 路径和 SDK 参数，确认 Chat Completions 是否支持所用的 Responses 字段。</p>
 <h2 id="anthropic关键是以前在哪个位置写过">Anthropic｜关键是「以前在哪个位置写过」</h2>
 <p><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Claude Prompt Caching</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching">带工具的缓存</a></p>
 <p><strong>怎么排。</strong> tools → system → messages。举例：稳定工具 schema、稳定说明和手册都不变，把 cache_control 放在最后一段手册，不要放在带时间戳的新问题。这里的 block 是 API 内容块，不是 token 数，也不是显存页。顶层 cache_control 会找最后一个合格块，适合追加型会话；显式标记可放在各自变化频率的边界，总额度最多四个。模型/平台门槛不同；并发冷启动先等首个响应开始，再发后续请求以便命中。</p>

@@ -39,7 +39,7 @@
       .map(e => [e, words.every(w => e.titleNorm.includes(w) || e.metaNorm.includes(w) || e.textNorm.includes(w))
         ? words.reduce((n,w) => n + (e.titleNorm.includes(w) ? 8 : e.metaNorm.includes(w) ? 3 : 1), 0) : -1])
       .filter(([, score]) => score >= 0).sort(([, a], [, b]) => b - a);
-    status.textContent = words.length ? (matches.length ? `找到 ${matches.length} 项` : "没有找到匹配内容，试试更短的词。") : "输入关键词搜索，或从下方直接打开。";
+    status.textContent = words.length ? (matches.length ? `找到 ${matches.length} 项` : "没有匹配结果。换一个更短的关键词再试。") : "输入关键词搜索课程。也可从课程列表选择一篇。";
     results.replaceChildren();
     for (const [e] of matches) {
       if (!/^(index|topic-\d+|lesson-\d+)\.html$/.test(e.path)) continue;

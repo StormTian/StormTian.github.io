@@ -5,7 +5,7 @@
 <a class="skip" href="#main">跳到正文</a><header class="mast"><div><a class="brand" href="index.html">KV Cache 工程攻略</a><nav aria-label="站点导航"><a href="../">总目录</a><a href="index.html#toc">学习路线</a><a href="index.html#lab">前缀演练</a></nav></div></header>
 <main class="lesson-layout" id="main"><article class="reading lesson"><header class="lesson-title"><p class="lesson-breadcrumb"><a href="index.html#toc">KV Cache 专题</a><span aria-hidden="true">/</span> 第 05 章</p><p class="lesson-edition"><span>第 05 章</span> 共 5 章</p><h1 id="怎么验证怎么讲给别人">怎么验证，怎么讲给别人</h1><div class="lesson-quick"><a href="index.html#lab">做前缀演练</a></div></header>
 <div class="study-prose"><h2 id="一个下午做完的对照实验">一个下午做完的对照实验</h2>
-<p><strong>准备：</strong> 只用合成文本，不用公司日志或私有资料。固定 API 面、完整模型 ID、地域/项目、SDK、工具 schema、输入渲染、输出上限和请求节奏。生成超过实际型号门槛的稳定前缀；若端点支持，使用官方 usage/计数而不是字符数估算。每组用新实验盐或全新合成资料独立冷启动，不要加到本该共享的前缀中反复变；控制组跑一遍证明测量接通。记录设备/worker、请求 ID、前缀和模板版本、读取/创建/普通 token 计量、TTFT p50/p95、总耗时、输出 tokens、错误率。当官方不是同一计费口径时，不横向直接拼数。站点下方是教学模拟，<strong>没有调用三家 API</strong>。</p>
+<p><strong>准备：</strong> 使用合成文本，不使用公司日志或私有资料。固定 API 面、完整模型 ID、地域/项目、SDK、工具 schema、输入渲染、输出上限和请求节奏。生成超过实际型号门槛的稳定前缀；若端点支持，使用官方 usage/计数而不是字符数估算。每组用新的实验盐或合成资料独立冷启动。同组应共享的前缀保持不变。先运行一次控制组，确认能采集指标。记录设备/worker、请求 ID、前缀和模板版本、读取/创建/普通 token 计量、TTFT p50/p95、总耗时、输出 tokens、错误率。厂商的计费口径不同时，不直接比较原始计量值。站点下方是教学模拟，<strong>没有调用三家 API</strong>。</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -57,7 +57,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>小型 oMLX 集群可这样验证：</strong> 同一台机器，固定 worker、模型 artifact 与 tokenizer/模板，用 Pi 的两工具合成排障任务做冷/热/重启恢复对照。先验证输出和日志证据没变、写权限不增加，再看首 token/总时间/内存压力/SSD I/O；记录热、磁盘恢复和重新 prefill 各占多少。随后两台机器比较随机、亲和、长度＋队列成本三种路由。权重 4/6/8 bit 和 KV dtype 不要一起换。若更长的前缀只是塞进未使用的工具，不要为了报好看的命中率保留它。</p>
+<p><strong>小型 oMLX 集群可这样验证：</strong> 同一台机器，固定 worker、模型 artifact 与 tokenizer/模板，用 Pi 的两工具合成排障任务做冷/热/重启恢复对照。先验证输出和日志证据没变、写权限不增加，再看首 token/总时间/内存压力/SSD I/O；记录热、磁盘恢复和重新 prefill 各占多少。随后两台机器比较随机、亲和、长度＋队列成本三种路由。权重 4/6/8 bit 和 KV dtype 不要一起换。如果前缀只是因为加入未使用的工具而变长，不要仅为提高命中率保留这些工具。</p>
 <h2 id="分钟讲稿">25 分钟讲稿</h2>
 <ol type="1">
 <li><strong>3 分钟：</strong> 「同一本手册，两道题，为什么第二次更快？」画出固定输入和新问题；说明没缓存答案。</li>

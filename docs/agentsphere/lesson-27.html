@@ -21,11 +21,8 @@
 26 篇</a></p>
 <p><strong>专题 04｜长任务运行时 · 第 5 讲 · 2026 年 12 月 12
 日</strong></p>
-<p><strong>不一定。新机器只接着用已经保存、而且核对得上的结果。</strong>
-在今天的例子里，11 月 25 日的小计已经存好，新机器可以直接用；26
-日的小计只留在旧机器上，要用原来的数据再算一次。</p>
-<p>上一篇讲的是“谁可以交最后的报表”。这篇往前看一步：新来的执行程序乙在交卷之前，到底能从哪里继续？下面仍是虚构的
-示例助手 查数任务 Q-26。</p>
+<p><strong>新机器不必一律重算，只复用已保存且能核对的结果。</strong> 本例中，11 月 25 日的小计已保存，新机器可以直接复用。26 日的小计只在旧机器上，新机器要用原数据重算。</p>
+<p>上一篇讲的是“谁可以交最后的报表”。这篇往前看一步：新来的执行程序乙在交卷之前，到底能从哪里继续？下面仍是虚构的示例助手查数任务 Q-26。</p>
 <h1 id="甲算了两天但只存好了一天">甲算了两天，但只存好了一天</h1>
 <p>小林问 示例助手：“11 月 26 日的 iOS 广告消耗，比 25
 日多了多少？两天都包含已用掉的赠送额度。”查数服务把两天的日期、计算规则，以及本次使用的那一版数据记在任务
@@ -60,7 +57,7 @@ Q-26 记下的同一版数据，只重算 26 日，得到 134
 <code>emptyDir</code> 是这一个 Pod 的临时文件夹：同一个 Pod
 里的容器崩溃重启，文件通常还在；Pod
 从所在节点移除后，这份数据会被删除。<strong>不能拿“程序重启后还在”去证明“换一个
-Pod 还能读到”。</strong> 这只是对照，不代表 示例助手 已使用这种存储。<a href="https://v1-35.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir" rel="noopener noreferrer">Kubernetes
+Pod 还能读到”。</strong> 这只是对照，不代表示例助手已使用这种存储。<a href="https://v1-35.docs.kubernetes.io/docs/concepts/storage/volumes/#emptydir" rel="noopener noreferrer">Kubernetes
 v1.35：emptyDir</a></p>
 <h1 id="选读怎样验收只重算了一半">选读：怎样验收只重算了一半</h1>
 <p>用两份小数据模拟这个过程：先保存 25 日的小计和记录，让旧程序在 26
@@ -70,6 +67,6 @@ v1.35：emptyDir</a></p>
 <p>再试一次让原始输入不可用：期待的结果不是另一个数字，而是明确告知无法续算。这两项一起验收，才能证明程序既接得上已有成果，也不会在缺证据时交出错误答案。</p>
 <p>这篇补上了换机续算这一块。下一篇把等审批、查进度、停止、接手和交付放到同一条时间线上，看一套任务记录怎样把它们串起来。</p>
 </article><aside><details class="toc" open><summary>本页目录</summary><nav aria-label="本页章节"><ol><li class="level-1"><a href="#甲算了两天但只存好了一天">甲算了两天，但只存好了一天</a></li><li class="level-1"><a href="#乙能打开哪一份就从哪一步接">乙能打开哪一份，就从哪一步接</a></li><li class="level-1"><a href="#原来的数据也打不开就不能硬凑答案">原来的数据也打不开，就不能硬凑答案</a></li><li class="level-1"><a href="#进阶先存下结果再记哪一步可以跳过">进阶：先存下结果，再记哪一步可以跳过</a></li><li class="level-1"><a href="#选读怎样验收只重算了一半">选读：怎样验收只重算了一半</a></li></ol></nav></details></aside></div>
-<nav class="prev-next" aria-label="相邻课程"><a href="lesson-26.html" rel="prev"><small>上一讲</small><span>第 26 篇｜同一份报表算了两次，示例助手 该收哪一份？</span></a><a href="lesson-28.html" rel="next"><small>下一讲</small><span>第 28 篇｜示例助手 跑到一半停了，接手时先看哪几条记录？</span></a></nav></main>
+<nav class="prev-next" aria-label="相邻课程"><a href="lesson-26.html" rel="prev"><small>上一讲</small><span>第 26 篇｜同一份报表算了两次，示例助手该收哪一份？</span></a><a href="lesson-28.html" rel="next"><small>下一讲</small><span>第 28 篇｜示例助手跑到一半停了，接手时先看哪几条记录？</span></a></nav></main>
 <footer class="footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">A</span>Agent 工程课</a><span>课程阅读与离线查找</span></div></footer>
 </body></html>

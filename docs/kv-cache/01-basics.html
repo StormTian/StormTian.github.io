@@ -4,16 +4,16 @@
 <body class="lesson-page kv-page study-reading">
 <a class="skip" href="#main">跳到正文</a><header class="mast"><div><a class="brand" href="index.html">KV Cache 工程攻略</a><nav aria-label="站点导航"><a href="../">总目录</a><a href="index.html#toc">学习路线</a><a href="index.html#lab">前缀演练</a></nav></div></header>
 <main class="lesson-layout" id="main"><article class="reading lesson"><header class="lesson-title"><p class="lesson-breadcrumb"><a href="index.html#toc">KV Cache 专题</a><span aria-hidden="true">/</span> 第 01 章</p><p class="lesson-edition"><span>第 01 章</span> 共 5 章</p><h1 id="一次推理怎么省掉前缀计算">一次推理怎么省掉前缀计算？</h1><div class="lesson-quick"><a href="index.html#lab">做前缀演练</a></div></header>
-<div class="study-prose"><p><strong>结论：缓存的是模型读过前缀之后留下的中间状态，不是上一次答案。共同前缀只是上限，真正能复用多少，还要看它以前是否写入、仍然可用、又是否能被此次请求找到。</strong></p>
+<div class="study-prose"><p><strong>KV Cache 保存模型处理前缀时产生的中间状态，不保存上一次答案。可复用的长度不会超过共同前缀；这段状态还必须已经写入、仍然有效，并且能被本次请求找到。</strong></p>
 <h2 id="先看这两次请求">先看这两次请求</h2>
-<p>假设一套客服助手每次都要读同一份 8,000 token 的手册。第一次问退款，第二次问保修。把固定说明和手册放在前面，两次都先读同样的上下文。如果第一次缓存成功，第二次有机会跳过这 8,000 token 对应的部分预填充计算，再接着读新问题。若两次把不同的时间戳放在手册前，虽然手册一字未改，它已不处在共同前缀中。用相同 JSON 字符串不是目标：真正参与比较的是服务渲染的模型输入，含角色边界、工具、图片处理、隐藏内容及影响输入的设置。</p>
+<p>假设一套客服助手每次都要读同一份 8,000 token 的手册。第一次问退款，第二次问保修。把固定说明和手册放在前面，两次都先读同样的上下文。如果第一次缓存成功，第二次有机会跳过这 8,000 token 对应的部分预填充计算，再接着读新问题。如果两次请求在手册前放了不同的时间戳，即使手册完全相同，也不再属于共同前缀。服务比较的是渲染后的模型输入，不是原始 JSON。比较范围包括角色边界、工具、图片处理、隐藏内容及影响输入的设置。</p>
 <pre class="text"><code>A： [稳定角色][稳定工具][手册 v3] [退款？]
 B： [稳定角色][稳定工具][手册 v3] [保修？]
      └────── 理论最长公共前缀 ──────┘
 C： [稳定角色][改版工具][手册 v3] [保修？]
      └─实际相同部分更早结束；不能从手册接着拼起来</code></pre>
 <h2 id="qkv-分别干什么">Q、K、V 分别干什么？</h2>
-<p>在常见的因果 Transformer 里，每层把当前位置的表示投影为 Q、K、V。可以先把 Q 理解为「我要找什么」，K 理解为「拿什么和我比较」，V 理解为「取回什么信息」。因果遮罩让前面的 token 看不到后来追加的 token，因此同模型、同前文、同位置等条件下，前缀各层的 K/V 状态可以继续用。新的 token 仍需要计算自己的 Q/K/V，并且注意力仍可能读取过去的 K/V。KV 命中省的是重算，不是绕过上下文窗口，也不是保证解码每秒 token 变多。输出仍需生成；采样也不会因为用了缓存就变成确定性。</p>
+<p>在常见的因果 Transformer 里，每层把当前位置的表示投影为 Q、K、V。可以先把 Q 理解为「我要找什么」，K 理解为「拿什么和我比较」，V 理解为「取回什么信息」。因果遮罩让前面的 token 看不到后来追加的 token，因此同模型、同前文、同位置等条件下，前缀各层的 K/V 状态可以继续用。新的 token 仍需要计算自己的 Q/K/V，并且注意力仍可能读取过去的 K/V。KV Cache 命中时，模型可以少算一遍前缀。上下文窗口的限制不变，解码每秒生成的 token 数也不一定提高。模型仍须生成输出，采样也不会因此变得确定。</p>
 <ul>
 <li><strong>Prefill，预填充：</strong> 把输入读一遍，得到各层 KV；通常影响首 token 时间 TTFT。</li>
 <li><strong>Decode，解码：</strong> 逐步生成并追加新的 KV；长上下文仍可能受读取 KV 的带宽和显存压力限制。</li>
