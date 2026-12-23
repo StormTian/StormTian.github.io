@@ -175,3 +175,40 @@
 @media(max-width:37rem) {
   .route-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Quiet UI: use hierarchy, spacing and affordance instead of repeated labels. */
+.study-index .hero {
+  padding: 0 0 1.35rem; border: 0; border-radius: 0; background: none;
+  border-bottom: 1px solid var(--line-soft, #dce3dd);
+  align-items: baseline; justify-content: space-between; gap: .6rem 1.5rem;
+  margin-bottom: 1.35rem;
+}
+.study-index .hero > div { min-width: 0; }
+.study-index .hero h1 { margin: 0; }
+.study-index .hero .lead { margin: .65rem 0 0; }
+.study-index .hero-index { padding: 0; border: 0; background: none; gap: .9rem; }
+.study-index .hero-index strong { font-size: 1.1rem; }
+.study-index .portal-heading { border: 0; padding-bottom: .1rem; margin-bottom: 1.25rem; }
+.portal-card { min-height: 6.4rem; align-content: center; gap: .4rem; padding: 1.2rem 1.35rem; }
+.portal-card strong { line-height: 1.4; font-size: 1.16rem; }
+.portal-card small, .directory-count { color: #53685c; font-weight: 500; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.portal-card:hover { box-shadow: none; background: #f6faf7; }
+.lesson-title { padding-bottom: 1.25rem; }
+.lesson-date { color: var(--muted); font-size: .9rem; margin: .45rem 0 0; font-variant-numeric: tabular-nums; }
+.lesson-breadcrumb { margin-bottom: .85rem; }
+.lesson-edition > span:first-child { background: none; border: 0; padding: 0; color: var(--muted); }
+.lesson-toc { margin-top: 4rem; }
+.lesson-quick a { padding: .2rem 0; background: none; }
+.lesson-quick a:hover { background: none; }
+.review-toggle::before, .lesson-review[open] > summary .review-toggle::before { content: none; }
+.review-toggle { padding: .35rem; }
+.lesson-review { box-shadow: none; }
+.review-number { padding: 0; width: auto; background: none; }
+.chapter-number { margin-right: .35rem; color: var(--muted); font-size: .88em; font-variant-numeric: tabular-nums; }
+.study-index .private-search { margin: .75rem 0 1.25rem; }
+#knowledge-status:empty, #knowledge-results:empty { margin: 0; }
+@media (max-width: 38rem) {
+  .study-index .hero { padding: 0 0 1rem; }
+  .portal-card { min-height: 5rem; padding: 1rem; }
+  .study-index .portal-heading { padding-bottom: .1rem; }
+}

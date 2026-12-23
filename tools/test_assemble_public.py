@@ -55,13 +55,30 @@ class PublicNavigation(unittest.TestCase):
             for site in ("agent-authorization", "agentsphere", "agent-dev-picks"):
                 self.assertIn("更新索引", read(site + "/updates.html"))
 
-    def test_empty_queue_leaves_baseline_unchanged(self):
+    def test_empty_queue_preserves_routes_and_applies_quiet_layout(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "site"
-            subprocess.run([sys.executable, ROOT / "tools/assemble_public.py", ROOT / "docs", Path(tmp) / "empty", out], check=True)
+            docs = ROOT / "docs"
+            subprocess.run([sys.executable, ROOT / "tools/assemble_public.py", docs, Path(tmp) / "empty", out], check=True)
+            def routes(root):
+                return {p.relative_to(root) for p in root.rglob("*.html")}
+            self.assertEqual(routes(docs), routes(out))
             for site in ("agent-authorization", "agentsphere", "agent-dev-picks", "kv-cache"):
                 filename = Path(site) / "index.html"
-                self.assertEqual((out / filename).read_bytes(), (ROOT / "docs" / filename).read_bytes())
+                transformed = (out / filename).read_text()
+                self.assertIn("quiet-1", transformed)
+                self.assertNotIn('class="hero-mono"', transformed)
+            portal = (out / "index.html").read_text()
+            self.assertEqual(portal.count('class="portal-card"'), 6)
+            self.assertNotIn("系统日读 ·", portal)
+            self.assertNotIn("按主题查找讲义和专题", portal)
+            lessons = (out / "agentsphere/index.html").read_text()
+            self.assertNotIn('aria-hidden="true">阅读</span>', lessons)
+            self.assertIn('href="#topic-01"', lessons)
+            # Negative control: untransformed source does not have the quiet layout marker.
+            self.assertNotIn("quiet-1", (docs / "agentsphere/index.html").read_text())
+            for name in ("lab.js", "style.css"):
+                self.assertEqual((out / "kv-cache" / name).read_bytes(), (docs / "kv-cache" / name).read_bytes())
 
 
 if __name__ == "__main__":

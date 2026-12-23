@@ -34,16 +34,16 @@ def validated_review(data):
     return data
 
 def style(prefix):
-    return ''.join(f'<link rel="stylesheet" href="{prefix}study-web/{f}.css?v=routes-1">' for f in ("base","study"))
+    return ''.join(f'<link rel="stylesheet" href="{prefix}study-web/{f}.css?v=quiet-1">' for f in ("base","study"))
 
 def shell(title, body, *, site=None, page_type="lesson", search="", source_script="", action="", extra_head=""):
     prefix = "../" if site else ""
     brand = SERIES[site][0] if site else "Agent 工程学习站"
     global_link = '<a href="../">总目录</a>' if site else ""
-    series_link = f'<a href="index.html">{SERIES[site][1]}</a>' if site and page_type=="lesson" else ""
+    series_link = ""  # The linked section brand already returns to its directory.
     body_class = "lesson-page " + ("study-directory" if page_type!="lesson" else "study-reading")
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f8f3"><meta name="referrer" content="no-referrer">{extra_head}<title>{e(title)}</title>{style(prefix)}
-{source_script}<script src="{prefix}study-web/study.js?v=routes-1" defer></script></head><body class="{body_class}">
+{source_script}<script src="{prefix}study-web/study.js?v=quiet-1" defer></script></head><body class="{body_class}">
 <a class="skip" href="#ui-content">跳转到正文</a><header class="mast"><div><a class="brand" href="index.html">{e(brand)}</a><nav aria-label="站点导航">{global_link}{series_link}{action}</nav></div></header>
 {search}{body}
 <footer>Agent 工程学习站 · 公开学习资料</footer></body></html>'''
@@ -100,7 +100,7 @@ def shell_lesson(p, src, site, neighbors, reviewed=None):
     crumb=match(r'<nav class="crumb"[^>]*>(.*?)</nav>',src,"")
     topic_href=match(r'href="(topic-\d+\.html)"',crumb)
     topic_title=plain(match(r'href="topic-\d+\.html">(.*?)</a>',crumb,""))
-    topic=f'<span aria-hidden="true">/</span><a href="{e(topic_href)}">{e(topic_title or "专题导读")}</a>' if topic_href else ''
+    topic=f'<a href="{e(topic_href)}">{e(topic_title or "专题导读")}</a>' if topic_href else ''
     article=match(r'<article class="(?:prose|post|reading lesson)"[^>]*>(.*?)</article>',src)
     is_topic=p.stem.startswith("topic-")
     if article:
@@ -117,19 +117,21 @@ def shell_lesson(p, src, site, neighbors, reviewed=None):
         article=re.sub(r'<h1[^>]*>.*?</h1>',"",article,count=1,flags=re.S)
         article=re.sub(r'<nav aria-label="前后篇">.*?</nav>',"",article,count=1,flags=re.S)
     if not article or not article.strip(): raise AssertionError(p)
+    # The date in a dated issue title is already visible; avoid a duplicate date row.
+    article=re.sub(r'(<p class="date">)(\d{4}-\d{2}-\d{2})(</p>)',lambda m:"" if m[2] in title else m[0],article,count=1)
     ids=section_ids(article)
     article, outline=normalize_headings(article,ids)
     if reviewed:
         assert "after-class-review" not in ids
-        outline.append(("after-class-review","课后回顾"))
-    toc=''.join(f'<a href="#{e(i)}"><span aria-hidden="true">{n:02d}</span>{e(t)}</a>' for n,(i,t) in enumerate(outline,1))
+        outline.append(("after-class-review","互动自测"))
+    toc=''.join(f'<a href="#{e(i)}">{e(t)}</a>' for i,t in outline)
     aside=f'<nav class="lesson-toc" aria-label="本页目录"><p>本页目录</p>{toc}</nav>' if toc else ''
     n=p.stem.rsplit("-",1)[-1]
     badge=("D"+n if site=="agent-authorization" else "第 "+n+" 篇") if n.isdigit() and not is_topic else ("专题导读" if is_topic else "中文导读")
     if site=="agent-weekly" and p.stem.startswith("weekly-"): badge=p.stem.removeprefix("weekly-")
     if site=="cognitive-nightly" and p.stem.startswith("zpd-"): badge=p.stem.removeprefix("zpd-") if p.stem!="zpd-reading-guide" else "系列导读"
-    short=re.sub(r'^(?:第\s*\d+\s*篇|D\d+)\s*[｜|]\s*',"",title)
-    qlink='<a href="#review-body">开始课后回顾 <span aria-hidden="true">↘</span></a>' if reviewed else ''
+    short=title
+    qlink='<a href="#review-body">互动自测</a>' if reviewed else ''
     old_ids=section_ids(src)
     retained=section_ids(article)|{"ui-content","main","ui-search","ui-search-title","ui-search-open","ui-search-close","ui-query","ui-search-status","ui-search-results"}
     # Preserve legacy anchors that sat outside the original prose or heading.
@@ -139,10 +141,44 @@ def shell_lesson(p, src, site, neighbors, reviewed=None):
     if prev: tail+=f'<a class="lesson-next" href="{e(prev)}" rel="prev"><span>上一篇</span></a>'
     if next_: tail+=f'<a class="lesson-next" href="{e(next_)}" rel="next"><span>下一篇</span></a>'
     reading=f'''<main class="lesson-layout" id="ui-content"><article class="reading lesson" id="main">{keep}
-<header class="lesson-title"><p class="lesson-breadcrumb"><a href="index.html">{e(SERIES[site][1])}</a>{topic}</p><p class="lesson-edition"><span>{e(badge)}</span> {e(SERIES[site][0])}</p><h1>{e(short)}</h1>{f'<div class="lesson-quick">{qlink}</div>' if qlink else ''}</header>
+<header class="lesson-title">{f'<p class="lesson-breadcrumb">{topic}</p>' if topic else ""}<h1>{e(short)}</h1>{f'<p class="lesson-date">{e(badge)}</p>' if re.fullmatch(r"[0-9-]{10}",badge) and badge not in short else ""}{f'<div class="lesson-quick">{qlink}</div>' if qlink else ''}</header>
 <div class="study-prose">{article}</div>{review_html(reviewed) if reviewed else ''}
 <nav class="lesson-end" aria-label="课程导航">{tail}</nav></article>{aside}</main>'''
     return shell(title,reading,site=site,**search_ui(src,site,False))
+
+
+def quiet_index_markup(body, site):
+    """Only simplify redundant presentation scaffolding, not source article content."""
+    body=re.sub(r'<p class="eyebrow(?: hero-tag)?">(?!专题 \d+ · (?:已完成|连载中|待连载))[^<]*</p>', '', body)
+    body=re.sub(r'<span class="hero-mono">[^<]*</span>', '', body)
+    body=re.sub(r'<span class="lesson-end" aria-hidden="true">阅读</span>', '', body)
+    # The first column already carries the lesson number.
+    body=re.sub(r'(<span class="lesson-name">)第\s*\d+\s*篇[｜|]\s*', r'\1', body)
+    body=body.replace('<span class="review-meta">展开查看分段目标</span>', '')
+    body=re.sub(r'<section class="hero">(.*?)</section>', lambda m:
+        '<section class="hero">'+re.sub(r'<p class="topic">[^<]*</p>','',m[1])+'</section>',body,count=1,flags=re.S)
+    if site=='agentsphere':
+        body=body.replace('<p class="hero-copy">按专题浏览课程，或直接搜索标题或正文。</p>','')
+    if site=='agent-weekly':
+        body=re.sub(r'(<h3><a href="weekly-\d{4}-\d{2}-\d{2}\.html">)开源 Agent 产品与运行时演进周报[｜|]\s*',r'\1',body)
+        body=re.sub(r'(<h3><a href="weekly-(\d{4}-\d{2}-\d{2})\.html">\2</a></h3>.*?)<p class="meta"><time datetime="\2">\2</time></p>',r'\1',body,flags=re.S)
+        body=body.replace('<p>本站为公开整理版：保留每期的日期和核验口径，省略私有分析和未纳入站点审核的外链。</p>','')
+    return body
+
+def quiet_kv_markup(src):
+    # Keep chapter numbers as an ordered-list marker and keep learning objectives.
+    src=re.sub(r'<p class="eyebrow">第 (\d+) 章</p>\s*<h3>',r'<h3><span class="chapter-number">\1</span> ',src)
+    src=src.replace('<p class="eyebrow">推理工程 · 5 章专题</p>','')
+    src=src.replace('<p class="kicker">交互演练 · 仅在本机运行</p>','')
+    # Retain the useful chapter position once in reading pages.
+    src=re.sub(r'<p class="lesson-breadcrumb"><a href="index.html#toc">KV Cache 专题</a><span aria-hidden="true">/</span> 第 \d+ 章</p>','',src)
+    src=src.replace('v=routes-1','v=quiet-1')
+    return src
+
+def quiet_day_one(src):
+    src=src.replace('<span>D01</span> 第 1 讲 <span class="edition-total">/ 共 60 讲</span>','D01 / 60')
+    src=src.replace('<span>一篇讲义 · 两道对照题</span>','').replace('直接做课后回顾 <span aria-hidden="true">↘</span>','课后回顾')
+    return src
 
 def index_page(p,src,site):
     title=plain(match(r'<title>(.*?)</title>',src,p.stem))
@@ -151,7 +187,7 @@ def index_page(p,src,site):
     if site=="agentsphere":
         body=body.replace('AGENT COURSE NOTES','Agent 工程课程',1)
         body=body.replace('<article class="prose">','<article class="prose study-prose">',1)
-    return shell(title,f'<main class="study-index" id="ui-content"><span id="main" class="sr-only"></span>{body}</main>',site=site,page_type="index",**search_ui(src,site,True))
+    return shell(title,f'<main class="study-index" id="ui-content"><span id="main" class="sr-only"></span>{quiet_index_markup(body,site)}</main>',site=site,page_type="index",**search_ui(src,site,True))
 
 def portal(counts):
     cards=[
@@ -160,10 +196,10 @@ def portal(counts):
         ("agent-dev-picks/","不定期精选","Agent 开发精选","公开课、工程复盘和代码阅读的中文导学。",f"{counts['agent-dev-picks']} 篇"),
         ("agent-weekly/","每周追踪","开源 Agent 产品与运行时演进周报","跟踪正式发布，分析运行机制和迁移取舍。预发布另列。",f"{counts['agent-weekly']} 期"),
         ("cognitive-nightly/","每日夜读","认知边界夜读","每晚读一篇原文，再用一个新案例检验理解。",f"{counts['cognitive-nightly']} 篇"),
-        ("kv-cache/","专题攻略","KV Cache 工程攻略","注意力原理、三家 API、前缀复用和服务取舍。","专题参考"),
+        ("kv-cache/","专题攻略","KV Cache 工程攻略","注意力原理、三家 API、前缀复用和服务取舍。","5 章"),
     ]
-    links=''.join(f'<a class="portal-card" href="{path}"><small>{kind} · {count}</small><strong>{title}</strong><span>{description}</span></a>' for path,kind,title,description,count in cards)
-    body=f'''<main class="study-index" id="ui-content"><section class="hero"><div><p class="eyebrow">公开学习资料</p><h1>Agent 工程学习站</h1><p class="lead">按主题查找讲义和专题。站内练习使用模拟案例。</p></div></section><section aria-labelledby="catalog"><h2 id="catalog">课程总目录</h2><div class="portal-grid">{links}</div></section><section class="portal-routes" aria-labelledby="portal-routes"><h2 id="portal-routes">按路线学习</h2><div class="route-links"><a href="agentsphere/#专题目录">AgentSphere 专题路线</a><a href="agent-authorization/#roadmap">授权工程 60 天路线</a><a href="agent-authorization/#源头与进阶阅读">授权工程参考资料</a></div></section></main>'''
+    links=''.join(f'<a class="portal-card" href="{path}"><strong>{title}</strong><small>{count}</small></a>' for path,kind,title,description,count in cards)
+    body=f'''<main class="study-index" id="ui-content"><section class="hero portal-heading"><h1>Agent 工程学习站</h1></section><section aria-labelledby="catalog"><h2 id="catalog" class="sr-only">课程总目录</h2><div class="portal-grid">{links}</div></section><section class="portal-routes" aria-labelledby="portal-routes"><h2 id="portal-routes">按路线学习</h2><div class="route-links"><a href="agentsphere/#专题目录">AgentSphere 专题路线</a><a href="agent-authorization/#roadmap">授权工程 60 天路线</a><a href="agent-authorization/#源头与进阶阅读">授权工程参考资料</a></div></section></main>'''
     return shell("Agent 工程学习站｜工作总站",body,page_type="index")
 
 def apply_layout(out, editorial, dynamic=None):
@@ -186,8 +222,9 @@ def apply_layout(out, editorial, dynamic=None):
             src=f.read_text(encoding="utf-8")
             if site=="agent-authorization" and f.stem=="day-01":
                 new=src.replace('<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="practice/review.css?v=study-1">',style("../"))
-                new=new.replace('src="practice/review.js?v=study-1"','src="../study-web/study.js?v=routes-1"')
+                new=new.replace('src="practice/review.js?v=study-1"','src="../study-web/study.js?v=quiet-1"')
                 new=new.replace('<nav aria-label="课程">','<nav aria-label="课程"><a href="../">总目录</a>')
+                new=quiet_day_one(new)
                 assert "study-web" in new
             elif f.stem in {"index","updates"}:
                 new=index_page(f,src,site)
@@ -198,3 +235,5 @@ def apply_layout(out, editorial, dynamic=None):
                 new=shell_lesson(f,src,site,nav,r)
             f.write_text(new,encoding="utf-8")
     (out/"index.html").write_text(portal(counts),encoding="utf-8")
+    for f in (out/"kv-cache").glob("*.html"):
+        f.write_text(quiet_kv_markup(f.read_text(encoding="utf-8")),encoding="utf-8")
