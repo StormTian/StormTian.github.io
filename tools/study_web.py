@@ -210,9 +210,53 @@ def portal(counts):
     return shell("Agent 工程学习站｜工作总站",body,page_type="index")
 
 
+
+def compact_lesson_frontmatter(src):
+    """Consolidate imported lesson navigation; preserve source and substantive prose."""
+    header=match(r'<header class="lesson-title">(.*?)</header>',src,"")
+    if not header:return src
+    start=match(r'<div class="study-prose">\s*<p>(.*?)</p>',src)
+    # Only a navigation-only paragraph, with known local destinations, is removable.
+    if start and re.search(r'<title>第\s*\d+\s*篇[｜|]',src) and 'AgentSphere 技术日读</a>' in src:
+        anchors=re.findall(r'<a href="([^"]+)">(.*?)</a>',start,re.S)
+        remainder=re.sub(r'<a href="[^"]+">.*?</a>','',start,flags=re.S).replace('·','').strip()
+        allowed=r'(?:\.\./agentsphere/)?(?:index|course-guide|topic-\d+|lesson-\d+)\.html'
+        if anchors and not remainder and all(re.fullmatch(allowed,h) for h,_ in anchors):
+            topic_link=next((f'<a href="{h}">{label}</a>' for h,label in anchors if re.search(r'topic-\d+\.html$',h)),'')
+            guide_link=next((f'<a href="{h}">课程导读</a>' for h,_ in anchors if h.endswith('course-guide.html')),'')
+            # Previous and directory links are present in the shared footer and mast.
+            src=re.sub(r'(<div class="study-prose">)\s*<p>'+re.escape(start)+r'</p>',r'\1',src,count=1)
+            info=match(r'<div class="study-prose">\s*<p>(.*?)</p>',src)
+            date=''
+            recap=''
+            if info:
+                text=plain(info)
+                m=re.search(r'(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日$',text)
+                if m and re.fullmatch(r'专题\s*\d+[^。！？]*',text) and ('讲' in text or '篇' in text):
+                    date=f'{int(m[1]):04d}-{int(m[2]):02d}-{int(m[3]):02d}'
+                    recap='专题复盘' if '专题复盘' in text else ''
+                    src=re.sub(r'(<div class="study-prose">)\s*<p>'+re.escape(info)+r'</p>',r'\1',src,count=1)
+            # Keep the old guide and topic as real links in one compact line, date once.
+            line=' · '.join(x for x in [topic_link,guide_link] if x)
+            if recap:line+=(' · ' if line else '')+recap
+            if date and date not in header:line+=(' · ' if line else '')+date
+            new_header=re.sub(r'<p class="lesson-breadcrumb">.*?</p>','',header,count=1,flags=re.S) if topic_link else header
+            if line:new_header=re.sub(r'(</h1>)',lambda m:m[1]+f'<p class="lesson-context">{line}</p>',new_header,count=1)
+            src=src.replace('<header class="lesson-title">'+header+'</header>','<header class="lesson-title">'+new_header+'</header>',1)
+            header=new_header
+    # Publication date belongs in the header, not an extra paragraph before the article.
+    date=match(r'<div class="study-prose">\s*<p class="date">(\d{4}-\d{2}-\d{2})</p>',src)
+    if date:
+        src=re.sub(r'(<div class="study-prose">)\s*<p class="date">'+re.escape(date)+r'</p>',r'\1',src,count=1)
+        if date not in header:
+            new_header=re.sub(r'(</h1>)',lambda m:m[1]+f'<p class="lesson-date">{date}</p>',header,count=1)
+            src=src.replace('<header class="lesson-title">'+header+'</header>','<header class="lesson-title">'+new_header+'</header>',1)
+    return src
+
 def refine_page(src):
     """Polish navigation and affordances in generated UI, keeping article text and controls."""
-    src=src.replace('v=quiet-1','v=quiet-2').replace('v=routes-1','v=quiet-2')
+    src=compact_lesson_frontmatter(src)
+    src=src.replace('v=quiet-1','v=quiet-3').replace('v=quiet-2','v=quiet-3').replace('v=routes-1','v=quiet-3')
     # A real title/date in the header should not be repeated by the generated date row.
     header=match(r'<header class="lesson-title">(.*?)</header>',src,"")
     date=match(r'<p class="lesson-date">([^<]+)</p>',header)
