@@ -91,7 +91,7 @@
   }
   // The old standalone address and the shortcut both open the same drawer.
   function syncHash() {
-    if (window.location.hash === '#review-body' && drawer && !drawer.open) {
+    if (['#review-body','#after-class-review'].includes(window.location.hash) && drawer && !drawer.open) {
       drawer.open = true;
       drawer.scrollIntoView({block: 'start'});
     }
@@ -104,7 +104,7 @@
     }
     queueTrack();
   }
-  document.querySelectorAll('a[href="#review-body"]').forEach(shortcut => {
+  document.querySelectorAll('a[href="#review-body"],a[href="#after-class-review"]').forEach(shortcut => {
     shortcut.addEventListener('click', () => { if (drawer) drawer.open = true; });
   });
   window.addEventListener('hashchange', syncHash);

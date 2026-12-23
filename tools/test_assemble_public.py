@@ -66,7 +66,7 @@ class PublicNavigation(unittest.TestCase):
             for site in ("agent-authorization", "agentsphere", "agent-dev-picks", "kv-cache"):
                 filename = Path(site) / "index.html"
                 transformed = (out / filename).read_text()
-                self.assertIn("quiet-1", transformed)
+                self.assertIn("quiet-2", transformed)
                 self.assertNotIn('class="hero-mono"', transformed)
             portal = (out / "index.html").read_text()
             self.assertEqual(portal.count('class="portal-card"'), 6)
@@ -76,7 +76,12 @@ class PublicNavigation(unittest.TestCase):
             self.assertNotIn('aria-hidden="true">阅读</span>', lessons)
             self.assertIn('href="#topic-01"', lessons)
             # Negative control: untransformed source does not have the quiet layout marker.
-            self.assertNotIn("quiet-1", (docs / "agentsphere/index.html").read_text())
+            self.assertNotIn("quiet-2", (docs / "agentsphere/index.html").read_text())
+            for f in out.rglob("*.html"):
+                page = f.read_text()
+                if '<nav class="lesson-toc"' in page:
+                    self.assertEqual(page.count('<details class="mobile-toc">'), 1, str(f))
+                    self.assertNotIn('v=quiet-1',page)
             for name in ("lab.js", "style.css"):
                 self.assertEqual((out / "kv-cache" / name).read_bytes(), (docs / "kv-cache" / name).read_bytes())
 

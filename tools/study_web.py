@@ -110,7 +110,11 @@ def shell_lesson(p, src, site, neighbors, reviewed=None):
             article=re.sub(r'^\s*(?:<p class="topic">.*?</p>\s*)?<h1[^>]*>.*?</h1>',"",article,count=1,flags=re.S)
         if is_topic:
             listing=match(r'(<ol class="lesson-list">.*?</ol>)',src,"")
-            article=listing+article
+            # Keep the curated detailed list; only supplement links missing from that prose.
+            known=set(re.findall(r'href="(lesson-\d+\.html)"',article))
+            rows=[row for row in re.findall(r'<li>.*?</li>',listing,re.S)
+                  if match(r'href="(lesson-\d+\.html)"',row) not in known]
+            if rows:article='<ol class="lesson-list">'+''.join(rows)+'</ol>'+article
     else:
         article=match(r'<main[^>]*>(.*?)</main>',src)
         article=re.sub(r'^\s*<nav>.*?</nav>',"",article,count=1,flags=re.S)
@@ -184,9 +188,12 @@ def index_page(p,src,site):
     title=plain(match(r'<title>(.*?)</title>',src,p.stem))
     body=match(r'<main[^>]*>(.*?)</main>',src)
     assert body,p
+    if p.stem=="updates":
+        body=body.replace("<ol>","<ol class=\"archive-list\">",1)
     if site=="agentsphere":
         body=body.replace('AGENT COURSE NOTES','Agent 工程课程',1)
         body=body.replace('<article class="prose">','<article class="prose study-prose">',1)
+        body=re.sub(r'<h1([^>]*)>(.*?)</h1>',lambda m: '<h2'+m[1]+'>'+m[2]+'</h2>' if m[2]!='AgentSphere 工程日读总目录' else m[0],body,flags=re.S)
     return shell(title,f'<main class="study-index" id="ui-content"><span id="main" class="sr-only"></span>{quiet_index_markup(body,site)}</main>',site=site,page_type="index",**search_ui(src,site,True))
 
 def portal(counts):
@@ -201,6 +208,44 @@ def portal(counts):
     links=''.join(f'<a class="portal-card" href="{path}"><strong>{title}</strong><small>{count}</small></a>' for path,kind,title,description,count in cards)
     body=f'''<main class="study-index" id="ui-content"><section class="hero portal-heading"><h1>Agent 工程学习站</h1></section><section aria-labelledby="catalog"><h2 id="catalog" class="sr-only">课程总目录</h2><div class="portal-grid">{links}</div></section><section class="portal-routes" aria-labelledby="portal-routes"><h2 id="portal-routes">按路线学习</h2><div class="route-links"><a href="agentsphere/#专题目录">AgentSphere 专题路线</a><a href="agent-authorization/#roadmap">授权工程 60 天路线</a><a href="agent-authorization/#源头与进阶阅读">授权工程参考资料</a></div></section></main>'''
     return shell("Agent 工程学习站｜工作总站",body,page_type="index")
+
+
+def refine_page(src):
+    """Polish navigation and affordances in generated UI, keeping article text and controls."""
+    src=src.replace('v=quiet-1','v=quiet-2').replace('v=routes-1','v=quiet-2')
+    # A real title/date in the header should not be repeated by the generated date row.
+    header=match(r'<header class="lesson-title">(.*?)</header>',src,"")
+    date=match(r'<p class="lesson-date">([^<]+)</p>',header)
+    if date:
+        src=src.replace('<div class="study-prose"><p class="date">'+date+'</p>','<div class="study-prose">',1)
+    # Preserve source navigation: use the single existing outline for desktop and a native
+    # collapsed outline on narrow screens, without duplicate IDs or a second desktop nav.
+    toc=match(r'<nav class="lesson-toc"[^>]*>(.*?)</nav>',src)
+    if toc and header:
+        links=re.sub(r'^\s*<p>本页目录</p>','',toc,count=1)
+        links=re.sub(r'<span aria-hidden="true">\d+</span>','',links)
+        mobile='<details class="mobile-toc"><summary>本页目录</summary><nav aria-label="本页目录">'+links+'</nav></details>'
+        src=src.replace('<header class="lesson-title">'+header+'</header>','<header class="lesson-title">'+header+'</header>'+mobile,1)
+    # Duplicate generic quiz labels do not convey extra information; keep real multi-question count.
+    src=src.replace('<span class="review-meta">1 道判断题，1 道应用题</span>','')
+    src=src.replace('<label for="study-progress">判断题进度</label>','<label class="sr-only" for="study-progress">判断题进度</label>')
+    src=src.replace('<label for="study-progress">答题进度</label>','<label class="sr-only" for="study-progress">答题进度</label>')
+    src=src.replace('<span aria-hidden="true">→</span>','')
+    # Single question number is ornamental; leave types and all numbered multi-question exercises.
+    src=src.replace('<legend><span class="review-number">01</span> 判断题</legend>','<legend>判断题</legend>')
+    src=src.replace('<span class="review-meta">展开查看分段目标</span>','')
+    src=src.replace('<label for="search">搜索已发布日读</label><input id="search" type="search" placeholder="例如：审批、撤权">','<label class="sr-only" for="search">搜索已发布日读</label><input id="search" type="search" placeholder="搜索日读：审批、撤权…">')
+    # Index route headings only: combine the route number with title, actual status stays visible.
+    def route(m):
+        n,status,attrs,title=m.groups()
+        return f'<h3{attrs}><span class="chapter-number">{n}</span> {title}</h3><span class="route-status">{status}</span>'
+    src=re.sub(r'<p class="eyebrow">专题 (\d+) · (已完成|连载中|待连载)</p><h3([^>]*)>(.*?)</h3>',route,src,flags=re.S)
+    # A bare decorative callout emoji does not belong between heading and example.
+    src=re.sub(r'(<div class="(?:note|tip)">\s*<div class="title">\s*<p>提示</p>\s*</div>)\s*<p>[🧭💡📌]</p>',r'\1',src)
+    # Compact page footer; audience remains explicit, not a second brand label.
+    src=src.replace('<footer>Agent 工程学习站 · 公开学习资料</footer>','<footer>公开学习资料</footer>')
+    src=src.replace('<footer>个人知识站 · 仅本人可读</footer>','<footer>仅本人可读</footer>')
+    return src
 
 def apply_layout(out, editorial, dynamic=None):
     p=editorial/"study-reviews.json"
@@ -237,3 +282,6 @@ def apply_layout(out, editorial, dynamic=None):
     (out/"index.html").write_text(portal(counts),encoding="utf-8")
     for f in (out/"kv-cache").glob("*.html"):
         f.write_text(quiet_kv_markup(f.read_text(encoding="utf-8")),encoding="utf-8")
+
+    for f in out.rglob("*.html"):
+        f.write_text(refine_page(f.read_text(encoding="utf-8")),encoding="utf-8")

@@ -212,3 +212,92 @@
   .portal-card { min-height: 5rem; padding: 1rem; }
   .study-index .portal-heading { padding-bottom: .1rem; }
 }
+
+/* Interior surfaces: hierarchy through typography and whitespace. */
+.lesson-page .lesson h1 { font-size: clamp(1.85rem, 3.1vw, 2.8rem); line-height: 1.25; }
+.lesson-page .lesson { padding-top: clamp(1.65rem, 4vw, 3rem); }
+.lesson-title { padding-bottom: .9rem; }
+.lesson-toc { margin-top: 3rem; }
+.lesson-toc a { padding-block: .33rem; }
+.lesson-toc a[aria-current="location"]::after { content: none; }
+.lesson-source { color: var(--muted); font-size: .9rem; margin-top: 1rem; overflow-wrap: anywhere; }
+.lesson-end { align-items: center; gap: .65rem; }
+.lesson-end .lesson-back, .lesson-next { margin: 0; min-height: 2.5rem; padding: .45rem .65rem; border: 0; background: none; color: var(--accent); border-radius: .35rem; }
+.lesson-end .lesson-next:hover, .lesson-end .lesson-back:hover { background: var(--surface-up); text-decoration: underline; }
+.lesson-end .lesson-back { text-underline-offset: .25rem; }
+.lesson-page footer { padding-block: .8rem; }
+.study-index .hero-index { color: var(--muted); }
+.study-index .topic-block, .study-index .shelf, .study-index .phases {
+  border: 0; border-radius: 0; padding: .55rem 0 1.1rem; margin: 0 0 .7rem; background: none; border-bottom: 1px solid var(--line-soft);
+}
+.study-index .topic-block { margin: 1rem 0 1.25rem; }
+.study-index .topic-top h3 a { color: var(--title); text-decoration: none; }
+.study-index .topic-top h3 a:hover { color: var(--accent); text-decoration: underline; }
+.study-index .topic-pills { gap: .3rem 1rem; }
+.study-index .topic-pills a { border: 0; background: none; padding: .2rem 0; min-height: 1.9rem; font-weight: 550; }
+.study-index .topic-pills a:hover { text-decoration: underline; }
+.study-index .guide-links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; margin: .75rem 0 1.4rem; }
+.study-index .entries article { padding: .78rem 0; }
+.study-index .entries article h3 { margin: .1rem 0; line-height: 1.45; }
+.study-index .entries article h3 a { text-decoration: none; color: var(--title); }
+.study-index .entries article h3 a:hover { text-decoration: underline; color: var(--accent); }
+.study-index .entries article p:not(.meta) { font-size: .98rem; line-height: 1.65; color: var(--text); }
+.study-index .entries article .meta { font-size: .84rem; line-height: 1.5; color: var(--muted); }
+.study-index .entries article .topic { font-size: .82rem; color: var(--muted); font-weight: 500; }
+.study-index .lesson-link, .study-index .entries>li>a { padding: .65rem 0; }
+.study-index .lesson-num { color: var(--muted); }
+.study-index input[type=search] { width: min(100%, 42rem); }
+.study-index .phases li small { font-variant-numeric: tabular-nums; }
+.study-index .phases li span { color: var(--title); }
+.route-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+.route-card { background: none; border: 0; border-radius: 0; border-bottom: 1px solid var(--line-soft); gap: .28rem; padding: .9rem 0; }
+.route-card:last-child { border-bottom: 0; }
+.route-card h3 { font-size: 1.12rem; }
+.route-card .route-status { font-size: .84rem; color: var(--muted); }
+.route-card .route-links { margin: 0; padding: 0; gap: .3rem .9rem; }
+.route-card .route-links a { min-height: 1.7rem; }
+.route-detail.lesson-review { background: none; border: 0; border-radius: 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
+.route-detail.lesson-review > summary { padding: .75rem 0; }
+.route-detail.lesson-review > summary:hover { background: none; color: var(--accent); }
+.route-detail .review-body { border: 0; padding: 0 0 .8rem .5rem; }
+.review-summary-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem; }
+.lesson-review > summary { padding: .9rem 1rem; }
+.review-meta { font-size: .84rem; }
+.review-progress { border: 0; background: none; border-radius: 0; padding: 0 .15rem; margin: .4rem 0 .65rem; }
+.review-progress:has(progress[max="1"]) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.review-question { margin-top: .8rem; padding: .1rem 0 .95rem; }
+.review-question legend { margin-bottom: .15rem; }
+.review-options { gap: .3rem; }
+.review-option { min-height: 2.75rem; border-color: var(--line-soft); }
+.review-wrap { margin-top: .9rem; }
+.review-analysis { padding: .6rem .7rem; }
+.search-results a { padding-block: .65rem; gap: .15rem; }
+.search-results .result-meta { font-size: .83rem; font-weight: 400; }
+.search-results .result-snippet { line-height: 1.45; }
+.mobile-toc { display: none; }
+@media(max-width: 56rem) {
+  .mobile-toc { display: block; margin: .25rem 0 1.2rem; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+  .mobile-toc summary { color: var(--accent); font-size: .92rem; padding: .5rem 0; cursor: pointer; }
+  .mobile-toc nav { display: grid; gap: .35rem; padding: 0 0 .7rem .8rem; }
+  .mobile-toc nav a { color: var(--muted); font-size: .9rem; text-decoration: none; padding: .22rem 0; }
+}
+@media(max-width: 38rem) {
+  .lesson-page .mast > div { min-height: 3.1rem; }
+  .lesson-page .lesson h1 { font-size: clamp(1.65rem, 7vw, 2.2rem); }
+  .lesson-page .lesson { padding-block: 1.5rem 2rem; }
+  .lesson-end { display: flex; flex-wrap: wrap; justify-content: flex-start; }
+  .study-index .topic-top { align-items: baseline; }
+  .review-summary-text { gap: .2rem .5rem; }
+}
+
+.archive-list { margin: .75rem 0; padding: 0; list-style: none; }
+.archive-list li { padding: .7rem 0; border-bottom: 1px solid var(--line-soft); }
+.archive-list li a { color: var(--title); font-weight: 650; }
+.archive-list li p { margin: .2rem 0; font-size: .95rem; color: var(--muted); }
+
+.study-index h1 { font-size: clamp(1.9rem, 3.5vw, 2.9rem); line-height: 1.2; }
+.study-index .topic-top h3 { font-size: 1.23rem; }
+.study-index .topic-block .entries article h3 { font-size: 1.01rem; font-weight: 550; }
+.study-index .topic-block .entries article { padding: .55rem 0; }
+.study-prose .topic-continuation { list-style: none; padding-left: 0; }
+.study-prose .topic-continuation li { border-top: 1px solid var(--line-soft); padding: .45rem 0; }

@@ -33,3 +33,8 @@
 .kv-ref-links li { margin: .22rem 0; font-size: .93rem; }
 .kv-page .study-prose :is(td,th) { min-width: 7.5rem; }
 @media(max-width:37rem){ .kv-lab .inputs {grid-template-columns: minmax(0,1fr);} }
+
+.kv-page .route-card .kv-check { border: 0; padding-top: 0; margin-top: .05rem; color: var(--muted); }
+.kv-lab { padding: 1rem 0; border: 0; border-block: 1px solid var(--line-soft); background: none; border-radius: 0; }
+.kv-lab h2 { margin-top: 0; }
+.kv-lab .tokens { gap: .35rem; }

@@ -35,6 +35,7 @@
   }
   function showResults() {
     const words = tokens(query.value);
+    if (!words.length) { status.textContent = ""; results.replaceChildren(); return; }
     const matches = entries
       .map(e => [e, words.every(w => e.titleNorm.includes(w) || e.metaNorm.includes(w) || e.textNorm.includes(w))
         ? words.reduce((n,w) => n + (e.titleNorm.includes(w) ? 8 : e.metaNorm.includes(w) ? 3 : 1), 0) : -1])
@@ -49,9 +50,10 @@
       const title = document.createElement("strong");
       const meta = document.createElement("span");
       meta.className = "result-meta";
-      meta.textContent = e.kind + (e.topic ? " · " + e.topic : "");
+      meta.textContent = e.topic || e.kind;
       addHighlight(title, e.title, words);
-      a.append(meta, title);
+      a.append(title);
+      if (meta.textContent && !e.title.includes(meta.textContent)) a.append(meta);
       if (words.length && e.text) {
         const preview = document.createElement("span");
         preview.className = "result-snippet";
