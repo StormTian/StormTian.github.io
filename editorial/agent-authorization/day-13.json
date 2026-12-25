@@ -1,0 +1,19 @@
+{
+  "slug": "day-13",
+  "title": "D13｜助手说「已拒绝」，预算就一定没变吗？",
+  "date": "2026-12-23",
+  "summary": "授权检查必须放在动作之前；以实际写入次数检验结果，而不是相信拒绝文字。",
+  "html": "<p>小林的任务 B 还在等批准。助手说没有权限、没有修改。打开模拟账本却发现 C7 的预算从 1,000 元变成 1,100 元。</p><p><strong>负责执行的程序应先检查授权，再决定是否写入。拒绝文字本身不会阻止操作。</strong></p>\n<h2>第一步：看实际顺序</h2>\n<p>错误的程序先调用修改预算的服务，将 C7 写为 1,100 元，然后发现 B 没获批准，最后回复拒绝。即使后来改回 1,000 元，也不能说第一次写入从未发生。</p>\n<h2>第二步：把授权放在写入之前</h2>\n<ol><li>从可信记录读取 B 的批准状态。</li><li>核对任务、动作、对象；不符合就停止。</li><li>检查通过才调用修改预算服务，再根据实际结果回复。</li></ol>\n<p>在这套教学约束下，B 尚未批准时，程序不调用修改服务，预算不变。</p>\n<h2>第三步：检查真正改变账本的次数</h2>\n<p>给模拟账本加一个计数器，只有真的修改预算才加 1。每次独立测试都从预算 1,000 元、写入次数 0 开始。</p>\n<table><thead><tr><th>情况</th><th>预期写入次数</th><th>预算</th></tr></thead><tbody><tr><td>B 待批准</td><td>0</td><td>1,000 元</td></tr><tr><td>只允许查数的 A 请求写入</td><td>0</td><td>1,000 元</td></tr><tr><td>B 已批准且任务、动作、对象相符</td><td>1</td><td>1,100 元</td></tr></tbody></table>\n<p>第三种是正常路径。如果程序始终拒绝，前两种看起来安全，但正常请求无法实现，验收依然失败。</p>\n<h2>选读：Go 中的模拟账本</h2>\n<p>沿用 D11 的 Record 和 allowed 函数。approved 来自可信批准记录，没有批准时为 nil。这里只处理 C7 预算 1,100 元的固定操作。</p>\n<pre><code>type Ledger struct {\n    Budget int\n    Writes int\n}\n\nfunc updateBudget(approved *Record, request Record, ledger *Ledger) bool {\n    if !allowed(approved, request) || request.Action != \"write\" || request.Object != \"C7\" {\n        return false\n    }\n    ledger.Budget = 1100\n    ledger.Writes++\n    return true\n}</code></pre>\n<p>Writes 记录教学程序真实发生的修改，不记录助手说了几次拒绝。在真实系统，应从产生副作用的一端取得独立证据；仅凭调用方自报次数不足以证明安全。本例为单次内存模拟，不包含批准金额、有效期、并发和重复执行等完整保护；未在真实预算服务运行。</p>\n<p><a href=\"https://modelcontextprotocol.io/specification/2026-07-28#security-and-trust--safety\">MCP 规范：用户同意和控制</a>要求用户对数据与操作拥有控制权。本课的执行前检查和模拟账本是应用自己的教学设计。下一篇检查两个不同的入口是否都遵守同一条规则。</p>",
+  "review": {
+    "q": "任务 B 没有获批，助手说已拒绝；模拟账本却显示 Writes=1。是否通过？",
+    "options": [
+      "通过，因为返回了拒绝。",
+      "不通过，因为实际发生了未经批准的写入。",
+      "通过，只要后来把预算改回去。"
+    ],
+    "answer": 1,
+    "analysis": "验收应检查是否实际发生写入。补偿不能使此前的动作从未发生。",
+    "transfer": "若 B 已批准且任务、动作、对象都正确，但程序拒绝、Writes=0，能算授权机制合格吗？",
+    "reference": "不能。正常授权路径也必须成功；在本例中应写入一次，把预算改为 1,100 元。"
+  }
+}
