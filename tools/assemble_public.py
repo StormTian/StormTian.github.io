@@ -3,8 +3,9 @@ from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
 import datetime,json,re,shutil,sys
-from study_web import apply_layout, validated_review
+from study_web import apply_layout, validated_review, shell, review_html, refine_page
 from course_route import course_merge
+from course_core import merge_core
 
 src=Path(sys.argv[1]); entries=Path(sys.argv[2]); out=Path(sys.argv[3])
 sites={"agentsphere":"AgentSphere 技术日读","agent-authorization":"Agent 授权工程","agent-dev-picks":"Agent 开发精选","kv-cache":"KV Cache 工程攻略","agent-weekly":"开源 Agent 产品与运行时演进周报","cognitive-nightly":"认知边界夜读"}
@@ -170,6 +171,7 @@ for site,name in sites.items():
 if (out/"study-web"/"study.css").is_file():
  apply_layout(out, entries, reviews)
  course_merge(out)
+ if (entries/"core-curriculum.json").is_file():merge_core(out, entries/"core-curriculum.json", shell, review_html, refine_page)
 
 # Preserve old shared guide links without adding the guide to Picks' article list or count.
 if (out/"cognitive-nightly"/"zpd-reading-guide.html").is_file():

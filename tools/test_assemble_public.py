@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import unittest
@@ -87,6 +88,49 @@ class PublicNavigation(unittest.TestCase):
                     self.assertNotIn('v=quiet-1',page)
             for name in ("lab.js", "style.css"):
                 self.assertEqual((out / "kv-cache" / name).read_bytes(), (docs / "kv-cache" / name).read_bytes())
+
+
+    def test_revised_core_plus_one_new_lesson(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            queue = tmp / "editorial"
+            shutil.copytree(ROOT / "editorial", queue)
+            for old in (queue / "agentsphere").glob("lesson-*.json"):
+                if int(old.stem.split("-")[1]) >= 45:old.unlink()
+            fixture = queue / "agentsphere" / "lesson-45.json"
+            if not fixture.exists():
+                fixture.write_text(json.dumps({
+                    "slug": "lesson-45", "title": "进阶 01｜Fixture Deadline",
+                    "date": "2026-12-30", "summary": "Synthetic future lesson.",
+                    "html": "<p>futuredeadline</p>",
+                }), encoding="utf-8")
+            out = tmp / "site"
+            subprocess.run([sys.executable, ROOT / "tools/assemble_public.py", ROOT / "docs", queue, out], check=True)
+            subprocess.run([sys.executable, ROOT / "tools/check_public.py", out], check=True)
+            def read(relative):return (out / relative).read_text(encoding="utf-8")
+            home=read("agentsphere/index.html")
+            self.assertIn("20 讲", home)
+            self.assertEqual(home.count('class="lesson-link" href="core-'),19)
+            self.assertIn('class="lesson-link" href="lesson-45.html"',home)
+            self.assertNotIn('class="lesson-link" href="../agent-authorization/day-',home)
+            self.assertNotIn('class="lesson-link" href="lesson-01.html"',home)
+            archive=read("agentsphere/archive.html")
+            self.assertEqual(archive.count('class="lesson-link" href="'),63)
+            self.assertNotIn('class="lesson-link" href="lesson-45.html"',archive)
+            self.assertIn('href="core-19.html" rel="prev"',read("agentsphere/lesson-45.html"))
+            self.assertIn('href="lesson-45.html" rel="next"',read("agentsphere/core-19.html"))
+            for n in range(1,20):
+                html=read(f"agentsphere/core-{n:02}.html")
+                self.assertEqual(html.count('id="after-class-review"'),1)
+                self.assertIn("原讲义与深读",html)
+            self.assertIn('href="../agentsphere/core-09.html"',read("agent-authorization/day-01.html"))
+            data=json.loads(read("agentsphere/search-index.js").split(" = ",1)[1].strip().removesuffix(";"))
+            self.assertEqual(len(data),20)
+            self.assertIn("core-09.html",{x["path"] for x in data})
+            self.assertNotIn("lesson-01.html",{x["path"] for x in data})
+            old_data=json.loads(read("agentsphere/archive-search-index.js").split(" = ",1)[1].strip().removesuffix(";"))
+            self.assertIn("lesson-01.html",{x["path"] for x in old_data})
+            self.assertNotIn("lesson-45.html",{x["path"] for x in old_data})
 
 
 if __name__ == "__main__":
