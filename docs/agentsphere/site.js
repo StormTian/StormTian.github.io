@@ -43,7 +43,7 @@
     status.textContent = words.length ? (matches.length ? `找到 ${matches.length} 项` : "没有匹配结果。换一个更短的关键词再试。") : "输入关键词搜索课程。也可从课程列表选择一篇。";
     results.replaceChildren();
     for (const [e] of matches) {
-      if (!/^(index|topic-\d+|lesson-\d+)\.html$/.test(e.path)) continue;
+      if (!/^(?:(?:index|topic-\d+|lesson-\d+)\.html|\.\.\/agent-authorization\/day-\d+\.html)$/.test(e.path)) continue;
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = e.path;
